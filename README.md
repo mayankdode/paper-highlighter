@@ -1,0 +1,66 @@
+# Paper Highlighter
+
+A browser app for reading and marking up research papers, whether their text is selectable, scanned, or a mix of both. Everything runs in the browser: no server, no account, and your PDFs never leave your computer.
+
+**Live:** https://paper-highlighter.netlify.app
+
+## Features
+
+- **Smart highlighter** – drag across words and the highlight snaps to the lines; drag over a scan or figure and it paints like a marker.
+- **Text highlighter, marker and area box** for selectable text, scanned pages and regions.
+- **Pen** for freehand drawing, with smoothed strokes.
+- **Text notes** with rich text (bold, italic and underline on any words), 10 fonts, fills, rounded corners, borders and shadows.
+- **Images** – drop, paste or insert images onto any page; move and resize them.
+- **Pages** – insert blank pages anywhere or delete pages.
+- **Eraser** – remove whole marks, or brush away just part of one.
+- **Select tool** to select and copy text from the paper.
+- **Export PDF** – marks are drawn into the PDF, and the file also carries the original paper plus the annotation data, so opening the export in the app again makes every mark editable.
+- **Remembers your work** – papers, marks and preferences are kept in the browser (IndexedDB), with undo and redo.
+- Light and dark mode, keyboard shortcuts for every tool.
+
+## Keyboard shortcuts
+
+| Key | Action |
+| --- | --- |
+| `A` | Select and copy |
+| `V` | Smart highlighter |
+| `T` | Text highlighter |
+| `M` | Marker |
+| `B` | Area box |
+| `P` | Pen |
+| `N` | Text note |
+| `I` | Insert image |
+| `E` | Eraser (press again to switch whole / brush) |
+| `1`–`9` | Highlight colours |
+| `[` `]` | Opacity down / up |
+| `Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z` | Undo / redo |
+| `Ctrl/Cmd+S` | Export PDF |
+| `Ctrl/Cmd+B / I / U` | Style selected words in a note |
+
+## Run locally
+
+It's a static site. Serve the folder with any web server (opening `index.html` from disk works too, but exporting notes in the added fonts needs a server so the font files can be fetched):
+
+```sh
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Deploy
+
+Any static host works. On Netlify, drag the folder onto https://app.netlify.com/drop, or connect this repository with no build command and the publish directory set to the repository root.
+
+## Project layout
+
+```
+index.html   the whole app: markup, styles and script
+fonts/       note fonts (TTF), used on screen and embedded into exported PDFs
+```
+
+## Built with
+
+- [PDF.js](https://mozilla.github.io/pdf.js/) (Apache-2.0) for rendering pages and the text layer
+- [pdf-lib](https://pdf-lib.js.org/) (MIT) and [@pdf-lib/fontkit](https://github.com/Hopding/fontkit) (MIT) for writing the exported PDF
+- [Lucide](https://lucide.dev/) icons (ISC)
+- [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) for the interface
+- Note fonts from Google Fonts, all under the SIL Open Font License 1.1: Inter, Nunito, Atkinson Hyperlegible, IBM Plex Sans, Lora, Literata, JetBrains Mono
