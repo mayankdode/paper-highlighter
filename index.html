@@ -58,7 +58,7 @@ button{cursor:pointer}
 .btn{height:34px;display:inline-flex;align-items:center;gap:7px;border-radius:9px;padding:0 13px;font-weight:500;font-size:13.5px;border:1px solid transparent;white-space:nowrap}
 .btn.ghost{background:none;border-color:var(--line);color:var(--ink)}.btn.ghost:hover{background:var(--hover)}
 .btn.primary{background:var(--ink);color:var(--panel)}.btn.primary:hover{opacity:.88}.btn.primary:disabled{opacity:.35;cursor:default}
-body:not(.has-doc) :is(#crumb,#docActions,#zoomBox,#save,.rail,#ctx,.status){display:none!important}
+body:not(.has-doc) :is(#crumb,#docActions,#zoomBox,#marg,#margPop,#save,.rail,#ctx,.status){display:none!important}
 
 /* stage */
 .stage{flex:1;position:relative;min-height:0;display:flex}
@@ -89,7 +89,16 @@ main{flex:1;overflow:auto;position:relative}
 .sw.none[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--ink)}
 .swatches{display:flex;align-items:center;gap:3px;padding:0 4px}
 .rng{display:inline-flex;align-items:center;gap:8px;padding:0 6px;color:var(--muted);white-space:nowrap}
-.rng input{width:96px;accent-color:var(--ink);height:20px}
+.rng input{width:96px;height:20px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
+.rng input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--p,50%) 100% no-repeat,var(--line2)}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;border:0;background:var(--panel);box-shadow:0 0 0 1.5px var(--ink),0 1px 3px rgba(16,18,24,.22);transition:transform .12s}
+.rng input:hover::-webkit-slider-thumb,.rng input:active::-webkit-slider-thumb{transform:scale(1.15)}
+.rng input::-moz-range-track{height:4px;border-radius:2px;background:var(--line2)}
+.rng input::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
+.rng input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:0;background:var(--panel);box-shadow:0 0 0 1.5px var(--ink),0 1px 3px rgba(16,18,24,.22)}
+.rng input:focus-visible{outline:none}
+.rng input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1.5px var(--ink),0 0 0 5px color-mix(in srgb,var(--ink) 14%,transparent)}
+.rng input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1.5px var(--ink),0 0 0 5px color-mix(in srgb,var(--ink) 14%,transparent)}
 .rng output{color:var(--ink);font-weight:500;min-width:34px}
 .seg{display:inline-flex;background:var(--inset);border-radius:8px;padding:2px;gap:1px}
 .seg button{height:28px;min-width:30px;border:0;background:none;border-radius:6px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--ink)}
@@ -117,6 +126,38 @@ main{flex:1;overflow:auto;position:relative}
 .lbl .pctl button{height:28px;border:0;background:none;border-radius:7px;padding:0 9px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink)}
 .lbl .pctl button:hover{background:var(--hover)}
 .lbl .pctl .pdel:hover{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+/* margin handles: drag beside a page edge to give it more paper */
+.mh{position:absolute;top:0;bottom:0;width:14px;z-index:6;cursor:ew-resize;touch-action:none;opacity:0;transition:opacity .15s}
+.mh.l{left:-18px}.mh.r{right:-18px}
+.mh::after{content:'';position:absolute;left:4px;top:50%;width:6px;height:40px;margin-top:-20px;border-radius:4px;background:var(--panel);box-shadow:0 0 0 1px var(--line2),0 1px 3px rgba(16,18,24,.14);transition:background .12s,box-shadow .12s}
+.mh:hover::after,.mh.on::after{background:var(--ink);box-shadow:0 0 0 1px var(--ink),0 2px 6px rgba(16,18,24,.2)}
+.page:hover .mh,.mh.on{opacity:1}
+@media(hover:none){.mh{opacity:.7}}
+.pgedge{position:absolute;top:0;bottom:0;pointer-events:none;z-index:1;border:0 dashed rgba(16,18,24,.18)}
+.mprev{position:absolute;top:0;bottom:0;pointer-events:none;z-index:7;outline:1.5px dashed light-dark(#6B6F7B,#9B9FA9);background:rgba(16,18,24,.035)}
+/* page width popover */
+.ib[aria-expanded=true]{background:var(--hover)}
+.pop{position:fixed;z-index:45;width:304px;background:var(--panel);border-radius:14px;box-shadow:var(--sh2);padding:16px 16px 14px}
+.pop h4{margin:0 0 2px;font-size:14px;font-weight:600;letter-spacing:-.005em}
+.pop p{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.mpv{display:flex;justify-content:center;height:72px;margin:0 0 14px;padding:10px;background:var(--inset);border-radius:10px}
+.mpv i{display:block;background:#fff;border:1px dashed #C4C8D0;transition:width .15s}
+.mpv i:first-child{border-right:0}.mpv i:last-child{border-left:0}
+.mpv b{width:40px;flex:none;padding:8px 6px;background:repeating-linear-gradient(#fff 0 5px,#D5D8DF 5px 6.5px) content-box,#fff;box-shadow:0 0 0 1px rgba(16,18,24,.1)}
+.mrow{display:flex;align-items:flex-end;gap:4px;margin-bottom:16px}
+.mf{flex:1;display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:500}
+.step{display:flex;align-items:center;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--panel);overflow:hidden}
+.step:focus-within{border-color:var(--ink)}
+.step button{width:28px;height:100%;flex:none;border:0;background:none;color:var(--muted);padding:0;display:grid;place-items:center}
+.step button:hover{background:var(--hover);color:var(--ink)}
+.step input{flex:1;width:100%;border:0;background:none;text-align:right;font-size:13.5px;font-weight:500;color:var(--ink);padding:0;outline:none;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.step .u{color:var(--faint);font-size:12px;padding:0 2px 0 3px}
+.mlink{width:30px;height:34px;flex:none;border:0;background:none;border-radius:8px;color:var(--faint);display:grid;place-items:center;padding:0}
+.mlink:hover{background:var(--hover);color:var(--ink)}.mlink[aria-pressed=true]{color:var(--ink);background:var(--inset)}
+.pop .mbtns{justify-content:space-between}
+.pop .btn{height:32px;padding:0 12px;font-size:13px}
+.pop .btn.ghost:disabled{opacity:.4;cursor:default;background:none}
 @media(hover:none){.lbl .pctl{opacity:1;transform:none}}
 .imsel{position:absolute;outline:1.5px solid var(--sel);outline-offset:1px;pointer-events:auto;cursor:move;touch-action:none}
 .imsel .h{position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#fff;border:1.5px solid var(--sel);border-radius:50%;cursor:nwse-resize}
@@ -220,7 +261,7 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol><symbol id="i-text-select" viewBox="0 0 24 24"><path d="M14 21h1" /> <path d="M14 3h1" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 14v1" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M3 9v1" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M7 12h10" /> <path d="M7 16h6" /> <path d="M7 8h8" /> <path d="M9 21h1" /> <path d="M9 3h1" /></symbol><symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8" /></symbol><symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol><symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol><symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol><symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /> <path d="m18 13-6-6-6 6" /> <path d="M12 7v14" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-text-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /> <path d="M7 22h1a4 4 0 0 0 4-4" /> <path d="M7 2h1a4 4 0 0 1 4 4" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol><symbol id="i-text-select" viewBox="0 0 24 24"><path d="M14 21h1" /> <path d="M14 3h1" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 14v1" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M3 9v1" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M7 12h10" /> <path d="M7 16h6" /> <path d="M7 8h8" /> <path d="M9 21h1" /> <path d="M9 3h1" /></symbol><symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8" /></symbol><symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol><symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol><symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol><symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /> <path d="m18 13-6-6-6 6" /> <path d="M12 7v14" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-text-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /> <path d="M7 22h1a4 4 0 0 0 4-4" /> <path d="M7 2h1a4 4 0 0 1 4 4" /></symbol><symbol id="i-unfold-horizontal" viewBox="0 0 24 24"><path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol></svg>
 <header class="top">
   <button class="brand" id="home" data-tip="Your papers" data-pos="b" aria-label="Your papers"><span class="mark"></span><span class="wm">Paper Highlighter</span></button>
   <div class="crumb" id="crumb"><span class="sep">/</span><span id="docName"></span><span id="docMeta"></span></div>
@@ -234,6 +275,7 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
     <button class="zv" id="zfit" data-tip="Fit to width" data-pos="b">125%</button>
     <button class="ib" id="zin" data-tip="Zoom in" data-k="+" data-pos="b" aria-label="Zoom in"><svg class="ic s" aria-hidden="true"><use href="#i-plus"/></svg></button>
   </div>
+  <button class="ib" id="marg" data-tip="Page width: extra margins on every page" data-pos="b" aria-label="Page width" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-unfold-horizontal"/></svg></button>
   <span class="vsep"></span>
   <button class="btn ghost" id="open" data-tip="Open a PDF" data-k="O" data-pos="b"><svg class="ic s" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="bl">Open</span></button>
   <button class="btn primary" id="save" data-tip="Download the marked-up PDF" data-k="Ctrl S" data-pos="b" disabled><svg class="ic s" aria-hidden="true"><use href="#i-file-down"/></svg><span class="bl">Export PDF</span></button>
@@ -344,6 +386,17 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
 <div id="ring"></div>
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div class="pop" id="margPop" hidden role="dialog" aria-labelledby="margT">
+  <h4 id="margT">Page width</h4>
+  <p>Add blank paper beside every page for notes. It’s included when you export.</p>
+  <div class="mpv" aria-hidden="true"><i id="mpL"></i><b></b><i id="mpR"></i></div>
+  <div class="mrow">
+    <div class="mf"><span>Left</span><div class="step"><button data-st="l-" aria-label="Less on the left"><svg class="ic s" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="mL" type="number" min="0" max="8" step="0.25" aria-label="Left margin in inches"><span class="u">in</span><button data-st="l+" aria-label="More on the left"><svg class="ic s" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+    <button class="mlink" id="mLink" aria-pressed="true" data-tip="Keep both sides the same" aria-label="Keep both sides the same"><svg class="ic s" aria-hidden="true"><use href="#i-link-2"/></svg></button>
+    <div class="mf"><span>Right</span><div class="step"><button data-st="r-" aria-label="Less on the right"><svg class="ic s" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="mR" type="number" min="0" max="8" step="0.25" aria-label="Right margin in inches"><span class="u">in</span><button data-st="r+" aria-label="More on the right"><svg class="ic s" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+  </div>
+  <div class="mbtns"><button class="btn ghost" id="mReset">Reset to original size</button><button class="btn primary" id="mApply">Apply to all pages</button></div>
+</div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h3 id="mTitle"></h3><p id="mText"></p><div class="mbtns" id="mBtns"></div></div></div>
 
 <script>
@@ -352,13 +405,13 @@ const $=s=>document.querySelector(s);
 const COLORS=[['Yellow','#ffd400'],['Green','#4ade3b'],['Pink','#ff4fa0'],['Blue','#3fa9ff'],['Orange','#ff9a1f']];
 const ALPHA=.45, ZOOMS=[.5,.75,1,1.25,1.5,1.75,2,2.5,3];
 const HINTS={
- select:'Select text and copy it with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>C</kbd>. Click an image to move or resize it. Drop or paste images onto a page.',
+ select:'Select text and copy it with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>C</kbd>. Click an image to move or resize it. Drop or paste images onto a page. Drag the handle beside a page edge to widen its margin.',
  smart:'Drag across words to highlight text. Drag over figures or scanned areas to paint. Hold <kbd>Shift</kbd> for a level stroke.',
  text:'Select words to highlight them. Works where the page has real, selectable text.',
  marker:'Paint over anything, like a real highlighter. Hold <kbd>Shift</kbd> to keep the stroke level.',
  ink:'Draw or doodle with the pen. Hold <kbd>Shift</kbd> for a straight line. Pick its colour and thickness in the bar above.',
  box:'Drag a rectangle over a region: a figure, an equation, a scanned paragraph.',
- note:'Click anywhere on a page to add a note, then type. Select words in a note and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>, <kbd>I</kbd> or <kbd>U</kbd> to style them.',
+ note:'Click anywhere on a page to add a note, then type. Select words in a note and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>, <kbd>I</kbd> or <kbd>U</kbd> to style them. Need more room? Drag the handle beside a page edge to widen its margin.',
  eraser_whole:'Click or drag across a highlight or note to remove all of it.',
  eraser_brush:'Brush over highlights and drawings to erase only the parts you touch. Notes and images are not affected.'};
 const FONTS={
@@ -380,7 +433,7 @@ const NF0={font:'sans',size:12,al:'left',color:'#1b1b1b',bg:'',rad:0,bd:'none',b
 const npad=n=>n.size*.35;
 const S={doc:null,bytes:null,name:'',key:'',pages:[],items:[],undo:[],redo:[],tool:'smart',color:COLORS[0][1],alpha:ALPHA,size:14,zoom:1.25,nid:1,draft:null,customs:[],emode:'whole',esize:16,nf:{...NF0},active:null,pen:{color:'#1b1b1b',w:2},layout:[],orig:[],selImg:null};
 const viewer=$('#viewer'),main=$('#main');
-let DL=null, idrag=null, ndrag=null, drag=null, visible=new Set(), io=null;
+let DL=null, idrag=null, ndrag=null, mdrag=null, drag=null, visible=new Set(), io=null;
 try{window.claude?.use?.('downloads').then(d=>{DL=d}).catch(()=>{})}catch{}
 try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch{}
 
@@ -434,18 +487,24 @@ function swatches(){
 }
 function markColor(){document.querySelectorAll('#colors .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.color))}
 function updDots(){document.querySelectorAll('.tool .dot').forEach(d=>d.parentElement.style.setProperty('--dot',d.parentElement.dataset.t==='ink'?S.pen.color:S.color))}
-function setTool(t){S.tool=t;document.querySelectorAll('.tool[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+function setTool(t){const prev=S.tool;S.tool=t;document.querySelectorAll('.tool[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
  document.body.classList.toggle('drawing',t==='marker'||t==='box'||t==='eraser'||t==='ink');document.body.classList.toggle('erasing',t==='eraser'&&S.emode==='whole');document.body.classList.toggle('textonly',t==='text');document.body.classList.toggle('notetool',t==='note');document.body.classList.toggle('selectmode',t==='select');
  if(t!=='note'&&t!=='smart'&&t!=='text'&&t!=='select')deactivate();
  if(t!=='select'&&S.selImg!=null)selectImg(null);
- $('#hint').innerHTML=t==='eraser'?HINTS['eraser_'+S.emode]:HINTS[t];savePrefs();showCtx();ringOff()}
+ $('#hint').innerHTML=t==='eraser'?HINTS['eraser_'+S.emode]:HINTS[t];savePrefs();showCtx();ringOff();
+ if(prev!==t&&['smart','text','marker','box'].includes(t))highlightSelection()}
 function preview(){
  $('#alphaV').textContent=Math.round(S.alpha*100)+'%';$('#sizeV').textContent=S.size+' pt';$('#alpha').value=Math.round(S.alpha*100);$('#size').value=S.size;
- if(/^#[0-9a-f]{6}$/i.test(S.color))$('#custom').value=S.color;updDots();
+ if(/^#[0-9a-f]{6}$/i.test(S.color))$('#custom').value=S.color;updDots();fillAll();
 }
+function fillRng(el){const a=+el.min||0,b=+el.max||100;el.style.setProperty('--p',((+el.value-a)/(b-a)*100)+'%')}
+function fillAll(){document.querySelectorAll('.rng input').forEach(fillRng)}
+document.addEventListener('input',e=>{if(e.target.matches?.('.rng input'))fillRng(e.target)});
 function setColor(c){S.color=c;markColor();preview();savePrefs();if(S.tool==='eraser'||S.tool==='note'||S.tool==='select'||S.tool==='ink')setTool('smart')}
 function addCustom(c){c=c.toLowerCase();if(!COLORS.some(x=>x[1]===c)&&!S.customs.includes(c)){S.customs.push(c);if(S.customs.length>6)S.customs.shift();savePrefs();swatches()}setColor(c)}
 $('#tools').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTool(b.dataset.t)};
+// clicking a tool or colour must not clear the text the reader has selected, so switching to a highlighter can mark it
+for(const el of[$('#tools'),$('#colors')])el.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('#colors').onclick=e=>{const b=e.target.closest('[data-c]');if(b)setColor(b.dataset.c)};
 $('#colors').ondblclick=e=>{const b=e.target.closest('.sw.c');if(!b)return;S.customs=S.customs.filter(c=>c!==b.dataset.c);savePrefs();swatches()};
 $('#custom').oninput=e=>{S.color=e.target.value;markColor();preview()};
@@ -578,27 +637,65 @@ async function buildPages(){
   let page=null,vp1;
   if(L.pid[0]==='o'){const k=+L.pid.slice(1);page=S.orig[k]||(S.orig[k]=await S.doc.getPage(k));vp1=page.getViewport({scale:1})}
   else{const w=L.w,h=L.h;vp1={width:w,height:h,transform:[1,0,0,-1,0,h],convertToPdfPoint:(x,y)=>[x,h-y]}}
-  pages.push({L,i,page,vp1});
+  pages.push({L,i,page,vp0:vp1});
  }
  if(building!==run)return;
- io?.disconnect();visible.clear();viewer.innerHTML='';S.pages=[];
- for(const{L,i,page,vp1}of pages){
+ const st=main.scrollTop,sl=main.scrollLeft;io?.disconnect();visible.clear();viewer.innerHTML='';S.pages=[];
+ for(const{L,i,page,vp0}of pages){
+  const ml=Math.max(0,+L.ml||0),mr=Math.max(0,+L.mr||0),vp1=extVp(vp0,ml,mr);
   const box=document.createElement('div');box.className='page';box.dataset.i=i;
-  box.innerHTML='<canvas class="pdf"></canvas><div class="imgs"></div><canvas class="hl"></canvas><div class="textLayer"></div><div class="notes"></div><div class="lbl"><b>'+(i+1)+'</b><span class="kind"></span><span class="pctl"><button data-pg="before" data-tip="Insert a blank page before this one">'+ICON('arrow-up-to-line')+'Page above</button><button data-pg="after" data-tip="Insert a blank page after this one">'+ICON('arrow-down-to-line')+'Page below</button><button class="pdel" data-pg="del" data-tip="Delete this page" aria-label="Delete page">'+ICON('trash-2')+'</button></span></div>';
+  box.innerHTML='<canvas class="pdf"></canvas><div class="imgs"></div><div class="pgedge" hidden></div><canvas class="hl"></canvas><div class="textLayer"></div><div class="notes"></div><span class="mh l" data-side="l" data-tip="Drag to widen the left margin"></span><span class="mh r" data-side="r" data-tip="Drag to widen the right margin"></span><div class="lbl"><b>'+(i+1)+'</b><span class="kind"></span><span class="pctl">'+(ml||mr?'<button data-pg="mall" data-tip="Give every page these margins">Margins to all</button><button data-pg="mreset" data-tip="Remove the extra margin from this page">Reset margins</button>':'')+'<button data-pg="before" data-tip="Insert a blank page before this one">'+ICON('arrow-up-to-line')+'Page above</button><button data-pg="after" data-tip="Insert a blank page after this one">'+ICON('arrow-down-to-line')+'Page below</button><button class="pdel" data-pg="del" data-tip="Delete this page" aria-label="Delete page">'+ICON('trash-2')+'</button></span></div>';
   viewer.appendChild(box);
-  S.pages.push({n:L.pid,idx:i,blank:!page,page,vp1,box,cv:box.querySelector('canvas.pdf'),imgs:box.querySelector('.imgs'),imgEls:new Map(),hl:box.querySelector('canvas.hl'),tl:box.querySelector('.textLayer'),kind:box.querySelector('.lbl .kind'),notes:box.querySelector('.notes'),noteEls:new Map(),rendered:0,task:null,text:null});
+  S.pages.push({n:L.pid,idx:i,blank:!page,page,vp1,base:vp0,ml,mr,edge:box.querySelector('.pgedge'),box,cv:box.querySelector('canvas.pdf'),imgs:box.querySelector('.imgs'),imgEls:new Map(),hl:box.querySelector('canvas.hl'),tl:box.querySelector('.textLayer'),kind:box.querySelector('.lbl .kind'),notes:box.querySelector('.notes'),noteEls:new Map(),rendered:0,task:null,text:null});
  }
- layout();
+ layout();main.scrollTop=st;main.scrollLeft=sl;
  io=new IntersectionObserver(es=>{for(const e of es){const p=S.pages[+e.target.dataset.i];if(!p)continue;if(e.isIntersecting){visible.add(p);render(p)}else visible.delete(p)}updPinfo()},{root:main,rootMargin:'600px 0px'});
  S.pages.forEach(p=>io.observe(p.box));
  if(S.scrollTo!=null){const p=S.pages[S.scrollTo];S.scrollTo=null;if(p)p.box.scrollIntoView({block:'center'})}
  updUi();
  $('#docName').textContent=S.name;$('#docMeta').textContent=S.pages.length+(S.pages.length===1?' page':' pages');
 }
+/* ---------- extended margins: extra paper beside a page; marks keep page coordinates that start at the extended left edge ---------- */
+const MMAX=600;
+function extVp(v,ml,mr){if(!ml&&!mr)return v;const[a,b,c,d,e,f]=v.transform;return{width:v.width+ml+mr,height:v.height,transform:[a,b,c,d,e+ml,f],convertToPdfPoint:(x,y)=>v.convertToPdfPoint(x-ml,y)}}
+function shiftItem(it,dx){const m={...it};if(m.rects)m.rects=m.rects.map(r=>[+(r[0]+dx).toFixed(2),r[1],r[2],r[3]]);if(m.pts)m.pts=m.pts.map(q=>[+(q[0]+dx).toFixed(2),q[1]]);if(typeof m.x==='number')m.x=+(m.x+dx).toFixed(2);return m}
+function setMargins(list){
+ const before=S.layout.slice(),nl=before.slice(),add=[],del=[];
+ for(const[p,ml,mr]of list){
+  const L=nl[p.idx],a=Math.round(Math.max(0,Math.min(MMAX,ml))),b=Math.round(Math.max(0,Math.min(MMAX,mr))),oa=+L.ml||0;
+  if(a===oa&&b===(+L.mr||0))continue;
+  const e={...L};if(a)e.ml=a;else delete e.ml;if(b)e.mr=b;else delete e.mr;nl[p.idx]=e;
+  if(a!==oa)for(const it of S.items)if(it.page===p.n){del.push(it);add.push(shiftItem(it,a-oa))}
+ }
+ if(nl.every((L,k)=>L===before[k]))return false;
+ commit({add,del,lay:[before,nl]});return true;
+}
+const restoreHint=()=>{$('#hint').innerHTML=S.tool==='eraser'?HINTS['eraser_'+S.emode]:HINTS[S.tool]};
+/* page width popover: one command for every page */
+{const pop=$('#margPop'),bt=$('#marg'),iL=$('#mL'),iR=$('#mR'),lk=$('#mLink'),IN=72;
+ const cl=v=>Math.max(0,Math.min(8,Math.round((+v||0)*4)/4)),linked=()=>lk.getAttribute('aria-pressed')==='true';
+ const desc=(l,r)=>l===r?l+' in on each side':[l&&l+' in on the left',r&&r+' in on the right'].filter(Boolean).join(' and ');
+ function prev(){const p=currentPage(),k=40/(p?p.base.width:612)*IN;for(const[el,v]of[[$('#mpL'),cl(iL.value)],[$('#mpR'),cl(iR.value)]]){el.style.width=Math.min(60,v*k)+'px';el.style.visibility=v?'visible':'hidden'}$('#mReset').disabled=!S.pages.some(p=>p.ml||p.mr)}
+ function set(side,v){v=cl(v);(side==='l'?iL:iR).value=v;if(linked())(side==='l'?iR:iL).value=v;prev()}
+ function open(){const p=currentPage();let l=p?p.ml/IN:0,r=p?p.mr/IN:0;if(!l&&!r)l=r=1;iL.value=cl(l);iR.value=cl(r);lk.setAttribute('aria-pressed',iL.value===iR.value);
+  pop.hidden=false;bt.setAttribute('aria-expanded','true');const b=bt.getBoundingClientRect();pop.style.top=b.bottom+8+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,b.right-pop.offsetWidth))+'px';prev();iL.focus();iL.select()}
+ function close(){pop.hidden=true;bt.setAttribute('aria-expanded','false')}
+ bt.onclick=()=>pop.hidden?open():close();
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!bt.contains(e.target))close()},true);
+ addEventListener('resize',close);
+ pop.addEventListener('keydown',e=>{if(e.key==='Escape'){close();bt.focus()}else if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('#mApply').click()}e.stopPropagation()});
+ for(const[i,s]of[[iL,'l'],[iR,'r']]){i.oninput=()=>{if(linked())(s==='l'?iR:iL).value=i.value;prev()};i.onchange=()=>set(s,i.value)}
+ pop.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const s=b.dataset.st[0];set(s,cl((s==='l'?iL:iR).value)+(b.dataset.st[1]==='+'?.25:-.25))});
+ lk.onclick=()=>{const on=!linked();lk.setAttribute('aria-pressed',on);if(on)set('l',iL.value)};
+ $('#mApply').onclick=()=>{if(!S.doc)return;const l=cl(iL.value),r=cl(iR.value),ch=setMargins(S.pages.map(p=>[p,l*IN,r*IN]));close();
+  toast(!ch?'Every page already has these margins.':l||r?'Every page now has '+desc(l,r)+' of extra paper.':'All pages are back to their original size.')};
+ $('#mReset').onclick=()=>{const ch=setMargins(S.pages.map(p=>[p,0,0]));close();if(ch)toast('All pages are back to their original size. Press Ctrl/Cmd+Z to undo.')};
+}
 function currentPage(){const top=main.getBoundingClientRect().top+main.clientHeight/3;return S.pages.find(p=>p.box.getBoundingClientRect().bottom>top)||S.pages[0]}
 viewer.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;pageAction(b.dataset.pg,+b.closest('.page').dataset.i)});
 function pageAction(a,i){
- const ref=S.pages[i].vp1,before=S.layout.slice();
+ if(a==='mall'||a==='mreset'){const src=S.pages[i];if(setMargins(a==='mall'?S.pages.map(p=>[p,src.ml,src.mr]):[[src,0,0]]))toast(a==='mall'?'Every page now has these margins.':'Margins reset for page '+(i+1)+'.');return}
+ const ref=S.pages[i].base,before=S.layout.slice();
  if(a==='del'){
   if(S.layout.length<=1){toast('A document needs at least one page.');return}
   const pid=S.layout[i].pid;commit({add:[],del:S.items.filter(it=>it.page===pid),lay:[before,S.layout.filter((_,k)=>k!==i)]});
@@ -608,7 +705,8 @@ function pageAction(a,i){
 }
 function layout(){
  $('#zfit').textContent=Math.round(S.zoom*100)+'%';
- for(const p of S.pages){p.box.style.width=p.vp1.width*S.zoom+'px';p.box.style.height=p.vp1.height*S.zoom+'px';p.box.style.setProperty('--scale-factor',S.zoom);p.rendered=0}
+ for(const p of S.pages){p.box.style.width=p.vp1.width*S.zoom+'px';p.box.style.height=p.vp1.height*S.zoom+'px';p.box.style.setProperty('--scale-factor',S.zoom);p.rendered=0;
+  if(p.edge){const on=!!(p.ml||p.mr);p.edge.hidden=!on;if(on)Object.assign(p.edge.style,{left:p.ml*S.zoom+'px',width:p.base.width*S.zoom+'px',borderLeftWidth:p.ml?'1px':'0',borderRightWidth:p.mr?'1px':'0'})}}
  S.pages.forEach(p=>{syncNotes(p);syncImgs(p)});
  visible.forEach(render);
 }
@@ -618,8 +716,8 @@ async function render(p){
  const dpr=Math.min(devicePixelRatio||1,2);
  if(p.blank){const c=document.createElement('canvas');c.className='pdf';c.width=Math.floor(p.vp1.width*z*dpr);c.height=Math.floor(p.vp1.height*z*dpr);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);p.cv.replaceWith(c);p.cv=c;p.hl.width=c.width;p.hl.height=c.height;drawHl(p);p.kind.textContent='Blank page';return}
  const vp=p.page.getViewport({scale:z});
- const c=document.createElement('canvas');c.className='pdf';c.width=Math.floor(vp.width*dpr);c.height=Math.floor(vp.height*dpr);
- const task=p.page.render({canvasContext:c.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null});p.task=task;
+ const c=document.createElement('canvas');c.className='pdf';c.width=Math.floor(p.vp1.width*z*dpr);c.height=Math.floor(vp.height*dpr);
+ const task=p.page.render({canvasContext:c.getContext('2d'),viewport:vp,transform:(dpr!==1||p.ml)?[dpr,0,0,dpr,p.ml*z*dpr,0]:null});p.task=task;
  try{await task.promise}catch(e){return}
  if(p.rendered!==z)return;
  p.cv.replaceWith(c);p.cv=c;
@@ -628,7 +726,7 @@ async function render(p){
   if(!p.text){p.text=await p.page.getTextContent();const has=p.text.items.some(i=>i.str&&i.str.trim());p.kind.textContent=has?'Selectable text':'Scanned image, use the marker or box';p.hasText=has}
   if(p.rendered!==z)return;
   const tl=document.createElement('div');tl.className='textLayer';
-  p.tl.replaceWith(tl);p.tl=tl;
+  p.tl.replaceWith(tl);p.tl=tl;if(p.ml||p.mr)Object.assign(tl.style,{left:p.ml*z+'px',right:'auto',width:p.base.width*z+'px'});
   await pdfjsLib.renderTextLayer({textContentSource:p.text,container:tl,viewport:vp,textDivs:[]}).promise;
   const end=document.createElement('div');end.className='endOfContent';tl.appendChild(end);
  }catch(e){console.warn(e)}
@@ -689,7 +787,9 @@ function hitNote(p,n,[x,y]){const el=p.noteEls.get(n.id),h=el?el.offsetHeight/S.
 function eraseAt(p,pt){const gone=S.items.filter(i=>i.page===p.n&&i.type!=='erase'&&(i.type==='note'?hitNote(p,i,pt):hit(i,pt)));if(!gone.length)return;const ids=new Set(gone.map(i=>i.id));S.items=S.items.filter(i=>!ids.has(i.id));drag.hits.push(...gone);drawHl(p);updUi()}
 viewer.addEventListener('pointerdown',e=>{
  const box=e.target.closest('.page');if(!box||e.button!==0||e.target.closest('.lbl'))return;
- const p=S.pages[+box.dataset.i],t=S.tool,onText=e.target.tagName==='SPAN'&&e.target.closest('.textLayer');
+ const p=S.pages[+box.dataset.i],t=S.tool,mh=e.target.closest('.mh');
+ if(mh){e.preventDefault();getSelection().removeAllRanges();const side=mh.dataset.side;mdrag={p,side,v0:side==='l'?p.ml:p.mr,v:null,sx:e.clientX,el:mh};mh.classList.add('on');try{mh.setPointerCapture(e.pointerId)}catch{}return}
+ const onText=e.target.tagName==='SPAN'&&e.target.closest('.textLayer');
  const fr=e.target.closest('.imsel');
  if(fr){const it=S.items.find(i=>i.id===+fr.dataset.id);if(!it)return;e.preventDefault();
   if(e.target.closest('.x')){deleteItem(it);return}
@@ -723,6 +823,11 @@ viewer.addEventListener('pointerdown',e=>{
 let raf=0;
 viewer.addEventListener('pointermove',e=>{
  ring(e);
+ if(mdrag){const{p,side,v0,sx}=mdrag,z=S.zoom,d=(e.clientX-sx)/z*(side==='l'?-1:1),v=Math.round(Math.max(0,Math.min(MMAX,v0+d)));mdrag.v=v;
+  let pv=p.box.querySelector('.mprev');if(!pv){pv=document.createElement('div');pv.className='mprev';p.box.appendChild(pv)}
+  const dv=v-v0;pv.style.left=(side==='l'?-dv*z:0)+'px';pv.style.width=(p.vp1.width+dv)*z+'px';
+  $('#hint').textContent=(side==='l'?'Left':'Right')+' margin: +'+v+' pt'+(v?' ('+(v/72).toFixed(1)+' in)':'')+'. Release to apply.';
+  return}
  if(idrag){const{it,el,img,kind,sx,sy,p}=idrag,z=S.zoom,dx=(e.clientX-sx)/z,dy=(e.clientY-sy)/z;idrag.moved=true;let g;
   if(kind==='mv')g={x:Math.max(-it.w*.8,Math.min(p.vp1.width-it.w*.2,it.x+dx)),y:Math.max(-it.h*.8,Math.min(p.vp1.height-it.h*.2,it.y+dy)),w:it.w,h:it.h};
   else{const w=Math.max(16,it.w+Math.max(dx,dy*it.w/it.h));g={x:it.x,y:it.y,w,h:w*it.h/it.w}}
@@ -742,6 +847,9 @@ viewer.addEventListener('pointermove',e=>{
  if(!raf)raf=requestAnimationFrame(()=>{raf=0;drag&&drawHl(drag.p)});
 });
 function endDrag(){
+ if(mdrag){const{p,side,v,v0,el}=mdrag;mdrag=null;el.classList.remove('on');p.box.querySelector('.mprev')?.remove();restoreHint();
+  if(v!=null&&v!==v0&&setMargins([[p,side==='l'?v:p.ml,side==='r'?v:p.mr]]))toast(v>v0?'Margin widened. “Margins to all” under the page matches every page.':'Margin narrowed.');
+  return}
  if(idrag){const{it,g,moved}=idrag;idrag=null;if(moved&&g)replaceItem(it,{x:+g.x.toFixed(2),y:+g.y.toFixed(2),w:+g.w.toFixed(2),h:+g.h.toFixed(2)});return}
  if(ndrag){const{n,el,kind,moved}=ndrag,z=S.zoom;ndrag=null;
   if(moved){const patch=kind==='mv'?{x:+(parseFloat(el.style.left)/z).toFixed(2),y:+(parseFloat(el.style.top)/z).toFixed(2)}:{w:+(parseFloat(el.style.width)/z).toFixed(2)};replaceNote(n,patch)}
@@ -756,6 +864,12 @@ viewer.addEventListener('pointerup',endDrag);viewer.addEventListener('pointercan
 /* ---------- text highlighting ---------- */
 document.addEventListener('pointerup',()=>{S.pages.forEach(p=>p.tl.classList.remove('selecting'));if(S.tool==='smart'||S.tool==='text')setTimeout(captureSel,0)});
 document.addEventListener('keyup',e=>{if(e.shiftKey&&(S.tool==='smart'||S.tool==='text')&&/Arrow|Home|End/.test(e.key))captureSel()});
+function highlightSelection(){
+ const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
+ const rg=sel.getRangeAt(0),sc=rg.startContainer.nodeType===1?rg.startContainer:rg.startContainer.parentElement;
+ if(!viewer.contains(rg.commonAncestorContainer)||sc?.closest?.('.nt'))return;
+ const n=S.undo.length;captureSel();if(S.undo.length>n)toast('Highlighted the selected text.');
+}
 function captureSel(){
  if(document.activeElement?.closest?.('.nt,#ctx'))return;
  const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
@@ -796,7 +910,7 @@ const ringEl=$('#ring');
 function ringOff(){ringEl.style.display='none'}
 function ring(e){
  const br=S.tool==='eraser'&&S.emode==='brush',mk=S.tool==='marker',ik=S.tool==='ink';
- if(e.pointerType!=='mouse'||!(br||mk||ik)||!e.target.closest('.page')||e.target.closest('.lbl')){ringOff();return}
+ if(e.pointerType!=='mouse'||!(br||mk||ik)||!e.target.closest('.page')||e.target.closest('.lbl,.mh')){ringOff();return}
  const d=Math.max(4,(br?S.esize:ik?S.pen.w:S.size)*S.zoom);ringEl.classList.toggle('sq',br);Object.assign(ringEl.style,{display:'block',width:d+'px',height:d+'px',left:e.clientX+'px',top:e.clientY+'px',borderColor:br?'#1b1b1b':ik?S.pen.color:S.color});
 }
 viewer.addEventListener('pointerleave',ringOff);
@@ -825,7 +939,7 @@ function readRuns(ed){
  if(last.nodeName==='BR'){const l=out[out.length-1];if(l&&l.t.endsWith('\n')){l.t=l.t.slice(0,-1);if(!l.t)out.pop()}}
  return out.filter(r=>r.t).map(r=>{const o={t:r.t};if(r.b)o.b=1;if(r.i)o.i=1;if(r.u)o.u=1;return o});
 }
-function showCtx(){
+function showCtx(){fillAll();
  const er=S.tool==='eraser',nn=S.tool==='note'||S.active!=null,pn=S.tool==='ink'&&!nn,hl=['smart','text','marker','box'].includes(S.tool)&&!nn;
  $('#ctxErase').hidden=!er||nn;$('#ctxNote').hidden=!nn;$('#ctxPen').hidden=!pn;$('#ctxHl').hidden=!hl;$('#ctx').hidden=!er&&!nn&&!pn&&!hl;
  const sz=S.tool==='smart'||S.tool==='marker';$('#sizeL').hidden=!sz;$('#sizeDiv').hidden=!sz;
@@ -987,7 +1101,7 @@ async function placeImage(p,pt,file){
 /* ---------- pen ---------- */
 function penUi(){
  $('#penDots').innerHTML=PEN_COLORS.map(c=>`<button class="sw" data-pc="${c}" style="--c:${c}" aria-label="Pen colour ${c}" aria-pressed="${c===S.pen.color}"></button>`).join('');updDots();
- $('#penColor').value=S.pen.color;$('#penW').value=S.pen.w;$('#penWV').textContent=S.pen.w+' pt';
+ $('#penColor').value=S.pen.color;$('#penW').value=S.pen.w;$('#penWV').textContent=S.pen.w+' pt';fillAll();
 }
 $('#penDots').onclick=e=>{const b=e.target.closest('[data-pc]');if(b){S.pen.color=b.dataset.pc;savePrefs();penUi()}};
 $('#penColor').oninput=e=>{S.pen.color=e.target.value;savePrefs();document.querySelectorAll('#penDots .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pc===S.pen.color));updDots()};
@@ -1004,6 +1118,8 @@ async function buildPdf(){
  for(let k=pdf.getPageCount();k>=1;k--)if(!keep.has(k))pdf.removePage(k-1);
  S.layout.forEach((L,i)=>{if(L.pid[0]==='b')pdf.insertPage(i,[L.w,L.h])});
  const pages=pdf.getPages();
+ // extended margins: grow each page's box so the extra paper (and anything written there) is part of the PDF
+ for(const p of S.pages){if(!p.ml&&!p.mr)continue;const W=p.base.width,H=p.base.height,cs=[[-p.ml,0],[W+p.mr,0],[-p.ml,H],[W+p.mr,H]].map(([x,y])=>p.base.convertToPdfPoint(x,y)),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,pg=pages[p.idx];pg.setMediaBox(x0,y0,w,h);pg.setCropBox(x0,y0,w,h)}
  try{document.activeElement?.closest?.('.nt')&&document.activeElement.blur()}catch{}
  try{await document.fonts.ready}catch{}
  for(const p of S.pages){
