@@ -411,7 +411,7 @@ const HINTS={
  marker:'Paint over anything, like a real highlighter. Hold <kbd>Shift</kbd> to keep the stroke level.',
  ink:'Draw or doodle with the pen. Hold <kbd>Shift</kbd> for a straight line. Pick its colour and thickness in the bar above.',
  box:'Drag a rectangle over a region: a figure, an equation, a scanned paragraph.',
- note:'Click anywhere on a page to add a note, then type. Select words in a note and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>, <kbd>I</kbd> or <kbd>U</kbd> to style them. Need more room? Drag the handle beside a page edge to widen its margin.',
+ note:'Click anywhere on a page to add a note, then type. Select words in a note and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>, <kbd>I</kbd> or <kbd>U</kbd> to style them. Paste markdown or formatted text from a chat and it keeps its bold, italics, headings and lists (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> pastes plain). Need more room? Drag the handle beside a page edge to widen its margin.',
  eraser_whole:'Click or drag across a highlight or note to remove all of it.',
  eraser_brush:'Brush over highlights and drawings to erase only the parts you touch. Notes and images are not affected.'};
 const FONTS={
@@ -1039,9 +1039,105 @@ viewer.addEventListener('focusout',e=>{
 });
 viewer.addEventListener('paste',e=>{
  if(!isEd(e.target.closest?.('.ed')))return;e.preventDefault();
- const t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\r\n?/g,'\n');
+ const cd=e.clipboardData||window.clipboardData,t=(cd.getData('text/plain')||'').replace(/\r\n?/g,'\n'),h=cd.getData('text/html')||'',plain=Date.now()-plainPaste<1500;plainPaste=0;
+ // markdown (a chat's copy button) or formatted HTML (text selected on a page) keeps its bold, italics, headings and lists
+ let runs=null;
+ if(!plain){try{if(MD_HINT.test(t))runs=mdToRuns(t);else if(/<(b|strong|em|i|u|h[1-6]|li|blockquote|table|pre)\b/i.test(h))runs=htmlToRuns(h)}catch(err){console.warn(err);runs=null}}
+ if(runs&&runs.length){
+  document.execCommand('insertHTML',false,runsHtml(runs));
+  if(!ls.get('ph.mdtip')){ls.set('ph.mdtip','1');toast('Pasted with formatting. Press Ctrl/Cmd+Shift+V to paste plain text.')}
+  return}
  t.split('\n').forEach((part,i)=>{if(i)document.execCommand('insertLineBreak');if(part)document.execCommand('insertText',false,part)});
 });
+/* ---------- markdown & formatted paste: converts to the note's own styles (bold, italic, underline, line breaks) ---------- */
+let plainPaste=0;
+function runBuf(){
+ const out=[],tail=()=>{let s='';for(let k=out.length-1;k>=0&&s.length<2;k--)s=out[k].t+s;return s};
+ const B={out,tail,fresh:false,
+  push(t,st){if(!t)return;st=st||{};if(t.trim())B.fresh=false;const b=st.b?1:0,i=st.i?1:0,u=st.u?1:0,l=out[out.length-1];if(l&&l.b===b&&l.i===i&&l.u===u)l.t+=t;else out.push({t,b,i,u})},
+  nl(){if(B.fresh)return;if(out.length&&!tail().endsWith('\n'))B.push('\n')},
+  blank(){if(B.fresh||!out.length)return;B.nl();if(!tail().endsWith('\n\n'))B.push('\n')},
+  done(){
+   for(const r of out)r.t=r.t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+   while(out.length){const l=out[out.length-1];l.t=l.t.replace(/\s+$/,'');if(l.t)break;out.pop()}
+   while(out.length){const f=out[0];f.t=f.t.replace(/^\s*\n/,'');if(f.t)break;out.shift()}
+   return out.filter(r=>r.t).map(r=>{const o={t:r.t};if(r.b)o.b=1;if(r.i)o.i=1;if(r.u)o.u=1;return o})}};
+ return B;
+}
+const MD_HINT=/(^|\n)[ \t]{0,3}(#{1,6}[ \t]|[-*+][ \t]+\S|\d+[.)][ \t]+\S|>[ \t]?\S|```|\|.*\|[ \t]*(\n|$))|\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\)/;
+const MD_INLINE=/\\([\\`*_{}\[\]()#+\-.!~|>])|`([^`\n]+)`|!?\[([^\]\n]*)\]\(([^)\s]*)(?:\s+"[^"]*")?\)|(\*\*\*|___)(?=\S)(.*?\S)\5|(\*\*|__)(?=\S)(.*?\S)\7|\*(?=[^\s*])(.*?[^\s*])\*|(?<!\w)_(?=\S)([^_]*?\S)_(?!\w)|~~(?=\S)(.*?\S)~~|<(https?:\/\/[^>\s]+)>/g;
+function mdInline(B,s,st){
+ const re=new RegExp(MD_INLINE.source,'g');let last=0,m;
+ while((m=re.exec(s))){
+  B.push(s.slice(last,m.index),st);last=re.lastIndex;
+  if(m[1]!=null)B.push(m[1],st);
+  else if(m[2]!=null)B.push(m[2],st);
+  else if(m[3]!=null)mdInline(B,m[3]||m[4],st);
+  else if(m[6]!=null)mdInline(B,m[6],{...st,b:1,i:1});
+  else if(m[8]!=null)mdInline(B,m[8],{...st,b:1});
+  else if(m[9]!=null)mdInline(B,m[9],{...st,i:1});
+  else if(m[10]!=null)mdInline(B,m[10],{...st,i:1});
+  else if(m[11]!=null)mdInline(B,m[11],st);
+  else if(m[12]!=null)B.push(m[12],st);
+ }
+ B.push(s.slice(last),st);
+}
+const TSEP=/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+const tableCells=l=>l.trim().replace(/^\|/,'').replace(/(?<!\\)\|$/,'').split(/(?<!\\)\|/).map(c=>c.trim());
+function mdToRuns(src){
+ const B=runBuf(),L=src.replace(/\r\n?/g,'\n').split('\n'),stack=[];let code=false,gap=false,started=false;
+ const line=()=>{if(started){if(gap)B.blank();else B.nl()}started=true;gap=false};
+ const depth=w=>{while(stack.length&&stack[stack.length-1]>w)stack.pop();if(!stack.length||stack[stack.length-1]<w)stack.push(w);return stack.length-1};
+ for(let k=0;k<L.length;k++){
+  let s=L[k],m,st={},pre='';
+  if(/^\s*(```|~~~)/.test(s)){code=!code;continue}
+  if(code){line();B.push(s.replace(/\t/g,'  '));continue}
+  if(!s.trim()){gap=true;continue}
+  if(TSEP.test(s)&&/\|/.test(s+(L[k-1]||'')))continue;
+  if(/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(s)){line();B.push('———');stack.length=0;continue}
+  if((m=s.match(/^\s{0,3}(#{1,6})\s+(.*?)(\s+#+)?\s*$/))){s=m[2];st={b:1};stack.length=0}
+  else{
+   let q=0;while((m=s.match(/^\s{0,3}>\s?(.*)$/))){s=m[1];q++}
+   if(q)st={i:1};
+   if((m=s.match(/^(\s*)[-*+]\s+(?:\[([ xX])\]\s+)?(.*)$/))){const d=depth(m[1].replace(/\t/g,'    ').length);pre='    '.repeat(d)+(m[2]!=null?(m[2]===' '?'[ ] ':'[x] '):(d?'– ':'• '));s=m[3]}
+   else if((m=s.match(/^(\s*)(\d+)[.)]\s+(.*)$/))){const d=depth(m[1].replace(/\t/g,'    ').length);pre='    '.repeat(d)+m[2]+'. ';s=m[3]}
+   else if(/^\s*\|.*\|\s*$/.test(s)){const head=TSEP.test(L[k+1]||'');line();tableCells(s).forEach((c,j)=>{if(j)B.push('  |  ');mdInline(B,c,head?{b:1}:{})});continue}
+   else{if(!/^\s/.test(s))stack.length=0;else if(stack.length)pre='    '.repeat(stack.length);s=s.trim()}
+  }
+  line();if(pre)B.push(pre);mdInline(B,s.trim(),st);
+ }
+ return B.done();
+}
+function htmlToRuns(html){
+ const doc=new DOMParser().parseFromString(html,'text/html'),B=runBuf();
+ const BLOCK=/^(P|DIV|H[1-6]|LI|UL|OL|BLOCKQUOTE|PRE|TR|TABLE|THEAD|TBODY|SECTION|ARTICLE|HEADER|FOOTER|MAIN|DL|DT|DD|FIGURE|FIGCAPTION|DETAILS|SUMMARY)$/,GAP=/^(P|H[1-6]|UL|OL|BLOCKQUOTE|PRE|TABLE)$/;
+ const walk=(node,st,depth)=>{
+  for(const c of node.childNodes){
+   if(c.nodeType===3){
+    if(st.pre){B.push(c.data.replace(/\t/g,'  '),st);continue}
+    let t=c.data.replace(/\s+/g,' ');const tl=B.tail();if(B.fresh||!tl||/[\n ]$/.test(tl))t=t.replace(/^ /,'');if(t)B.push(t,st);continue}
+   if(c.nodeType!==1)continue;
+   const tag=c.tagName,cs=(c.getAttribute('style')||'').toLowerCase();
+   if(/^(SCRIPT|STYLE|HEAD|META|TITLE|BUTTON|SVG|NOSCRIPT|TEMPLATE|IMG)$/.test(tag)||c.getAttribute('aria-hidden')==='true')continue;
+   if(tag==='BR'){B.push('\n',st);continue}
+   if(tag==='HR'){B.blank();B.push('———');B.blank();continue}
+   const s={...st};
+   if(/^(B|STRONG|H[1-6]|TH|DT|SUMMARY)$/.test(tag)||/font-weight:\s*(bold|[6-9]00)/.test(cs))s.b=1;
+   if(/font-weight:\s*(normal|[1-4]00)/.test(cs))s.b=0;
+   if(/^(I|EM|CITE|VAR|DFN|BLOCKQUOTE)$/.test(tag)||/font-style:\s*italic/.test(cs))s.i=1;
+   if(/^(U|INS)$/.test(tag)||/text-decoration[^;]*underline/.test(cs))s.u=1;
+   if(tag==='PRE')s.pre=1;
+   const blk=BLOCK.test(tag),gap=GAP.test(tag)&&depth===0;
+   if(gap)B.blank();else if(blk)B.nl();
+   if(tag==='LI'){const p=c.parentElement,ol=p&&p.tagName==='OL',n=ol?[...p.children].filter(x=>x.tagName==='LI').indexOf(c)+(parseInt(p.getAttribute('start'))||1):0;B.push('    '.repeat(Math.max(0,depth-1))+(ol?n+'. ':depth>1?'– ':'• '));B.fresh=true}
+   if((tag==='TD'||tag==='TH')&&c.previousElementSibling)B.push('  |  ');
+   walk(c,s,tag==='UL'||tag==='OL'?depth+1:depth);
+   if(gap)B.blank();else if(blk)B.nl();
+  }
+ };
+ walk(doc.body,{},0);
+ return B.done();
+}
 viewer.addEventListener('drop',e=>{if(e.target.closest?.('.ed')){e.preventDefault();e.stopPropagation()}});
 $('#nFont').onchange=e=>fmt({font:e.target.value},true);
 $('#nSize').onchange=e=>{const v=Math.max(6,Math.min(72,Math.round(+e.target.value)||12));fmt({size:v})};
@@ -1244,6 +1340,7 @@ $('#save').onclick=save;
 addEventListener('keydown',e=>{
  const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
  if(e.target.closest?.('.nt')){
+  if(mod&&e.shiftKey&&k==='v')plainPaste=Date.now();
   if(mod&&(k==='b'||k==='i'||k==='u')){e.preventDefault();decorate({b:'bold',i:'italic',u:'underline'}[k]);return}
   if(k==='enter'&&!mod&&!e.altKey&&isEd(e.target)){e.preventDefault();document.execCommand('insertLineBreak');return}
   if(k==='escape'){e.target.blur();deactivate()}
