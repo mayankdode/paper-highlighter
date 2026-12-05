@@ -137,6 +137,12 @@ main{flex:1;overflow:auto;position:relative}
 .mprev{position:absolute;top:0;bottom:0;pointer-events:none;z-index:7;outline:1.5px dashed light-dark(#6B6F7B,#9B9FA9);background:rgba(16,18,24,.035)}
 /* page width popover */
 .ib[aria-expanded=true]{background:var(--hover)}
+.shp{position:fixed;z-index:45;background:var(--panel);border-radius:12px;box-shadow:var(--sh2);padding:10px;display:grid;grid-template-columns:repeat(4,38px);gap:4px}
+.shp .shh{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--muted);padding:0 2px 4px}
+.shp .shf{grid-column:1/-1;font-size:11.5px;color:var(--faint);padding:6px 2px 0;line-height:1.4;max-width:164px}
+.shp button{width:38px;height:38px;border:0;background:none;border-radius:8px;color:var(--ink);display:grid;place-items:center;padding:0}
+.shp button:hover{background:var(--hover)}
+.shp button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
 .pop{position:fixed;z-index:45;width:304px;background:var(--panel);border-radius:14px;box-shadow:var(--sh2);padding:16px 16px 14px}
 .pop h4{margin:0 0 2px;font-size:14px;font-weight:600;letter-spacing:-.005em}
 .pop p{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
@@ -161,15 +167,24 @@ main{flex:1;overflow:auto;position:relative}
 @media(hover:none){.lbl .pctl{opacity:1;transform:none}}
 .imsel{position:absolute;outline:1.5px solid var(--sel);outline-offset:1px;pointer-events:auto;cursor:move;touch-action:none}
 .imsel .h,.inksel .h{position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#fff;border:1.5px solid var(--sel);border-radius:50%;cursor:nwse-resize}
-.imsel .x,.inksel .x,.nt .hd button{width:28px;height:28px;border:0;border-radius:8px;background:#18191D;color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.imsel .x,.inksel .x,.tf .x,.nt .hd button{width:28px;height:28px;border:0;border-radius:8px;background:#18191D;color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .imsel .x,.inksel .x{position:absolute;top:-36px;right:-2px}
 .inksel{position:absolute;outline:1.5px solid var(--sel);outline-offset:0;pointer-events:auto;cursor:move;touch-action:none;transform-origin:50% 50%}
 .inksel .rot{position:absolute;left:50%;top:-31px;width:14px;height:14px;margin-left:-7px;background:#fff;border:1.5px solid var(--sel);border-radius:50%;cursor:grab}
 .inksel .rot::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:16px;margin-left:-.75px;background:var(--sel)}
 .inksel .rot:active{cursor:grabbing}
+.tf{position:absolute;outline:1.5px solid var(--sel);pointer-events:auto;cursor:move;touch-action:none;transform-origin:50% 50%}
+.tf [data-hd]{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:#fff;border:1.5px solid var(--sel);border-radius:3px;box-shadow:0 1px 2px rgba(16,18,24,.15)}
+.tf [data-hd=nw],.tf [data-hd=ne],.tf [data-hd=se],.tf [data-hd=sw]{border-radius:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px}
+.tf [data-hd=nw]{left:0;top:0}.tf [data-hd=n]{left:50%;top:0}.tf [data-hd=ne]{left:100%;top:0}.tf [data-hd=e]{left:100%;top:50%}
+.tf [data-hd=se]{left:100%;top:100%}.tf [data-hd=s]{left:50%;top:100%}.tf [data-hd=sw]{left:0;top:100%}.tf [data-hd=w]{left:0;top:50%}
+.tf [data-hd=rot]{left:50%;top:-30px;margin:0 0 0 -7px;width:14px;height:14px;border-radius:50%;cursor:grab}
+.tf [data-hd=rot]::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:15px;margin-left:-.75px;background:var(--sel)}
+.tf.nw [data-hd=n],.tf.nw [data-hd=s],.tf.nh [data-hd=e],.tf.nh [data-hd=w]{display:none}
+.tf .x{position:absolute;top:-36px;left:calc(100% + 6px)}
 .overink .page,.overink .textLayer span{cursor:move!important}
-.imsel .x:hover,.inksel .x:hover,.nt .hd .del:hover{background:var(--danger)}
-.imsel .x .ic,.inksel .x .ic,.nt .hd .ic{width:15px;height:15px;stroke-width:2}
+.imsel .x:hover,.inksel .x:hover,.tf .x:hover,.nt .hd .del:hover{background:var(--danger)}
+.imsel .x .ic,.inksel .x .ic,.tf .x .ic,.nt .hd .ic{width:15px;height:15px;stroke-width:2}
 
 /* text layer (pdf.js) */
 .textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;text-align:initial;text-size-adjust:none;-webkit-text-size-adjust:none;forced-color-adjust:none;z-index:2}
@@ -197,9 +212,11 @@ main{flex:1;overflow:auto;position:relative}
 .nt .hd{position:absolute;bottom:calc(100% + 8px);left:-4px;display:none;gap:4px}
 .nt.on .hd,.nt:hover .hd{display:flex}
 .nt .hd .grip{cursor:move}
-.nt .rz{position:absolute;top:0;bottom:0;right:-9px;width:12px;cursor:ew-resize;display:none}
+.nt .rz,.nt .rzl{position:absolute;top:0;bottom:0;right:-9px;width:12px;cursor:ew-resize;display:none}
+.nt .rzl{right:auto;left:-9px}
+.nt .rzl::after{content:'';position:absolute;left:3px;top:50%;width:5px;height:20px;margin-top:-10px;border-radius:3px;background:#fff;box-shadow:0 0 0 1.5px var(--sel)}
 .nt .rz::after{content:'';position:absolute;right:3px;top:50%;width:5px;height:20px;margin-top:-10px;border-radius:3px;background:#fff;box-shadow:0 0 0 1.5px var(--sel)}
-.nt.on .rz{display:block}
+.nt.on .rz,.nt.on .rzl{display:block}
 .drawing .nt{pointer-events:none}
 #laser{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:14}
 .lasering .textLayer,.lasering .nt,.lasering .imsel{pointer-events:none}
@@ -269,7 +286,7 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol><symbol id="i-text-select" viewBox="0 0 24 24"><path d="M14 21h1" /> <path d="M14 3h1" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 14v1" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M3 9v1" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M7 12h10" /> <path d="M7 16h6" /> <path d="M7 8h8" /> <path d="M9 21h1" /> <path d="M9 3h1" /></symbol><symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8" /></symbol><symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol><symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol><symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol><symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /> <path d="m18 13-6-6-6 6" /> <path d="M12 7v14" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-text-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /> <path d="M7 22h1a4 4 0 0 0 4-4" /> <path d="M7 2h1a4 4 0 0 1 4 4" /></symbol><symbol id="i-unfold-horizontal" viewBox="0 0 24 24"><path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><circle cx="17" cy="7" r="3"/><path d="M3 21l9.6-9.6"/><path d="M4 15l5-5"/><path d="M9 20l5-5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol><symbol id="i-text-select" viewBox="0 0 24 24"><path d="M14 21h1" /> <path d="M14 3h1" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 14v1" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M3 9v1" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M7 12h10" /> <path d="M7 16h6" /> <path d="M7 8h8" /> <path d="M9 21h1" /> <path d="M9 3h1" /></symbol><symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8" /></symbol><symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol><symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol><symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol><symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /> <path d="m18 13-6-6-6 6" /> <path d="M12 7v14" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-text-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /> <path d="M7 22h1a4 4 0 0 0 4-4" /> <path d="M7 2h1a4 4 0 0 1 4 4" /></symbol><symbol id="i-unfold-horizontal" viewBox="0 0 24 24"><path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><circle cx="17" cy="7" r="3"/><path d="M3 21l9.6-9.6"/><path d="M4 15l5-5"/><path d="M9 20l5-5"/></symbol><symbol id="i-sh-free" viewBox="0 0 24 24"><path d="M3 17c3-6 5-6 7-2s4 4 6-1 3-5 5-3"/></symbol><symbol id="i-sh-line" viewBox="0 0 24 24"><path d="M4 20 20 4"/></symbol><symbol id="i-sh-arrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/></symbol><symbol id="i-sh-darrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/><path d="M13 20H4v-9"/></symbol><symbol id="i-sh-rect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/></symbol><symbol id="i-sh-rrect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/></symbol><symbol id="i-sh-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7"/></symbol><symbol id="i-sh-tri" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></symbol><symbol id="i-sh-rtri" viewBox="0 0 24 24"><path d="M4 4v16h16z"/></symbol><symbol id="i-sh-diamond" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/></symbol><symbol id="i-sh-pent" viewBox="0 0 24 24"><path d="M12 3l9 6.5-3.4 10.5H6.4L3 9.5z"/></symbol><symbol id="i-sh-hex" viewBox="0 0 24 24"><path d="M7 4h10l5 8-5 8H7l-5-8z"/></symbol><symbol id="i-sh-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol></svg>
 <header class="top">
   <button class="brand" id="home" data-tip="Your papers" data-pos="b" aria-label="Your papers"><span class="mark"></span><span class="wm">Paper Highlighter</span></button>
   <div class="crumb" id="crumb"><span class="sep">/</span><span id="docName"></span><span id="docMeta"></span></div>
@@ -325,12 +342,14 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
       <label class="rng" id="esizeL">Size <input id="esize" type="range" min="4" max="60" value="16"><output id="esizeV">16 pt</output></label>
     </div>
     <div id="ctxPen" hidden>
+      <div class="seg" role="group" aria-label="Pen mode"><button id="penFree" data-tip="Draw freehand"><svg class="ic s" aria-hidden="true"><use href="#i-sh-free"/></svg>Draw</button><button id="shapeBtn" aria-haspopup="dialog" aria-expanded="false" data-tip="Draw a shape"><svg class="ic s" aria-hidden="true"><use href="#i-sh-rect"/></svg><span id="shapeLab">Shapes</span><svg class="ic s" style="width:12px;height:12px;margin-left:-3px" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
+      <span class="div"></span>
       <div class="swatches" id="penDots" aria-label="Pen colour"></div>
       <span class="cpick" data-tip="Custom pen colour"><input type="color" id="penColor" value="#1b1b1b" aria-label="Custom pen colour"></span>
       <span class="div"></span>
       <label class="rng">Thickness <input id="penW" type="range" min="0.5" max="16" step="0.5" value="2"><output id="penWV">2 pt</output></label>
-      <span class="div"></span>
-      <div class="seg"><button id="penSnap" data-tip="Turn a rough line, circle, triangle, rectangle or other simple shape into a clean one">Shape assist</button></div>
+      <span id="penSnapWrap" style="display:contents"><span class="div"></span>
+      <div class="seg"><button id="penSnap" data-tip="Turn a rough line, circle, triangle, rectangle or other simple shape into a clean one">Shape assist</button></div></span>
     </div>
     <div id="ctxNote" hidden>
       <span class="lab" id="nLab" hidden>Note</span>
@@ -399,6 +418,7 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
 <div id="ring"></div>
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div class="shp" id="shapePop" hidden role="dialog" aria-label="Shapes"></div>
 <div class="pop" id="margPop" hidden role="dialog" aria-labelledby="margT">
   <h4 id="margT">Page width</h4>
   <p>Add blank paper beside every page for notes. It’s included when you export.</p>
@@ -423,7 +443,7 @@ const HINTS={
  smart:'Drag across words to highlight text. Drag over figures or scanned areas to paint. Hold <kbd>Shift</kbd> for a level stroke.',
  text:'Select words to highlight them. Works where the page has real, selectable text.',
  marker:'Paint over anything, like a real highlighter. Hold <kbd>Shift</kbd> to keep the stroke level.',
- ink:'Draw or doodle with the pen. Hold <kbd>Shift</kbd> for a straight line. Pick its colour and thickness in the bar above.',
+ ink:'Draw or doodle with the pen, or pick a line, arrow, box, circle or other shape from Shapes and drag it out. Hold <kbd>Shift</kbd> for a straight line or to keep a shape\u2019s proportions, <kbd>Alt</kbd> to draw from the centre. Pick its colour and thickness in the bar above.',
  box:'Drag a rectangle over a region: a figure, an equation, a scanned paragraph.',
  note:'Click anywhere on a page to add a note, then type. Select words in a note and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>, <kbd>I</kbd> or <kbd>U</kbd> to style them. Paste markdown or formatted text from a chat and it keeps its bold, italics, headings and lists (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> pastes plain). Need more room? Drag the handle beside a page edge to widen its margin.',
  eraser_whole:'Click or drag across a highlight or note to remove all of it.',
@@ -445,7 +465,7 @@ const PEN_COLORS=['#1b1b1b','#1d4ed8','#dc2626','#15803d','#7c3aed','#ea580c'];
 const BGS=[['','None'],['#fff3a3','Sticky yellow'],['#ffffff','White'],['#ffd6e7','Pink'],['#d6ecff','Sky'],['#d9f7d0','Mint']];
 const NF0={font:'sans',size:12,al:'left',color:'#1b1b1b',bg:'',rad:0,bd:'none',bc:'#1b1b1b',sh:0};
 const npad=n=>n.size*.35;
-const S={doc:null,bytes:null,name:'',key:'',pages:[],items:[],undo:[],redo:[],tool:'select',color:COLORS[0][1],alpha:ALPHA,size:14,zoom:1.25,nid:1,draft:null,customs:[],emode:'whole',esize:16,nf:{...NF0},active:null,pen:{color:'#1b1b1b',w:2,snap:true},layout:[],orig:[],selImg:null,selInk:[]};
+const S={doc:null,bytes:null,name:'',key:'',pages:[],items:[],undo:[],redo:[],tool:'select',color:COLORS[0][1],alpha:ALPHA,size:14,zoom:1.25,nid:1,draft:null,customs:[],emode:'whole',esize:16,nf:{...NF0},active:null,pen:{color:'#1b1b1b',w:2,snap:true,shape:'free'},layout:[],orig:[],selImg:null,selInk:[]};
 // opacity and thickness belong to each highlighter tool on its own
 const HLT=['smart','text','marker','box'];
 S.tset={};for(const t of HLT)S.tset[t]={a:ALPHA,s:14};S.lastHl='smart';
@@ -453,7 +473,7 @@ const hlOf=()=>HLT.includes(S.tool)?S.tool:S.lastHl;
 Object.defineProperty(S,'alpha',{get:()=>S.tset[hlOf()].a,set:v=>{S.tset[hlOf()].a=v}});
 Object.defineProperty(S,'size',{get:()=>S.tset[hlOf()].s,set:v=>{S.tset[hlOf()].s=v}});
 const viewer=$('#viewer'),main=$('#main');
-let DL=null, kdrag=null, idrag=null, ndrag=null, mdrag=null, drag=null, visible=new Set(), io=null;
+let DL=null, tdrag=null, kdrag=null, idrag=null, ndrag=null, mdrag=null, drag=null, visible=new Set(), io=null;
 try{window.claude?.use?.('downloads').then(d=>{DL=d}).catch(()=>{})}catch{}
 try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch{}
 
@@ -565,7 +585,7 @@ function applyPrefs(o){
  if(o.emode==='brush'||o.emode==='whole')S.emode=o.emode;
  if(o.esize>=4&&o.esize<=60)S.esize=+o.esize;
  if(o.nf&&typeof o.nf==='object'){const f={...NF0};if(FONTS[o.nf.font])f.font=o.nf.font;if(o.nf.size>=6&&o.nf.size<=72)f.size=+o.nf.size;if(['left','center','right'].includes(o.nf.al))f.al=o.nf.al;if(hex.test(o.nf.color))f.color=o.nf.color;if(BGS.some(b=>b[0]===o.nf.bg))f.bg=o.nf.bg;if(o.nf.rad==1)f.rad=1;if(['none','thin','thick','dashed','bar'].includes(o.nf.bd))f.bd=o.nf.bd;if(hex.test(o.nf.bc))f.bc=o.nf.bc;if(o.nf.sh==1)f.sh=1;S.nf=f}
- if(o.pen&&typeof o.pen==='object'){if(hex.test(o.pen.color))S.pen.color=o.pen.color;if(o.pen.w>=.5&&o.pen.w<=16)S.pen.w=+o.pen.w;if(typeof o.pen.snap==='boolean')S.pen.snap=o.pen.snap}
+ if(o.pen&&typeof o.pen==='object'){if(hex.test(o.pen.color))S.pen.color=o.pen.color;if(o.pen.w>=.5&&o.pen.w<=16)S.pen.w=+o.pen.w;if(typeof o.pen.snap==='boolean')S.pen.snap=o.pen.snap;if(/^(free|line|arrow|darrow|rect|rrect|ellipse|tri|rtri|diamond|pent|hex|star)$/.test(o.pen.shape))S.pen.shape=o.pen.shape}
  if(o.zoom>=.5&&o.zoom<=3){S.zoom=+o.zoom;S.zoomPref=true}
  return true;
 }
@@ -578,7 +598,7 @@ swatches();preview();
 
 const pick=()=>$('#file').click();
 $('#open').onclick=pick;$('#open2').onclick=pick;
-$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)openFile(f)};
+$('#file').onchange=async e=>{e.target.blur();const f=e.target.files[0];e.target.value='';if(f)openFile(f)};
 async function openFile(f){if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){toast('That file is not a PDF.');return}openBytes(new Uint8Array(await f.arrayBuffer()),f.name)}
 addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('over')});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('over')});
@@ -593,7 +613,7 @@ document.addEventListener('paste',e=>{
  e.preventDefault();placeImage(currentPage(),null,f);
 });
 $('#imgBtn').onclick=()=>{if(!S.doc){toast('Open a PDF first.');return}$('#imgFile').click()};
-$('#imgFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)placeImage(currentPage(),null,f)};
+$('#imgFile').onchange=e=>{e.target.blur();const f=e.target.files[0];e.target.value='';if(f)placeImage(currentPage(),null,f)};
 
 /* ---------- open & render ---------- */
 function choose(title,text,opts){
@@ -801,7 +821,7 @@ $('#zfit').onclick=()=>{if(S.pages[0])setZoom(Math.floor((main.clientWidth-48)/S
 /* ---------- drawing: marker, box, eraser ---------- */
 const toPt=(p,e)=>{const r=p.box.getBoundingClientRect();return[Math.min(Math.max((e.clientX-r.left)/S.zoom,0),p.vp1.width),Math.min(Math.max((e.clientY-r.top)/S.zoom,0),p.vp1.height)]};
 function hit(it,[x,y],tol=3){
- if(it.type==='img')return x>=it.x&&x<=it.x+it.w&&y>=it.y&&y<=it.y+it.h;
+ if(it.type==='img'){if(it.rot){const cx=it.x+it.w/2,cy=it.y+it.h/2,c=Math.cos(-it.rot),sn=Math.sin(-it.rot),u=(x-cx)*c-(y-cy)*sn+cx,v=(x-cx)*sn+(y-cy)*c+cy;x=u;y=v}return x>=it.x&&x<=it.x+it.w&&y>=it.y&&y<=it.y+it.h}
  if(it.type==='pen'||it.type==='ink'){const r=it.w/2+tol,P=it.pts;if(P.length===1)return Math.hypot(x-P[0][0],y-P[0][1])<r;
   for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,d]=P[i],dx=c-a,dy=d-b,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/l));if(Math.hypot(x-a-t*dx,y-b-t*dy)<r)return true}return false}
  return it.rects.some(r=>x>=r[0]-2&&x<=r[0]+r[2]+2&&y>=r[1]-2&&y<=r[1]+r[3]+2)}
@@ -813,20 +833,16 @@ viewer.addEventListener('pointerdown',e=>{
  const p=S.pages[+box.dataset.i],t=S.tool,mh=e.target.closest('.mh');
  if(mh){e.preventDefault();getSelection().removeAllRanges();const side=mh.dataset.side;mdrag={p,side,v0:side==='l'?p.ml:p.mr,v:null,sx:e.clientX,el:mh};mh.classList.add('on');try{mh.setPointerCapture(e.pointerId)}catch{}return}
  const onText=e.target.tagName==='SPAN'&&e.target.closest('.textLayer');
- const kf=e.target.closest('.inksel');
- if(kf){e.preventDefault();const its=selInkItems().filter(i=>i.page===p.n);if(!its.length)return;
-  if(e.target.closest('.x')){deleteInk();return}
-  startK(p,its,e.target.closest('.h')?'rz':e.target.closest('.rot')?'rot':'mv',e,kf);return}
- const fr=e.target.closest('.imsel');
- if(fr){const it=S.items.find(i=>i.id===+fr.dataset.id);if(!it)return;e.preventDefault();
-  if(e.target.closest('.x')){deleteItem(it);return}
-  idrag={p,it,el:fr,img:p.imgEls.get(it.id),kind:e.target.closest('.h')?'rz':'mv',sx:e.clientX,sy:e.clientY,moved:false};try{fr.setPointerCapture(e.pointerId)}catch{}return}
+ const tf=e.target.closest('.tf');
+ if(tf){e.preventDefault();const sel=curSel(p);if(!sel)return;
+  if(e.target.closest('.x')){if(sel.kind==='img')deleteItem(sel.items[0]);else deleteInk();return}
+  const hd=e.target.closest('[data-hd]')?.dataset.hd;startT(p,sel,hd?(hd==='rot'?'rot':'rz'):'mv',hd,e,tf);return}
  const nt=e.target.closest('.nt');
  if(nt){
   const n=S.items.find(i=>i.id===+nt.dataset.id);if(!n)return;
   if(e.target.closest('.del')){e.preventDefault();deleteNote(n);return}
-  const g=e.target.closest('.grip,.rz');
-  if(g){e.preventDefault();activate(n.id);ndrag={p,n,el:nt,kind:g.classList.contains('rz')?'rz':'mv',sx:e.clientX,sy:e.clientY,moved:false};try{nt.setPointerCapture(e.pointerId)}catch{}}
+  const g=e.target.closest('.grip,.rz,.rzl');
+  if(g){e.preventDefault();activate(n.id);ndrag={p,n,el:nt,kind:g.classList.contains('rz')?'rz':g.classList.contains('rzl')?'rzl':'mv',sx:e.clientX,sy:e.clientY,moved:false};try{nt.setPointerCapture(e.pointerId)}catch{}}
   return;
  }
  if(S.active!=null){if(document.activeElement?.closest?.('.nt'))document.activeElement.blur();deactivate();if(t==='note'){e.preventDefault();return}}
@@ -837,8 +853,8 @@ viewer.addEventListener('pointerdown',e=>{
    let ids=S.selInk.filter(id=>S.items.some(i=>i.id===id&&i.page===p.n));
    if(e.shiftKey){selectInk(ids.includes(top.id)?ids.filter(i=>i!==top.id):[...ids,top.id]);return}
    if(!ids.includes(top.id))ids=[top.id];selectInk(ids);
-   startK(p,selInkItems(),'mv',e,p.notes.querySelector('.inksel')||box);return}
-  if(im){e.preventDefault();getSelection().removeAllRanges();if(S.selInk.length)selectInk([]);selectImg(im.id);const f2=p.notes.querySelector('.imsel');idrag={p,it:im,el:f2,img:p.imgEls.get(im.id),kind:'mv',sx:e.clientX,sy:e.clientY,moved:false};try{f2.setPointerCapture(e.pointerId)}catch{}return}
+   startT(p,curSel(p),'mv',null,e,p.notes.querySelector('.tf')||box);return}
+  if(im){e.preventDefault();getSelection().removeAllRanges();if(S.selInk.length)selectInk([]);selectImg(im.id);startT(p,curSel(p),'mv',null,e,p.notes.querySelector('.tf')||box);return}
   if(S.selImg!=null)selectImg(null);
   if(S.selInk.length&&!e.shiftKey)selectInk([]);
  }
@@ -849,24 +865,28 @@ viewer.addEventListener('pointerdown',e=>{
  drag={p,mode,start:pt,hits:[]};try{box.setPointerCapture(e.pointerId)}catch{}
  if(mode==='erase')eraseAt(p,pt);
  else if(mode==='brush')S.draft={type:'erase',page:p.n,w:S.esize,pts:[pt]};
- else if(mode==='ink')S.draft={type:'ink',page:p.n,color:S.pen.color,w:S.pen.w,pts:[pt]};
+ else if(mode==='ink'){const sk=S.pen.shape&&S.pen.shape!=='free'?S.pen.shape:null;drag.shape=sk;S.draft={type:'ink',page:p.n,color:S.pen.color,w:S.pen.w,pts:sk?shapePts(sk,pt,pt):[pt]};if(sk)S.draft.poly=1}
  else S.draft=mode==='pen'?{type:'pen',page:p.n,color:S.color,a:S.alpha,w:S.size,pts:[pt]}:{type:'box',page:p.n,color:S.color,a:S.alpha,rects:[[pt[0],pt[1],0,0]]};
  drawHl(p);
 });
 let raf=0;
 viewer.addEventListener('pointermove',e=>{
  ring(e);
- if(kdrag){const k=kdrag,z=S.zoom,dx=(e.clientX-k.sx)/z,dy=(e.clientY-k.sy)/z;k.moved=true;let f;
-  if(k.kind==='mv')f=([x,y])=>[x+dx,y+dy];
-  else if(k.kind==='rz'){const sc=Math.max(.1,(k.bb.w+dx+k.bb.h+dy)/(k.bb.w+k.bb.h));k.s=sc;f=([x,y])=>[k.bb.x+(x-k.bb.x)*sc,k.bb.y+(y-k.bb.y)*sc]}
-  else{const r=k.p.box.getBoundingClientRect(),q=[(e.clientX-r.left)/z,(e.clientY-r.top)/z];let a=Math.atan2(q[1]-k.c[1],q[0]-k.c[0])-k.a0;if(e.shiftKey)a=Math.round(a/(Math.PI/12))*(Math.PI/12);k.ang=a;
-   const c=Math.cos(a),sn=Math.sin(a);f=([x,y])=>[k.c[0]+(x-k.c[0])*c-(y-k.c[1])*sn,k.c[1]+(x-k.c[0])*sn+(y-k.c[1])*c]}
-  k.next=k.orig.map(it=>({...it,pts:it.pts.map(f),w:k.kind==='rz'?Math.max(.3,+(it.w*k.s).toFixed(2)):it.w}));
-  for(const n of k.next){const i=S.items.findIndex(x=>x.id===n.id);if(i>=0)S.items[i]=n}
-  if(!raf)raf=requestAnimationFrame(()=>{raf=0;kdrag&&drawHl(kdrag.p)});
+ if(tdrag){const T=tdrag,z=S.zoom,F=T.F0,ca=Math.cos(F.ang),sa=Math.sin(F.ang),dxw=(e.clientX-T.sx)/z,dyw=(e.clientY-T.sy)/z;T.moved=true;const F1={...F};
+  if(T.kind==='mv'){F1.cx+=dxw;F1.cy+=dyw}
+  else if(T.kind==='rot'){const r=T.p.box.getBoundingClientRect();let a=F.ang+Math.atan2((e.clientY-r.top)/z-F.cy,(e.clientX-r.left)/z-F.cx)-T.a0;if(e.shiftKey)a=Math.round(a/(Math.PI/12))*(Math.PI/12);F1.ang=a}
+  else{const dx=dxw*ca+dyw*sa,dy=-dxw*sa+dyw*ca,[hx,hy]=HDS[T.hd],al=e.altKey?2:1,keep=hx&&hy?T.keep!==e.shiftKey:e.shiftKey;
+   let w1=F.w+hx*dx*al,h1=F.h+hy*dy*al;
+   if(keep){const k=hx&&hy?Math.max(w1/F.w,h1/F.h):hx?w1/F.w:h1/F.h;w1=F.w*k;h1=F.h*k}
+   const mn=2*(F.pad||0)+6;w1=Math.max(mn,w1);h1=Math.max(mn,h1);
+   const ox=e.altKey?0:hx*(w1-F.w)/2,oy=e.altKey?0:hy*(h1-F.h)/2;
+   F1.w=w1;F1.h=h1;F1.cx=F.cx+ox*ca-oy*sa;F1.cy=F.cy+ox*sa+oy*ca}
+  T.next=applyT(T,F1);
+  for(const n of T.next){const i=S.items.findIndex(x=>x.id===n.id);if(i>=0)S.items[i]=n}
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;tdrag&&drawHl(tdrag.p)});
   return}
- if(S.tool==='select'&&!drag&&!idrag&&!ndrag&&!mdrag){const bx=e.target.closest('.page');let ov=false;
-  if(bx&&!e.target.closest('.inksel,.imsel,.nt,.lbl,.mh')){const p=S.pages[+bx.dataset.i],pt=toPt(p,e);ov=S.items.some(i=>i.page===p.n&&i.type==='ink'&&hit(i,pt,4/S.zoom+2))}
+ if(S.tool==='select'&&!drag&&!tdrag&&!ndrag&&!mdrag){const bx=e.target.closest('.page');let ov=false;
+  if(bx&&!e.target.closest('.tf,.nt,.lbl,.mh')){const p=S.pages[+bx.dataset.i],pt=toPt(p,e);ov=S.items.some(i=>i.page===p.n&&i.type==='ink'&&hit(i,pt,4/S.zoom+2))}
   document.body.classList.toggle('overink',ov)}
  if(mdrag){const{p,side,v0,sx}=mdrag,z=S.zoom,d=(e.clientX-sx)/z*(side==='l'?-1:1),v=Math.round(Math.max(0,Math.min(MMAX,v0+d)));mdrag.v=v;
   let pv=p.box.querySelector('.mprev');if(!pv){pv=document.createElement('div');pv.className='mprev';p.box.appendChild(pv)}
@@ -880,33 +900,34 @@ viewer.addEventListener('pointermove',e=>{
   return}
  if(ndrag){const{n,el,kind,sx,sy}=ndrag,z=S.zoom,dx=(e.clientX-sx)/z,dy=(e.clientY-sy)/z;ndrag.moved=true;
   if(kind==='mv'){el.style.left=Math.max(0,Math.min(ndrag.p.vp1.width-20,n.x+dx))*z+'px';el.style.top=Math.max(0,Math.min(ndrag.p.vp1.height-10,n.y+dy))*z+'px'}
+  else if(kind==='rzl'){const nx=Math.max(0,Math.min(n.x+n.w-40,n.x+dx));el.style.left=nx*z+'px';el.style.width=(n.w+n.x-nx)*z+'px'}
   else{el.style.width=Math.max(40,Math.min(ndrag.p.vp1.width-n.x,n.w+dx))*z+'px'}
   return}
  if(!drag)return;const{p,start}=drag,pt=toPt(p,e);
  if(drag.mode==='erase'){eraseAt(p,pt);return}
  const d=S.draft;
  if(d.type==='erase'){const l=d.pts[d.pts.length-1];if(Math.hypot(pt[0]-l[0],pt[1]-l[1])>.8)d.pts.push(pt)}
+ else if(d.type==='ink'&&drag.shape)d.pts=shapePts(drag.shape,start,pt,e.shiftKey,e.altKey);
  else if(d.type==='ink'){if(e.shiftKey)d.pts=[start,pt];else for(const ce of(e.getCoalescedEvents?.()||[e])){const q=toPt(p,ce),l=d.pts[d.pts.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.6)d.pts.push(q)}}
  else if(d.type==='pen'){if(e.shiftKey)d.pts=[start,[pt[0],start[1]]];else{const l=d.pts[d.pts.length-1];if(Math.hypot(pt[0]-l[0],pt[1]-l[1])>.8)d.pts.push(pt)}}
  else d.rects=[[Math.min(start[0],pt[0]),Math.min(start[1],pt[1]),Math.abs(pt[0]-start[0]),Math.abs(pt[1]-start[1])]];
  if(!raf)raf=requestAnimationFrame(()=>{raf=0;drag&&drawHl(drag.p)});
 });
 function endDrag(){
- if(kdrag){const k=kdrag;kdrag=null;
-  for(const o of k.orig){const i=S.items.findIndex(x=>x.id===o.id);if(i>=0)S.items[i]=o}
-  if(k.moved&&k.next)commit({add:k.next.map(n=>({...n,pts:n.pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)])})),del:k.orig});else drawHl(k.p);
-  return}
- if(mdrag){const{p,side,v,v0,el}=mdrag;mdrag=null;el.classList.remove('on');p.box.querySelector('.mprev')?.remove();restoreHint();
-  if(v!=null&&v!==v0&&setMargins([[p,side==='l'?v:p.ml,side==='r'?v:p.mr]]))toast(v>v0?'Margin widened. “Margins to all” under the page matches every page.':'Margin narrowed.');
+ if(tdrag){const T=tdrag;tdrag=null;
+  for(const o of T.orig){const i=S.items.findIndex(x=>x.id===o.id);if(i>=0)S.items[i]=o}
+  if(T.moved&&T.next)commit({add:T.next.map(roundItem),del:T.orig});else drawHl(T.p);
   return}
  if(idrag){const{it,g,moved}=idrag;idrag=null;if(moved&&g)replaceItem(it,{x:+g.x.toFixed(2),y:+g.y.toFixed(2),w:+g.w.toFixed(2),h:+g.h.toFixed(2)});return}
  if(ndrag){const{n,el,kind,moved}=ndrag,z=S.zoom;ndrag=null;
-  if(moved){const patch=kind==='mv'?{x:+(parseFloat(el.style.left)/z).toFixed(2),y:+(parseFloat(el.style.top)/z).toFixed(2)}:{w:+(parseFloat(el.style.width)/z).toFixed(2)};replaceNote(n,patch)}
+  if(moved){const patch=kind==='mv'?{x:+(parseFloat(el.style.left)/z).toFixed(2),y:+(parseFloat(el.style.top)/z).toFixed(2)}:kind==='rzl'?{x:+(parseFloat(el.style.left)/z).toFixed(2),w:+(parseFloat(el.style.width)/z).toFixed(2)}:{w:+(parseFloat(el.style.width)/z).toFixed(2)};replaceNote(n,patch)}
   el.querySelector('.ed').focus({preventScroll:true});return}
- if(!drag)return;const{p,mode,hits}=drag,d=S.draft;drag=null;S.draft=null;
+ if(!drag)return;const{p,mode,hits,shape,start}=drag,d=S.draft;drag=null;S.draft=null;
+ // a click without a drag drops a one-inch shape
+ if(shape&&d){const xs=d.pts.map(q=>q[0]),ys=d.pts.map(q=>q[1]);if(Math.max(...xs)-Math.min(...xs)<4&&Math.max(...ys)-Math.min(...ys)<4)d.pts=shapePts(shape,start,[start[0]+72,start[1]+(/arrow|line/.test(shape)?0:72)])}
  if(mode==='erase'){if(hits.length){S.undo.push({add:[],del:hits});S.redo=[];persist();updUi()}return}
  const ok=d.type==='pen'||d.type==='ink'||(d.type==='erase'&&S.items.some(i=>i.page===p.n&&['text','pen','box','ink'].includes(i.type)))||(d.rects&&d.rects[0][2]>2&&d.rects[0][3]>2);
- if(ok){d.id=S.nid++;if(d.pts)d.pts=d.pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]);commit({add:[d],del:[]});if(d.type==='ink'&&S.pen.snap)snapShape(d)}else drawHl(p);
+ if(ok){d.id=S.nid++;if(d.pts)d.pts=d.pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]);commit({add:[d],del:[]});if(d.type==='ink'&&S.pen.snap&&!shape)snapShape(d)}else drawHl(p);
 }
 viewer.addEventListener('pointerup',endDrag);viewer.addEventListener('pointercancel',endDrag);
 
@@ -958,7 +979,7 @@ $('#esize').value=S.esize;$('#esizeV').textContent=S.esize+' pt';setEmode(S.emod
 const ringEl=$('#ring');
 function ringOff(){ringEl.style.display='none'}
 function ring(e){
- const br=S.tool==='eraser'&&S.emode==='brush',mk=S.tool==='marker',ik=S.tool==='ink';
+ const br=S.tool==='eraser'&&S.emode==='brush',mk=S.tool==='marker',ik=S.tool==='ink'&&(S.pen.shape||'free')==='free';
  if(e.pointerType!=='mouse'||!(br||mk||ik)||!e.target.closest('.page')||e.target.closest('.lbl,.mh')){ringOff();return}
  const d=Math.max(4,(br?S.esize:ik?S.pen.w:S.size)*S.zoom);ringEl.classList.toggle('sq',br);Object.assign(ringEl.style,{display:'block',width:d+'px',height:d+'px',left:e.clientX+'px',top:e.clientY+'px',borderColor:br?'#1b1b1b':ik?S.pen.color:S.color});
 }
@@ -990,7 +1011,7 @@ function readRuns(ed){
 }
 function showCtx(){fillAll();
  const er=S.tool==='eraser',nn=S.tool==='note'||S.active!=null,pn=S.tool==='ink'&&!nn,hl=['smart','text','marker','box'].includes(S.tool)&&!nn;
- $('#ctxErase').hidden=!er||nn;$('#ctxNote').hidden=!nn;$('#ctxPen').hidden=!pn;$('#ctxHl').hidden=!hl;$('#ctx').hidden=!er&&!nn&&!pn&&!hl;
+ $('#ctxErase').hidden=!er||nn;$('#ctxNote').hidden=!nn;$('#ctxPen').hidden=!pn;if(!pn){$('#shapePop').hidden=true;$('#shapeBtn').setAttribute('aria-expanded','false')}$('#ctxHl').hidden=!hl;$('#ctx').hidden=!er&&!nn&&!pn&&!hl;
  const sz=S.tool==='smart'||S.tool==='marker';$('#sizeL').hidden=!sz;$('#sizeDiv').hidden=!sz;
  if(nn){const n=activeItem();loadFmt(n||S.nf);$('#nDel').hidden=!n;$('#nDelDiv').hidden=!n}
 }
@@ -1060,7 +1081,7 @@ function syncNotes(p){
   let el=p.noteEls.get(n.id);
   if(!el){
    el=document.createElement('div');el.className='nt';el.dataset.id=n.id;
-   el.innerHTML='<div class="hd"><button class="grip" data-tip="Drag to move" aria-label="Move note">'+ICON('move')+'</button><button class="del" data-tip="Delete note" aria-label="Delete note">'+ICON('x')+'</button></div><div class="ed" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Note text" data-ph="Type a note…"></div><span class="rz" title="Drag to resize"></span>';
+   el.innerHTML='<div class="hd"><button class="grip" data-tip="Drag to move" aria-label="Move note">'+ICON('move')+'</button><button class="del" data-tip="Delete note" aria-label="Delete note">'+ICON('x')+'</button></div><div class="ed" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Note text" data-ph="Type a note…"></div><span class="rz" title="Drag to resize"></span><span class="rzl" title="Drag to resize"></span>';
    p.notes.appendChild(el);p.noteEls.set(n.id,el);
   }
   el.classList.toggle('on',S.active===n.id);
@@ -1214,14 +1235,10 @@ function syncImgs(p){
   if(it.page!==p.n||it.type!=='img')continue;seen.add(it.id);
   let el=p.imgEls.get(it.id);
   if(!el){el=document.createElement('img');el.alt='';el.draggable=false;el.src=it.src;p.imgs.appendChild(el);p.imgEls.set(it.id,el)}
-  Object.assign(el.style,{left:it.x*z+'px',top:it.y*z+'px',width:it.w*z+'px',height:it.h*z+'px'});
+  Object.assign(el.style,{left:it.x*z+'px',top:it.y*z+'px',width:it.w*z+'px',height:it.h*z+'px',transform:it.rot?`rotate(${it.rot}rad)`:''});
  }
  for(const[id,el]of p.imgEls)if(!seen.has(id)){el.remove();p.imgEls.delete(id)}
- let fr=p.notes.querySelector('.imsel');const sel=S.selImg!=null&&S.items.find(i=>i.id===S.selImg&&i.page===p.n);
- if(sel){
-  if(!fr){fr=document.createElement('div');fr.className='imsel';fr.innerHTML='<button class="x" data-tip="Delete image" data-k="Del" aria-label="Delete image">'+ICON('x')+'</button><span class="h" data-tip="Drag to resize"></span>';p.notes.appendChild(fr)}
-  fr.dataset.id=sel.id;Object.assign(fr.style,{left:sel.x*z+'px',top:sel.y*z+'px',width:sel.w*z+'px',height:sel.h*z+'px'});
- }else fr?.remove();
+ syncSel(p);
 }
 async function readImage(file){
  const url=URL.createObjectURL(file),img=new Image();img.src=url;
@@ -1248,12 +1265,46 @@ async function placeImage(p,pt,file){
 const selInkItems=()=>S.selInk.map(id=>S.items.find(i=>i.id===id)).filter(Boolean);
 function inkBox(its){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const it of its){const h=it.w/2;for(const[x,y]of it.pts){x0=Math.min(x0,x-h);y0=Math.min(y0,y-h);x1=Math.max(x1,x+h);y1=Math.max(y1,y+h)}}return{x:x0-4,y:y0-4,w:x1-x0+8,h:y1-y0+8}}
 function selectInk(ids){S.selInk=ids;S.pages.forEach(syncInkSel)}
-function syncInkSel(p){
- let fr=p.notes.querySelector('.inksel');const its=S.tool==='select'?selInkItems().filter(i=>i.page===p.n):[];
- if(!its.length){fr?.remove();return}
- if(!fr){fr=document.createElement('div');fr.className='inksel';fr.innerHTML='<span class="rot" data-tip="Drag to rotate. Hold Shift to snap to 15°"></span><button class="x" data-tip="Delete" data-k="Del" aria-label="Delete drawing">'+ICON('x')+'</button><span class="h" data-tip="Drag to resize"></span>';p.notes.appendChild(fr)}
- const z=S.zoom,rot=kdrag&&kdrag.kind==='rot'&&kdrag.p===p,b=rot?kdrag.bb:inkBox(its);
- Object.assign(fr.style,{left:Math.round(b.x*z)+'px',top:Math.round(b.y*z)+'px',width:Math.round(b.w*z)+'px',height:Math.round(b.h*z)+'px',transform:rot?`rotate(${kdrag.ang||0}rad)`:''});
+function syncInkSel(p){syncSel(p)}
+/* ---------- one selection frame for drawings and images: 8 handles to stretch, a handle to rotate ---------- */
+const HDS={nw:[-1,-1],n:[0,-1],ne:[1,-1],e:[1,0],se:[1,1],s:[0,1],sw:[-1,1],w:[-1,0]};
+function curSel(p){
+ if(S.selImg!=null){const it=S.items.find(i=>i.id===S.selImg&&i.page===p.n);return it?{kind:'img',items:[it]}:null}
+ const its=selInkItems().filter(i=>i.page===p.n);return its.length?{kind:'ink',items:its}:null;
+}
+function frameOf(sel){
+ if(sel.kind==='img'){const it=sel.items[0];return{cx:it.x+it.w/2,cy:it.y+it.h/2,w:it.w,h:it.h,ang:it.rot||0}}
+ const ang=sel.items.length===1?(sel.items[0].fa||0):0,c=Math.cos(ang),sn=Math.sin(ang);let u0=1e9,v0=1e9,u1=-1e9,v1=-1e9;
+ for(const it of sel.items){const h=it.w/2+4;for(const[x,y]of it.pts){const u=x*c+y*sn,v=-x*sn+y*c;u0=Math.min(u0,u-h);u1=Math.max(u1,u+h);v0=Math.min(v0,v-h);v1=Math.max(v1,v+h)}}
+ const uc=(u0+u1)/2,vc=(v0+v1)/2;return{cx:uc*c-vc*sn,cy:uc*sn+vc*c,w:u1-u0,h:v1-v0,ang,pad:Math.max(...sel.items.map(it=>it.w/2+4))};
+}
+const roundItem=it=>{const m={...it};if(m.pts)m.pts=m.pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]);for(const k of['x','y','w','h'])if(typeof m[k]==='number')m[k]=+m[k].toFixed(2);if(m.rot!=null)m.rot=+(((m.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI)).toFixed(4);if(m.fa!=null)m.fa=+(m.fa%(2*Math.PI)).toFixed(4);return m};
+function applyT(T,F1){
+ const F=T.F0,ca=Math.cos(F.ang),sa=Math.sin(F.ang),c2=Math.cos(F1.ang),s2=Math.sin(F1.ang),pd=F.pad||0,kx=(F1.w-2*pd)/Math.max(1e-6,F.w-2*pd),ky=(F1.h-2*pd)/Math.max(1e-6,F.h-2*pd),da=F1.ang-F.ang;
+ if(T.sel.kind==='img')return[{...T.orig[0],x:F1.cx-F1.w/2,y:F1.cy-F1.h/2,w:F1.w,h:F1.h,rot:F1.ang}];
+ const map=([x,y])=>{const lx=((x-F.cx)*ca+(y-F.cy)*sa)*kx,ly=(-(x-F.cx)*sa+(y-F.cy)*ca)*ky;return[F1.cx+lx*c2-ly*s2,F1.cy+lx*s2+ly*c2]};
+ const kw=Math.sqrt(kx*ky);
+ return T.orig.map(it=>({...it,pts:it.pts.map(map),w:T.kind==='rz'&&!it.poly?Math.max(.3,it.w*kw):it.w,fa:(it.fa||0)+da}));
+}
+function startT(p,sel,kind,hd,e,el){
+ if(!sel)return;const F0=frameOf(sel);
+ // corners keep proportions for images and freehand drawings, and stretch freely for shapes (Shift swaps)
+ tdrag={p,sel,kind,hd,F0,orig:sel.items,sx:e.clientX,sy:e.clientY,moved:false,keep:sel.kind==='img'||sel.items.some(i=>!i.poly)};
+ if(kind==='rot'){const r=p.box.getBoundingClientRect();tdrag.a0=Math.atan2((e.clientY-r.top)/S.zoom-F0.cy,(e.clientX-r.left)/S.zoom-F0.cx)}
+ try{el.setPointerCapture(e.pointerId)}catch{}
+}
+function syncSel(p){
+ let fr=p.notes.querySelector('.tf');const sel=S.tool==='select'?curSel(p):null;
+ for(const old of p.notes.querySelectorAll('.imsel,.inksel'))old.remove();
+ if(!sel){fr?.remove();return}
+ if(!fr){fr=document.createElement('div');fr.className='tf';
+  fr.innerHTML='<span data-hd="rot" data-tip="Drag to rotate. Hold Shift to snap to 15°"></span>'+Object.keys(HDS).map(h=>`<span data-hd="${h}"></span>`).join('')+'<button class="x" data-tip="Delete" data-k="Del" aria-label="Delete">'+ICON('x')+'</button>';
+  fr.title='';p.notes.appendChild(fr)}
+ const z=S.zoom,F=frameOf(sel),W=F.w*z,H=F.h*z;
+ Object.assign(fr.style,{left:Math.round(F.cx*z-W/2)+'px',top:Math.round(F.cy*z-H/2)+'px',width:Math.round(W)+'px',height:Math.round(H)+'px',transform:F.ang?`rotate(${F.ang}rad)`:''});
+ fr.querySelector('.x').style.transform=F.ang?`rotate(${-F.ang}rad)`:'';fr.classList.toggle('nw',W<44);fr.classList.toggle('nh',H<44);
+ const curs=['ew-resize','nwse-resize','ns-resize','nesw-resize'];
+ for(const[h,[hx,hy]]of Object.entries(HDS)){const deg=(Math.atan2(hy,hx)+F.ang)*180/Math.PI,i=((Math.round(deg/45)%4)+4)%4;fr.querySelector(`[data-hd="${h}"]`).style.cursor=curs[i]}
 }
 function startK(p,its,kind,e,el){
  const bb=inkBox(its);kdrag={p,orig:its,kind,sx:e.clientX,sy:e.clientY,bb,c:[bb.x+bb.w/2,bb.y+bb.h/2],ang:0,moved:false};
@@ -1331,6 +1382,42 @@ function recognizeShape(P){
  return null;
 }
 
+/* ---------- shapes gallery ---------- */
+const SHAPES={line:'Line',arrow:'Arrow',darrow:'Double arrow',rect:'Rectangle',rrect:'Rounded rectangle',ellipse:'Ellipse',tri:'Triangle',rtri:'Right triangle',diamond:'Diamond',pent:'Pentagon',hex:'Hexagon',star:'Star'};
+function shapePts(k,a,b,shift,alt){
+ if(k==='line'||k==='arrow'||k==='darrow'){
+  let dx=b[0]-a[0],dy=b[1]-a[1];
+  if(shift){const L=Math.hypot(dx,dy),an=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4);dx=Math.cos(an)*L;dy=Math.sin(an)*L}
+  const s=alt?[a[0]-dx,a[1]-dy]:a.slice(),e=[a[0]+dx,a[1]+dy],L=Math.hypot(e[0]-s[0],e[1]-s[1]);
+  if(k==='line'||L<1)return[s,e];
+  // arrowheads are drawn by tracing out to each barb and back, so a drawing stays one stroke
+  const hl=Math.min(L*.45,Math.max(9,S.pen.w*3+6)),an=Math.atan2(e[1]-s[1],e[0]-s[0]),sp=.45;
+  const head=(p,g)=>[[p[0]-hl*Math.cos(g-sp),p[1]-hl*Math.sin(g-sp)],[p[0]-hl*Math.cos(g+sp),p[1]-hl*Math.sin(g+sp)]];
+  const[h1,h2]=head(e,an);if(k==='arrow')return[s,e,h1,e,h2];
+  const[t1,t2]=head(s,an+Math.PI);return[t1,s,t2,s,e,h1,e,h2];
+ }
+ let x0=a[0],y0=a[1],W=b[0]-a[0],H=b[1]-a[1];
+ if(shift){const m=Math.max(Math.abs(W),Math.abs(H));W=(W<0?-1:1)*m;H=(H<0?-1:1)*m}
+ if(alt){x0-=W;y0-=H;W*=2;H*=2}
+ const fx=W<0,fy=H<0,X=Math.min(x0,x0+W),Y=Math.min(y0,y0+H),aw=Math.abs(W),ah=Math.abs(H);
+ const fit=U=>{let u0=1e9,v0=1e9,u1=-1e9,v1=-1e9;for(const[u,v]of U){u0=Math.min(u0,u);v0=Math.min(v0,v);u1=Math.max(u1,u);v1=Math.max(v1,v)}return U.map(([u,v])=>[(u-u0)/((u1-u0)||1),(v-v0)/((v1-v0)||1)])};
+ const reg=(n,rot,inner)=>{const m=inner?2*n:n,U=[];for(let i=0;i<m;i++){const r=inner&&i%2?inner:1,t=rot+i*Math.PI*2/m;U.push([r*Math.cos(t),r*Math.sin(t)])}return fit(U)};
+ let U;
+ switch(k){
+  case 'rect':U=[[0,0],[1,0],[1,1],[0,1]];break;
+  case 'diamond':U=[[.5,0],[1,.5],[.5,1],[0,.5]];break;
+  case 'tri':U=[[.5,0],[1,1],[0,1]];break;
+  case 'rtri':U=[[0,0],[1,1],[0,1]];if(fx)U=U.map(([u,v])=>[1-u,v]);if(fy)U=U.map(([u,v])=>[u,1-v]);break;
+  case 'pent':U=reg(5,-Math.PI/2);break;
+  case 'hex':U=reg(6,0);break;
+  case 'star':U=reg(5,-Math.PI/2,.42);break;
+  case 'ellipse':U=[];for(let i=0;i<72;i++){const t=i/72*Math.PI*2;U.push([.5+.5*Math.cos(t),.5+.5*Math.sin(t)])}break;
+  case 'rrect':{const r=Math.min(aw,ah)*.2,P=[],arc=(cx,cy,t0)=>{for(let i=0;i<=8;i++){const t=t0+i/8*Math.PI/2;P.push([X+cx+r*Math.cos(t),Y+cy+r*Math.sin(t)])}};
+   arc(aw-r,r,-Math.PI/2);arc(aw-r,ah-r,0);arc(r,ah-r,Math.PI/2);arc(r,r,Math.PI);P.push(P[0].slice());return P}
+  default:U=[[0,0],[1,0],[1,1],[0,1]];
+ }
+ const P=U.map(([u,v])=>[X+u*aw,Y+v*ah]);P.push(P[0].slice());return P;
+}
 function snapShape(d){
  let r=null;try{r=recognizeShape(d.pts)}catch(err){console.warn(err)}
  if(!r)return;
@@ -1339,7 +1426,20 @@ function snapShape(d){
 }
 function penUi(){
  $('#penDots').innerHTML=PEN_COLORS.map(c=>`<button class="sw" data-pc="${c}" style="--c:${c}" aria-label="Pen colour ${c}" aria-pressed="${c===S.pen.color}"></button>`).join('');updDots();
- $('#penColor').value=S.pen.color;$('#penW').value=S.pen.w;$('#penWV').textContent=S.pen.w+' pt';$('#penSnap').setAttribute('aria-pressed',!!S.pen.snap);fillAll();
+ $('#penColor').value=S.pen.color;$('#penW').value=S.pen.w;$('#penWV').textContent=S.pen.w+' pt';$('#penSnap').setAttribute('aria-pressed',!!S.pen.snap);
+ const sk=SHAPES[S.pen.shape]?S.pen.shape:'free';$('#penFree').setAttribute('aria-pressed',sk==='free');$('#shapeBtn').setAttribute('aria-pressed',sk!=='free');
+ $('#shapeBtn use').setAttribute('href','#i-sh-'+(sk==='free'?'rect':sk));$('#shapeLab').textContent=sk==='free'?'Shapes':SHAPES[sk];$('#penSnapWrap').hidden=sk!=='free';
+ document.querySelectorAll('#shapePop [data-sk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sk===sk));fillAll();
+}
+{const pop=$('#shapePop'),bt=$('#shapeBtn');
+ pop.innerHTML='<div class="shh">Shapes</div>'+Object.entries(SHAPES).map(([k,n])=>`<button data-sk="${k}" data-tip="${n}" aria-label="${n}"><svg class="ic" aria-hidden="true"><use href="#i-sh-${k}"/></svg></button>`).join('')+'<div class="shf">Drag on the page to draw. <b>Shift</b> keeps proportions, <b>Alt</b> draws from the centre.</div>';
+ const close=()=>{pop.hidden=true;bt.setAttribute('aria-expanded','false')};
+ bt.onclick=()=>{if(!pop.hidden){close();return}penUi();pop.hidden=false;bt.setAttribute('aria-expanded','true');const r=bt.getBoundingClientRect();pop.style.top=r.bottom+10+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.left))+'px'};
+ pop.onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;S.pen.shape=b.dataset.sk;savePrefs();penUi();close()};
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!bt.contains(e.target))close()},true);
+ pop.addEventListener('keydown',e=>{if(e.key==='Escape'){close();bt.focus()}e.stopPropagation()});
+ addEventListener('resize',close);
+ $('#penFree').onclick=()=>{S.pen.shape='free';savePrefs();penUi();close()};
 }
 $('#penSnap').onclick=()=>{S.pen.snap=!S.pen.snap;savePrefs();penUi();toast(S.pen.snap?'Shape assist on: rough shapes become clean ones.':'Shape assist off: strokes stay freehand.')};
 $('#penDots').onclick=e=>{const b=e.target.closest('[data-pc]');if(b){S.pen.color=b.dataset.pc;savePrefs();penUi()}};
@@ -1369,7 +1469,7 @@ async function buildPdf(){
   const marks=its.filter(i=>i.type!=='note'&&i.type!=='img'),notes=its.filter(i=>i.type==='note'),imgs=its.filter(i=>i.type==='img'),inv=vpInv(p);
   for(const im of imgs){
    const bytes=Uint8Array.from(atob(im.src.split(',')[1]),ch=>ch.charCodeAt(0)),emb=/^data:image\/jpe?g/.test(im.src)?await pdf.embedJpg(bytes):await pdf.embedPng(bytes),xo=pg.node.newXObject('Image',emb.ref);
-   pg.pushOperators(O.pushGraphicsState(),O.concatTransformationMatrix(...inv),O.concatTransformationMatrix(im.w,0,0,-im.h,im.x,im.y+im.h),O.drawObject(xo),O.popGraphicsState());
+   pg.pushOperators(O.pushGraphicsState(),O.concatTransformationMatrix(...inv),...(im.rot?[O.concatTransformationMatrix(Math.cos(im.rot),Math.sin(im.rot),-Math.sin(im.rot),Math.cos(im.rot),im.x+im.w/2,im.y+im.h/2),O.concatTransformationMatrix(im.w,0,0,-im.h,-im.w/2,im.h/2)]:[O.concatTransformationMatrix(im.w,0,0,-im.h,im.x,im.y+im.h)]),O.drawObject(xo),O.popGraphicsState());
   }
   if(marks.some(i=>i.type==='erase')){
    // partly erased highlights: draw this page's highlight layer as one transparent image, exactly as on screen
