@@ -209,6 +209,7 @@ main{flex:1;overflow:auto;position:relative}
 .nt.on{outline:1.5px solid var(--sel);outline-offset:3px}
 .nt .ed:empty::before{content:attr(data-ph);color:rgba(0,0,0,.35);pointer-events:none}
 .nt .ed ::selection{background:rgba(47,91,255,.28)}
+.nt .ed sub,.nt .ed sup{font-size:.7em;line-height:0}
 .nt .hd{position:absolute;bottom:calc(100% + 8px);left:-4px;display:none;gap:4px}
 .nt.on .hd,.nt:hover .hd{display:flex}
 .nt .hd .grip{cursor:move}
@@ -286,7 +287,7 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol><symbol id="i-text-select" viewBox="0 0 24 24"><path d="M14 21h1" /> <path d="M14 3h1" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 14v1" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M3 9v1" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M7 12h10" /> <path d="M7 16h6" /> <path d="M7 8h8" /> <path d="M9 21h1" /> <path d="M9 3h1" /></symbol><symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8" /></symbol><symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol><symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol><symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol><symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /> <path d="m18 13-6-6-6 6" /> <path d="M12 7v14" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-text-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /> <path d="M7 22h1a4 4 0 0 0 4-4" /> <path d="M7 2h1a4 4 0 0 1 4 4" /></symbol><symbol id="i-unfold-horizontal" viewBox="0 0 24 24"><path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><circle cx="17" cy="7" r="3"/><path d="M3 21l9.6-9.6"/><path d="M4 15l5-5"/><path d="M9 20l5-5"/></symbol><symbol id="i-sh-free" viewBox="0 0 24 24"><path d="M3 17c3-6 5-6 7-2s4 4 6-1 3-5 5-3"/></symbol><symbol id="i-sh-line" viewBox="0 0 24 24"><path d="M4 20 20 4"/></symbol><symbol id="i-sh-arrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/></symbol><symbol id="i-sh-darrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/><path d="M13 20H4v-9"/></symbol><symbol id="i-sh-rect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/></symbol><symbol id="i-sh-rrect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/></symbol><symbol id="i-sh-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7"/></symbol><symbol id="i-sh-tri" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></symbol><symbol id="i-sh-rtri" viewBox="0 0 24 24"><path d="M4 4v16h16z"/></symbol><symbol id="i-sh-diamond" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/></symbol><symbol id="i-sh-pent" viewBox="0 0 24 24"><path d="M12 3l9 6.5-3.4 10.5H6.4L3 9.5z"/></symbol><symbol id="i-sh-hex" viewBox="0 0 24 24"><path d="M7 4h10l5 8-5 8H7l-5-8z"/></symbol><symbol id="i-sh-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol><symbol id="i-text-select" viewBox="0 0 24 24"><path d="M14 21h1" /> <path d="M14 3h1" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 14v1" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M3 9v1" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M7 12h10" /> <path d="M7 16h6" /> <path d="M7 8h8" /> <path d="M9 21h1" /> <path d="M9 3h1" /></symbol><symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8" /></symbol><symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol><symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol><symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol><symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /> <path d="m18 13-6-6-6 6" /> <path d="M12 7v14" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-text-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /> <path d="M7 22h1a4 4 0 0 0 4-4" /> <path d="M7 2h1a4 4 0 0 1 4 4" /></symbol><symbol id="i-unfold-horizontal" viewBox="0 0 24 24"><path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><circle cx="17" cy="7" r="3"/><path d="M3 21l9.6-9.6"/><path d="M4 15l5-5"/><path d="M9 20l5-5"/></symbol><symbol id="i-sh-free" viewBox="0 0 24 24"><path d="M3 17c3-6 5-6 7-2s4 4 6-1 3-5 5-3"/></symbol><symbol id="i-sh-line" viewBox="0 0 24 24"><path d="M4 20 20 4"/></symbol><symbol id="i-sh-arrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/></symbol><symbol id="i-sh-darrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/><path d="M13 20H4v-9"/></symbol><symbol id="i-sh-rect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/></symbol><symbol id="i-sh-rrect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/></symbol><symbol id="i-sh-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7"/></symbol><symbol id="i-sh-tri" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></symbol><symbol id="i-sh-rtri" viewBox="0 0 24 24"><path d="M4 4v16h16z"/></symbol><symbol id="i-sh-diamond" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/></symbol><symbol id="i-sh-pent" viewBox="0 0 24 24"><path d="M12 3l9 6.5-3.4 10.5H6.4L3 9.5z"/></symbol><symbol id="i-sh-hex" viewBox="0 0 24 24"><path d="M7 4h10l5 8-5 8H7l-5-8z"/></symbol><symbol id="i-sh-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol><symbol id="i-subscript" viewBox="0 0 24 24"><path d="m4 5 8 8"/><path d="m12 5-8 8"/><path d="M20 19h-4c0-1.5.44-2 1.5-2.5S20 15.33 20 14c0-.47-.17-.93-.48-1.29a2.11 2.11 0 0 0-2.62-.44c-.42.24-.74.62-.9 1.07"/></symbol><symbol id="i-superscript" viewBox="0 0 24 24"><path d="m4 19 8-8"/><path d="m12 19-8-8"/><path d="M20 12h-4c0-1.5.442-2 1.5-2.5S20 8.334 20 7.002c0-.472-.17-.93-.484-1.29a2.105 2.105 0 0 0-2.617-.436c-.42.239-.738.614-.899 1.06"/></symbol></svg>
 <header class="top">
   <button class="brand" id="home" data-tip="Your papers" data-pos="b" aria-label="Your papers"><span class="mark"></span><span class="wm">Paper Highlighter</span></button>
   <div class="crumb" id="crumb"><span class="sep">/</span><span id="docName"></span><span id="docMeta"></span></div>
@@ -359,6 +360,8 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
         <button data-f="bold" data-tip="Bold" data-k="Ctrl B" aria-label="Bold"><svg class="ic s" aria-hidden="true"><use href="#i-bold"/></svg></button>
         <button data-f="italic" data-tip="Italic" data-k="Ctrl I" aria-label="Italic"><svg class="ic s" aria-hidden="true"><use href="#i-italic"/></svg></button>
         <button data-f="underline" data-tip="Underline" data-k="Ctrl U" aria-label="Underline"><svg class="ic s" aria-hidden="true"><use href="#i-underline"/></svg></button>
+        <button data-f="subscript" data-tip="Subscript" data-k="Ctrl =" aria-label="Subscript"><svg class="ic s" aria-hidden="true"><use href="#i-subscript"/></svg></button>
+        <button data-f="superscript" data-tip="Superscript" data-k="Ctrl ⇧ =" aria-label="Superscript"><svg class="ic s" aria-hidden="true"><use href="#i-superscript"/></svg></button>
       </div>
       <div class="seg" role="group" aria-label="Alignment">
         <button data-al="left" data-tip="Align left" aria-label="Align left"><svg class="ic s" aria-hidden="true"><use href="#i-align-left"/></svg></button>
@@ -377,6 +380,7 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
       <span class="cpick" id="nBcWrap" data-tip="Border colour"><input type="color" id="nBc" value="#1b1b1b" aria-label="Border colour"></span>
       <div class="seg"><button id="nSh" data-tip="Raise it like a card">Shadow</button></div>
       <span class="div" id="nDelDiv"></span>
+      <div class="seg"><button id="nAuto" data-tip="Format as you type: **bold**, *italic*, $maths$, \alpha and - lists">Auto-format</button></div>
       <button class="ib danger-ib" id="nDel" data-tip="Delete note" data-k="Del" aria-label="Delete note" hidden><svg class="ic s" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
     </div>
   </div>
@@ -445,7 +449,7 @@ const HINTS={
  marker:'Paint over anything, like a real highlighter. Hold <kbd>Shift</kbd> to keep the stroke level.',
  ink:'Draw or doodle with the pen, or pick a line, arrow, box, circle or other shape from Shapes and drag it out. Hold <kbd>Shift</kbd> for a straight line or to keep a shape\u2019s proportions, <kbd>Alt</kbd> to draw from the centre. Pick its colour and thickness in the bar above.',
  box:'Drag a rectangle over a region: a figure, an equation, a scanned paragraph.',
- note:'Click anywhere on a page to add a note, then type. Select words in a note and press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>, <kbd>I</kbd> or <kbd>U</kbd> to style them. Paste markdown or formatted text from a chat and it keeps its bold, italics, headings and lists (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> pastes plain). Need more room? Drag the handle beside a page edge to widen its margin.',
+ note:'Click anywhere on a page to add a note, then type. Type **bold**, *italic*, $maths$ or \\alpha and they format as you go; start a line with - or 1. for a list. <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>, <kbd>I</kbd>, <kbd>U</kbd> and <kbd>=</kbd> style selected words. Paste markdown or formatted text from a chat and it keeps its bold, italics, headings and lists (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> pastes plain). Need more room? Drag the handle beside a page edge to widen its margin.',
  eraser_whole:'Click or drag across a highlight or note to remove all of it.',
  eraser_brush:'Brush over highlights and drawings to erase only the parts you touch. Notes and images are not affected.'};
 const FONTS={
@@ -460,12 +464,14 @@ const FONTS={
  literata:{label:'Literata (book serif)',fam:'PH Literata',base:'Literata',fb:'serif'},
  jetbrains:{label:'JetBrains Mono',fam:'PH JetBrains',base:'JetBrainsMono',fb:'monospace'}};
 for(const f of Object.values(FONTS))if(f.base){f.css=`"${f.fam}",${f.fb}`;f.files={r:f.base+'_400Regular.ttf',b:f.base+'_700Bold.ttf',i:f.base+'_400Regular_Italic.ttf',bi:f.base+'_700Bold_Italic.ttf'}}
-{const st=document.createElement('style');st.textContent=Object.values(FONTS).filter(f=>f.files).map(f=>Object.entries(f.files).map(([k,file])=>`@font-face{font-family:"${f.fam}";src:url("fonts/${file}") format("truetype");font-weight:${k.includes('b')?700:400};font-style:${k.includes('i')?'italic':'normal'};font-display:swap}`).join('')).join('');document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=Object.values(FONTS).filter(f=>f.files).map(f=>Object.entries(f.files).map(([k,file])=>`@font-face{font-family:"${f.fam}";src:url("fonts/${file}") format("truetype");font-weight:${k.includes('b')?700:400};font-style:${k.includes('i')?'italic':'normal'};font-display:swap}`).join('')).join('')+'@font-face{font-family:"PH Math";src:url("fonts/MathFallback.ttf") format("truetype");unicode-range:U+0300-036F,U+0370-03FF,U+1D00-1DBF,U+2016-2017,U+2032-2037,U+2070-209F,U+20D0-20FF,U+2100-2121,U+2123-214F,U+2150-218F,U+2190-23FF,U+25A0-25FF,U+2713,U+27C0-27FF,U+2900-297F,U+2A00-2AFF;font-display:swap}';document.head.appendChild(st)}
+// Greek letters and maths symbols that a note's font lacks come from one bundled font, on screen and in the PDF
+for(const f of Object.values(FONTS)){if(f.std)f.css='"PH Math",'+f.css;else{const[first,...rest]=f.css.split(',');f.css=[first,'"PH Math"',...rest].join(',')}}
 const PEN_COLORS=['#1b1b1b','#1d4ed8','#dc2626','#15803d','#7c3aed','#ea580c'];
 const BGS=[['','None'],['#fff3a3','Sticky yellow'],['#ffffff','White'],['#ffd6e7','Pink'],['#d6ecff','Sky'],['#d9f7d0','Mint']];
 const NF0={font:'sans',size:12,al:'left',color:'#1b1b1b',bg:'',rad:0,bd:'none',bc:'#1b1b1b',sh:0};
 const npad=n=>n.size*.35;
-const S={doc:null,bytes:null,name:'',key:'',pages:[],items:[],undo:[],redo:[],tool:'select',color:COLORS[0][1],alpha:ALPHA,size:14,zoom:1.25,nid:1,draft:null,customs:[],emode:'whole',esize:16,nf:{...NF0},active:null,pen:{color:'#1b1b1b',w:2,snap:true,shape:'free'},layout:[],orig:[],selImg:null,selInk:[]};
+const S={autofmt:true,doc:null,bytes:null,name:'',key:'',pages:[],items:[],undo:[],redo:[],tool:'select',color:COLORS[0][1],alpha:ALPHA,size:14,zoom:1.25,nid:1,draft:null,customs:[],emode:'whole',esize:16,nf:{...NF0},active:null,pen:{color:'#1b1b1b',w:2,snap:true,shape:'free'},layout:[],orig:[],selImg:null,selInk:[]};
 // opacity and thickness belong to each highlighter tool on its own
 const HLT=['smart','text','marker','box'];
 S.tset={};for(const t of HLT)S.tset[t]={a:ALPHA,s:14};S.lastHl='smart';
@@ -573,7 +579,7 @@ $('#size').oninput=e=>{S.size=+e.target.value;preview();savePrefs()};
  document.addEventListener('pointerdown',hide,true);addEventListener('scroll',hide,true);
 }
 /* ---------- preferences: every setting is remembered (this browser) ---------- */
-const PREFS=['tool','color','tset','customs','emode','esize','nf','zoom','pen'];
+const PREFS=['tool','color','tset','customs','emode','esize','nf','zoom','pen','autofmt'];
 let prefT=0;
 function savePrefs(){clearTimeout(prefT);prefT=setTimeout(()=>{const o={};for(const k of PREFS)o[k]=S[k];ls.set('ph.prefs',JSON.stringify(o));db.put('prefs',{key:'prefs',...o}).catch(()=>{})},150)}
 function applyPrefs(o){
@@ -585,6 +591,7 @@ function applyPrefs(o){
  if(o.emode==='brush'||o.emode==='whole')S.emode=o.emode;
  if(o.esize>=4&&o.esize<=60)S.esize=+o.esize;
  if(o.nf&&typeof o.nf==='object'){const f={...NF0};if(FONTS[o.nf.font])f.font=o.nf.font;if(o.nf.size>=6&&o.nf.size<=72)f.size=+o.nf.size;if(['left','center','right'].includes(o.nf.al))f.al=o.nf.al;if(hex.test(o.nf.color))f.color=o.nf.color;if(BGS.some(b=>b[0]===o.nf.bg))f.bg=o.nf.bg;if(o.nf.rad==1)f.rad=1;if(['none','thin','thick','dashed','bar'].includes(o.nf.bd))f.bd=o.nf.bd;if(hex.test(o.nf.bc))f.bc=o.nf.bc;if(o.nf.sh==1)f.sh=1;S.nf=f}
+ if(typeof o.autofmt==='boolean')S.autofmt=o.autofmt;
  if(o.pen&&typeof o.pen==='object'){if(hex.test(o.pen.color))S.pen.color=o.pen.color;if(o.pen.w>=.5&&o.pen.w<=16)S.pen.w=+o.pen.w;if(typeof o.pen.snap==='boolean')S.pen.snap=o.pen.snap;if(/^(free|line|arrow|darrow|rect|rrect|ellipse|tri|rtri|diamond|pent|hex|star)$/.test(o.pen.shape))S.pen.shape=o.pen.shape}
  if(o.zoom>=.5&&o.zoom<=3){S.zoom=+o.zoom;S.zoomPref=true}
  return true;
@@ -993,21 +1000,22 @@ function normNote(n){
  const m={...n,runs:n.text?[{t:n.text,b:!!n.b,i:!!n.i,u:!!n.u}]:[]};delete m.text;delete m.b;delete m.i;delete m.u;return m;
 }
 function runsHtml(runs){
- let h='';for(const r of runs){const sp=`<span style="font-weight:${r.b?700:400};font-style:${r.i?'italic':'normal'}">${esc(r.t).replace(/\n/g,'<br>')}</span>`;h+=r.u?'<u>'+sp+'</u>':sp}
+ let h='';for(const r of runs){const sp=`<span style="font-weight:${r.b?700:400};font-style:${r.i?'italic':'normal'}${r.sb?';vertical-align:sub;font-size:.7em;line-height:0':r.sp?';vertical-align:super;font-size:.7em;line-height:0':''}">${esc(r.t).replace(/\n/g,'<br>')}</span>`;h+=r.u?'<u>'+sp+'</u>':sp}
  if(/\n$/.test(runs.map(r=>r.t).join('')))h+='<br>';return h;
 }
 const isU=(el,root)=>{for(let a=el;a&&a!==root.parentElement;a=a.parentElement)if(getComputedStyle(a).textDecorationLine.includes('underline'))return true;return false};
+const vAl=(el,root)=>{for(let a=el;a&&a!==root;a=a.parentElement){const v=getComputedStyle(a).verticalAlign;if(v==='sub'||v==='super')return v}return ''};
 function readRuns(ed){
- const out=[],push=(t,b,i,u)=>{const l=out[out.length-1];if(l&&l.b===b&&l.i===i&&l.u===u)l.t+=t;else out.push({t,b,i,u})},ends=()=>{const l=out[out.length-1];return!l||l.t.endsWith('\n')};
+ const out=[],push=(t,b,i,u,v='')=>{const l=out[out.length-1];if(l&&l.b===b&&l.i===i&&l.u===u&&l.v===v)l.t+=t;else out.push({t,b,i,u,v})},ends=()=>{const l=out[out.length-1];return!l||l.t.endsWith('\n')};
  const walk=node=>{for(const c of node.childNodes){
-  if(c.nodeType===3){if(!c.data)continue;const el=c.parentElement,cs=getComputedStyle(el);push(c.data.replace(/ /g,' ').replace(/​/g,''),+cs.fontWeight>=600,/italic|oblique/.test(cs.fontStyle),isU(el,ed))}
+  if(c.nodeType===3){if(!c.data)continue;const el=c.parentElement,cs=getComputedStyle(el);push(c.data.replace(/ /g,' ').replace(/​/g,''),+cs.fontWeight>=600,/italic|oblique/.test(cs.fontStyle),isU(el,ed),vAl(el,ed))}
   else if(c.nodeName==='BR')push('\n',false,false,false);
   else if(c.nodeType===1){if(/^(DIV|P|LI)$/.test(c.nodeName)&&!ends())push('\n',false,false,false);walk(c)}
  }};
  walk(ed);
  let last=ed;while(last.lastChild)last=last.lastChild;
  if(last.nodeName==='BR'){const l=out[out.length-1];if(l&&l.t.endsWith('\n')){l.t=l.t.slice(0,-1);if(!l.t)out.pop()}}
- return out.filter(r=>r.t).map(r=>{const o={t:r.t};if(r.b)o.b=1;if(r.i)o.i=1;if(r.u)o.u=1;return o});
+ return out.filter(r=>r.t).map(r=>{const o={t:r.t};if(r.b)o.b=1;if(r.i)o.i=1;if(r.u)o.u=1;if(r.v==='sub')o.sb=1;if(r.v==='super')o.sp=1;return o});
 }
 function showCtx(){fillAll();
  const er=S.tool==='eraser',nn=S.tool==='note'||S.active!=null,pn=S.tool==='ink'&&!nn,hl=['smart','text','marker','box'].includes(S.tool)&&!nn;
@@ -1042,10 +1050,12 @@ function decorate(cmd){
  if(!ed){toast('Click into a note, select some words, then press B, I or U.');return}
  const sel=getSelection(),inside=sel.rangeCount&&ed.contains(sel.getRangeAt(0).commonAncestorContainer);
  if(document.activeElement!==ed)ed.focus({preventScroll:true});
- if(!inside){const r=document.createRange();r.selectNodeContents(ed);sel.removeAllRanges();sel.addRange(r)} // nothing selected in the note: style all of it
+ const typing=/script$/.test(cmd)&&inside&&sel.isCollapsed;
+ if(/script$/.test(cmd)&&!inside){const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);sel.removeAllRanges();sel.addRange(r)}
+ else if(!inside){const r=document.createRange();r.selectNodeContents(ed);sel.removeAllRanges();sel.addRange(r)} // nothing selected in the note: style all of it
  document.execCommand(cmd,false,null);
- if(!inside)sel.collapseToEnd();
- if(!sel.isCollapsed||!inside)commitEd(n);
+ if(!inside&&!/script$/.test(cmd))sel.collapseToEnd();
+ if(!typing&&(!sel.isCollapsed||!inside))commitEd(n);
  decoState();
 }
 function replaceNote(n,patch){const m={...n,...patch};commit({add:[m],del:[n]});return m}
@@ -1097,6 +1107,49 @@ function syncNotes(p){
  if(S.active!=null&&!S.items.some(i=>i.id===S.active)){S.active=null;showCtx()}
 }
 const isEd=t=>t&&t.classList&&t.classList.contains('ed');
+/* ---------- format as you type: **bold**, *italic*, $maths$, \alpha, lists, # heading ---------- */
+const ZW='\u200b';
+function lineBefore(ed){
+ const sel=getSelection();if(!sel.rangeCount)return'';const r=document.createRange();r.setStart(ed,0);r.setEnd(sel.anchorNode,sel.anchorOffset);
+ let t='';const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3)t+=c.data;else if(c.nodeName==='BR')t+='\n';else{if(/^(DIV|P|LI)$/.test(c.nodeName)&&t&&!t.endsWith('\n'))t+='\n';walk(c)}}};
+ walk(r.cloneContents());return t.slice(t.lastIndexOf('\n')+1);
+}
+function styleAt(el,ed){const cs=getComputedStyle(el);return{b:+cs.fontWeight>=600?1:0,i:/italic|oblique/.test(cs.fontStyle)?1:0,u:isU(el,ed)?1:0}}
+const plainSpan=b=>{const sp=`<span style="font-weight:${b.b?700:400};font-style:${b.i?'italic':'normal'}">${ZW}</span>`;return b.u?'<u>'+sp+'</u>':sp};
+function replaceBefore(node,start,end,html,text){
+ const sel=getSelection(),r=document.createRange();r.setStart(node,start);r.setEnd(node,end);sel.removeAllRanges();sel.addRange(r);
+ if(text!=null)document.execCommand(text?'insertText':'delete',false,text);else document.execCommand('insertHTML',false,html);
+}
+viewer.addEventListener('input',e=>{
+ const ed=e.target.closest?.('.ed');if(!ed||!S.autofmt||e.inputType!=='insertText'||!e.data)return;
+ const sel=getSelection();if(!sel.rangeCount||!sel.isCollapsed)return;
+ const node=sel.anchorNode,off=sel.anchorOffset;if(!node||node.nodeType!==3||!ed.contains(node))return;
+ const before=node.data.slice(0,off),ch=e.data.slice(-1),base=styleAt(node.parentElement,ed);let m;
+ try{
+  // $maths$ when the closing $ is typed
+  if(ch==='$'&&(m=/(?<![\\$\w])\$(?=\S)([^$\n]+?)(?<=\S)\$$/.exec(before))){const B=runBuf();texRuns(B,m[1],base);const runs=B.done();if(runs.length){replaceBefore(node,off-m[0].length,off,runsHtml(runs)+plainSpan(base));return}}
+  // **bold**
+  if(ch==='*'&&(m=/(?<![\\*_\w])(\*\*)(?=\S)([^\n]+?)(?<=\S)\1$/.exec(before))&&!/^[*_]/.test(m[2])){replaceBefore(node,off-m[0].length,off,runsHtml([{...base,b:1,t:m[2]}])+plainSpan(base));return}
+  // *italic* or _italic_
+  if(ch==='*'&&(m=/(?<![\\*\w])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*$/.exec(before))){replaceBefore(node,off-m[0].length,off,runsHtml([{...base,i:1,t:m[1]}])+plainSpan(base));return}
+  if(ch==='_'&&(m=/(?<![\\\w_])_(?=[^\s_])([^_\n]+?)(?<=[^\s_])_$/.exec(before))){replaceBefore(node,off-m[0].length,off,runsHtml([{...base,i:1,t:m[1]}])+plainSpan(base));return}
+  // \alpha, \leq, \to … become symbols when the next character is typed
+  if(!/[a-zA-Z]/.test(ch)&&(m=/\\([a-zA-Z]{2,})[^a-zA-Z]$/.exec(before))&&TEX_SYM[m[1]]&&TEX_SYM[m[1]].trim()){const st=off-1-m[1].length-1;replaceBefore(node,st,off-1,null,TEX_SYM[m[1]]);const s2=getSelection();s2.collapse(s2.anchorNode,Math.min(s2.anchorNode.length??0,s2.anchorOffset+1));return}
+  // lists and headings at the start of a line
+  if(ch===' '){const ln=lineBefore(ed).replace(/\u200b/g,'');
+   if(/^\s*[-*+] $/.test(ln)&&before.endsWith(ln.trimStart().slice(-2))){replaceBefore(node,off-2,off,null,'• ');return}
+   if(/^#{1,3} $/.test(ln)&&before.endsWith(ln)){replaceBefore(node,off-ln.length,off,null,'');if(!document.queryCommandState('bold'))document.execCommand('bold');ed.dataset.hb='1';return}
+  }
+ }catch(err){console.warn('autoformat',err)}
+});
+function noteEnter(ed){
+ if(ed.dataset.hb){delete ed.dataset.hb;document.execCommand('insertLineBreak');if(document.queryCommandState('bold'))document.execCommand('bold');return}
+ const ln=S.autofmt?lineBefore(ed):'',m=/^(\s*)(•|–|\d+\.)\s(.*)$/.exec(ln.replace(/\u200b/g,''));
+ if(!m){document.execCommand('insertLineBreak');return}
+ // an empty list item ends the list
+ if(!m[3].trim()){for(let i=0;i<ln.length;i++)document.execCommand('delete');return}
+ document.execCommand('insertLineBreak');document.execCommand('insertText',false,m[1]+(/\d/.test(m[2])?(parseInt(m[2])+1)+'.':m[2])+' ');
+}
 viewer.addEventListener('focusin',e=>{if(isEd(e.target))activate(+e.target.closest('.nt').dataset.id)});
 viewer.addEventListener('focusout',e=>{
  if(!isEd(e.target))return;
@@ -1112,7 +1165,7 @@ viewer.addEventListener('paste',e=>{
  const cd=e.clipboardData||window.clipboardData,t=(cd.getData('text/plain')||'').replace(/\r\n?/g,'\n'),h=cd.getData('text/html')||'',plain=Date.now()-plainPaste<1500;plainPaste=0;
  // markdown (a chat's copy button) or formatted HTML (text selected on a page) keeps its bold, italics, headings and lists
  let runs=null;
- if(!plain){try{if(MD_HINT.test(t))runs=mdToRuns(t);else if(/<(b|strong|em|i|u|h[1-6]|li|blockquote|table|pre)\b/i.test(h))runs=htmlToRuns(h)}catch(err){console.warn(err);runs=null}}
+ if(!plain){try{if(/class="[^"]*\bkatex\b|<math[\s>]|<mjx-container/i.test(h))runs=htmlToRuns(h);else if(MD_HINT.test(t))runs=mdToRuns(t);else if(/<(b|strong|em|i|u|h[1-6]|li|blockquote|table|pre)\b/i.test(h))runs=htmlToRuns(h)}catch(err){console.warn(err);runs=null}}
  if(runs&&runs.length){
   document.execCommand('insertHTML',false,runsHtml(runs));
   if(!ls.get('ph.mdtip')){ls.set('ph.mdtip','1');toast('Pasted with formatting. Press Ctrl/Cmd+Shift+V to paste plain text.')}
@@ -1124,33 +1177,96 @@ let plainPaste=0;
 function runBuf(){
  const out=[],tail=()=>{let s='';for(let k=out.length-1;k>=0&&s.length<2;k--)s=out[k].t+s;return s};
  const B={out,tail,fresh:false,
-  push(t,st){if(!t)return;st=st||{};if(t.trim())B.fresh=false;const b=st.b?1:0,i=st.i?1:0,u=st.u?1:0,l=out[out.length-1];if(l&&l.b===b&&l.i===i&&l.u===u)l.t+=t;else out.push({t,b,i,u})},
+  push(t,st){if(!t)return;st=st||{};if(t.trim())B.fresh=false;const b=st.b?1:0,i=st.i?1:0,u=st.u?1:0,sb=st.sb?1:0,sp=st.sp?1:0,l=out[out.length-1];if(l&&l.b===b&&l.i===i&&l.u===u&&l.sb===sb&&l.sp===sp)l.t+=t;else out.push({t,b,i,u,sb,sp})},
   nl(){if(B.fresh)return;if(out.length&&!tail().endsWith('\n'))B.push('\n')},
   blank(){if(B.fresh||!out.length)return;B.nl();if(!tail().endsWith('\n\n'))B.push('\n')},
   done(){
    for(const r of out)r.t=r.t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
    while(out.length){const l=out[out.length-1];l.t=l.t.replace(/\s+$/,'');if(l.t)break;out.pop()}
    while(out.length){const f=out[0];f.t=f.t.replace(/^\s*\n/,'');if(f.t)break;out.shift()}
-   return out.filter(r=>r.t).map(r=>{const o={t:r.t};if(r.b)o.b=1;if(r.i)o.i=1;if(r.u)o.u=1;return o})}};
+   return out.filter(r=>r.t).map(r=>{const o={t:r.t};if(r.b)o.b=1;if(r.i)o.i=1;if(r.u)o.u=1;if(r.sb)o.sb=1;if(r.sp)o.sp=1;return o})}};
  return B;
 }
-const MD_HINT=/(^|\n)[ \t]{0,3}(#{1,6}[ \t]|[-*+][ \t]+\S|\d+[.)][ \t]+\S|>[ \t]?\S|```|\|.*\|[ \t]*(\n|$))|\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\)/;
-const MD_INLINE=/\\([\\`*_{}\[\]()#+\-.!~|>])|`([^`\n]+)`|!?\[([^\]\n]*)\]\(([^)\s]*)(?:\s+"[^"]*")?\)|(\*\*\*|___)(?=\S)(.*?\S)\5|(\*\*|__)(?=\S)(.*?\S)\7|\*(?=[^\s*])(.*?[^\s*])\*|(?<!\w)_(?=\S)([^_]*?\S)_(?!\w)|~~(?=\S)(.*?\S)~~|<(https?:\/\/[^>\s]+)>/g;
+const MD_HINT=/(^|\n)[ \t]{0,3}(#{1,6}[ \t]|[-*+][ \t]+\S|\d+[.)][ \t]+\S|>[ \t]?\S|```|\|.*\|[ \t]*(\n|$))|\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\[[^\]\n]+\]\([^)\s]+\)|\$\$|(?<!\\)\$(?=\S)[^$\n`]+?(?<=\S)\$(?!\d)|\\\(|\\\[/;
+const MD_INLINE=/\$\$(?<dm>[^$]+?)\$\$|(?<!\\)\$(?=\S)(?<im>[^$\n`]+?)(?<=\S)\$(?!\d)|\\\((?<pm>.+?)\\\)|\\\[(?<bm>.+?)\\\]|\\(?<esc>[\\`*_{}\[\]()#+\-.!~|>$])|`(?<code>[^`\n]+)`|!?\[(?<lt>[^\]\n]*)\]\((?<lu>[^)\s]*)(?:\s+"[^"]*")?\)|(?<d3>\*\*\*|___)(?=\S)(?<bi>.*?\S)\k<d3>|(?<d2>\*\*|__)(?=\S)(?<bo>.*?\S)\k<d2>|\*(?=[^\s*])(?<it>.*?[^\s*])\*|(?<!\w)_(?=\S)(?<it2>[^_]*?\S)_(?!\w)|~~(?=\S)(?<st>.*?\S)~~|<(?<url>https?:\/\/[^>\s]+)>/g;
 function mdInline(B,s,st){
  const re=new RegExp(MD_INLINE.source,'g');let last=0,m;
  while((m=re.exec(s))){
-  B.push(s.slice(last,m.index),st);last=re.lastIndex;
-  if(m[1]!=null)B.push(m[1],st);
-  else if(m[2]!=null)B.push(m[2],st);
-  else if(m[3]!=null)mdInline(B,m[3]||m[4],st);
-  else if(m[6]!=null)mdInline(B,m[6],{...st,b:1,i:1});
-  else if(m[8]!=null)mdInline(B,m[8],{...st,b:1});
-  else if(m[9]!=null)mdInline(B,m[9],{...st,i:1});
-  else if(m[10]!=null)mdInline(B,m[10],{...st,i:1});
-  else if(m[11]!=null)mdInline(B,m[11],st);
-  else if(m[12]!=null)B.push(m[12],st);
+  B.push(s.slice(last,m.index),st);last=re.lastIndex;const g=m.groups;
+  if(g.dm!=null||g.bm!=null){B.nl();texRuns(B,g.dm??g.bm,st);B.nl()}
+  else if(g.im!=null||g.pm!=null)texRuns(B,g.im??g.pm,st);
+  else if(g.esc!=null)B.push(g.esc,st);
+  else if(g.code!=null)B.push(g.code,st);
+  else if(g.lt!=null)mdInline(B,g.lt||g.lu,st);
+  else if(g.bi!=null)mdInline(B,g.bi,{...st,b:1,i:1});
+  else if(g.bo!=null)mdInline(B,g.bo,{...st,b:1});
+  else if(g.it!=null)mdInline(B,g.it,{...st,i:1});
+  else if(g.it2!=null)mdInline(B,g.it2,{...st,i:1});
+  else if(g.st!=null)mdInline(B,g.st,st);
+  else if(g.url!=null)B.push(g.url,st);
  }
  B.push(s.slice(last),st);
+}
+/* ---------- LaTeX maths to note text: Greek and symbols as characters, real subscripts and superscripts ---------- */
+const TEX_SYM={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ϵ',varepsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',vartheta:'ϑ',iota:'ι',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',omicron:'ο',pi:'π',varpi:'ϖ',rho:'ρ',varrho:'ϱ',sigma:'σ',varsigma:'ς',tau:'τ',upsilon:'υ',phi:'ϕ',varphi:'φ',chi:'χ',psi:'ψ',omega:'ω',
+ Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',Sigma:'Σ',Upsilon:'Υ',Phi:'Φ',Psi:'Ψ',Omega:'Ω',
+ leq:'≤',le:'≤',geq:'≥',ge:'≥',leqslant:'≤',geqslant:'≥',neq:'≠',ne:'≠',approx:'≈',sim:'∼',simeq:'≃',cong:'≅',equiv:'≡',propto:'∝',ll:'≪',gg:'≫',coloneqq:'≔',triangleq:'≜',
+ times:'×',cdot:'·',cdots:'⋯',ldots:'…',dots:'…',dotsc:'…',dotsb:'⋯',vdots:'⋮',ddots:'⋱',pm:'±',mp:'∓',div:'÷',ast:'∗',star:'⋆',circ:'∘',bullet:'•',oplus:'⊕',otimes:'⊗',odot:'⊙',
+ infty:'∞',partial:'∂',nabla:'∇',sum:'∑',prod:'∏',coprod:'∐',int:'∫',iint:'∬',iiint:'∭',oint:'∮',
+ in:'∈',notin:'∉',ni:'∋',subset:'⊂',subseteq:'⊆',supset:'⊃',supseteq:'⊇',subsetneq:'⊊',cup:'∪',cap:'∩',bigcup:'⋃',bigcap:'⋂',setminus:'∖',emptyset:'∅',varnothing:'∅',
+ forall:'∀',exists:'∃',nexists:'∄',neg:'¬',lnot:'¬',land:'∧',wedge:'∧',lor:'∨',vee:'∨',top:'⊤',bot:'⊥',perp:'⊥',parallel:'∥',mid:'∣',nmid:'∤',
+ to:'→',rightarrow:'→',leftarrow:'←',gets:'←',leftrightarrow:'↔',Rightarrow:'⇒',Leftarrow:'⇐',Leftrightarrow:'⇔',implies:'⟹',impliedby:'⟸',iff:'⟺',mapsto:'↦',longrightarrow:'⟶',longleftarrow:'⟵',longmapsto:'⟼',uparrow:'↑',downarrow:'↓',hookrightarrow:'↪',rightleftharpoons:'⇌',
+ langle:'⟨',rangle:'⟩',lfloor:'⌊',rfloor:'⌋',lceil:'⌈',rceil:'⌉',lvert:'|',rvert:'|',lVert:'‖',rVert:'‖',Vert:'‖',vert:'|',
+ angle:'∠',triangle:'△',square:'□',checkmark:'✓',dagger:'†',ddagger:'‡',prime:'′',degree:'°',hbar:'ℏ',ell:'ℓ',Re:'ℜ',Im:'ℑ',aleph:'ℵ',wp:'℘',
+ vdash:'⊢',models:'⊨',therefore:'∴',because:'∵',
+ quad:'  ',qquad:'    ',',':' ',';':' ',':':' ','>':' ','!':'',' ':' ',
+ '%':'%','$':'$','{':'{','}':'}','_':'_','&':'&','#':'#','|':'‖','\\':'\n'};
+const TEX_FN=new Set('sin cos tan cot sec csc arcsin arccos arctan sinh cosh tanh log ln lg exp max min sup inf lim liminf limsup argmax argmin arg det dim ker gcd lcm deg Pr mod bmod hom tr Tr softmax'.split(' '));
+const TEX_BB={R:'ℝ',N:'ℕ',Z:'ℤ',Q:'ℚ',C:'ℂ',P:'ℙ',H:'ℍ'};
+const TEX_ACC={hat:'\u0302',widehat:'\u0302',bar:'\u0304',overline:'\u0305',tilde:'\u0303',widetilde:'\u0303',vec:'\u20d7',dot:'\u0307',ddot:'\u0308',check:'\u030c',breve:'\u0306',acute:'\u0301',grave:'\u0300',underline:'\u0332'};
+function texRuns(B,src,st0){
+ const s=String(src).trim(),st={...st0};let i=0;
+ const grp=()=>{while(s[i]===' ')i++;
+  if(s[i]==='{'){let d=1,j=i+1;while(j<s.length&&d){if(s[j]==='\\'){j+=2;continue}if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}const g=s.slice(i+1,Math.max(i+1,j-1));i=j;return g}
+  if(s[i]==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));if(m){i+=m[0].length;return m[0]}}
+  return s[i++]||''};
+ const opt=()=>{while(s[i]===' ')i++;if(s[i]!=='[')return null;const j=s.indexOf(']',i);if(j<0)return null;const o=s.slice(i+1,j);i=j+1;return o};
+ const out=(t,x)=>B.push(t,{...st,...(x||{})});
+ const cx=a=>{a=a.trim();return a.length>1&&!/^\\[a-zA-Z]+$/.test(a)&&!/^\d+(\.\d+)?$/.test(a)&&!/^[a-zA-Z]$/.test(a)};
+ while(i<s.length){
+  const c=s[i];
+  if(c==='\\'){
+   const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));if(!m){i++;continue}i+=m[0].length;const n=m[1];
+   if(TEX_SYM[n]!=null){out(TEX_SYM[n]);continue}
+   if(TEX_FN.has(n)){out(n==='bmod'?' mod ':n,{i:0});continue}
+   if(/^[dtc]?frac$/.test(n)){const a=grp(),b=grp();if(cx(a))out('(');texRuns(B,a,st);if(cx(a))out(')');out('/');if(cx(b))out('(');texRuns(B,b,st);if(cx(b))out(')');continue}
+   if(n==='sqrt'){const o=opt(),a=grp();if(o)texRuns(B,o,{...st,sb:0,sp:1});out('√');if(cx(a))out('(');texRuns(B,a,st);if(cx(a))out(')');continue}
+   if(/^(text|textrm|textnormal|mbox|textsf|texttt|textup)$/.test(n)){out(grp().replace(/\\([%$&#_{}])/g,'$1'),{i:0});continue}
+   if(/^(mathrm|operatorname|mathsf|mathtt|mathup)$/.test(n)){texRuns(B,grp(),{...st,i:0,up:1});continue}
+   if(/^(textbf|mathbf|boldsymbol|bm|pmb)$/.test(n)){texRuns(B,grp(),{...st,b:1});continue}
+   if(/^(textit|mathit|emph)$/.test(n)){texRuns(B,grp(),{...st,i:1});continue}
+   if(/^mathbbm?$/.test(n)){const a=grp().trim();out([...a].map(ch=>TEX_BB[ch]||ch).join(''),{i:0,b:[...a].every(ch=>TEX_BB[ch])?st.b:1});continue}
+   if(/^(mathcal|mathscr|mathfrak)$/.test(n)){texRuns(B,grp(),st);continue}
+   if(TEX_ACC[n]){const tmp=runBuf();texRuns(tmp,grp(),st);for(const r of tmp.out)B.push([...r.t].map(ch=>ch+TEX_ACC[n]).join(''),r);continue}
+   if(/^(left|right|middle|big|Big|bigg|Bigg|bigl|bigr|Bigl|Bigr|biggl|biggr|Biggl|Biggr|displaystyle|textstyle|scriptstyle|limits|nolimits|nonumber|notag|qed)$/.test(n)){if(/^(left|right|middle)$/.test(n)&&s[i]==='.')i++;continue}
+   if(/^(begin|end|label|tag|ref|eqref)$/.test(n)){grp();continue}
+   if(n==='not'){const a=grp().trim(),mp={'=':'≠','\\in':'∉','<':'≮','>':'≯','\\subset':'⊄','\\equiv':'≢'};out(mp[a]||a+'\u0338');continue}
+   if(n==='overset'||n==='stackrel'){const a=grp(),b=grp();texRuns(B,b,st);texRuns(B,a,{...st,sb:0,sp:1});continue}
+   if(n==='underset'){const a=grp(),b=grp();texRuns(B,b,st);texRuns(B,a,{...st,sp:0,sb:1});continue}
+   if(n==='binom'||n==='tbinom'||n==='dbinom'){const a=grp(),b=grp();out('C(');texRuns(B,a,st);out(', ');texRuns(B,b,st);out(')');continue}
+   if(n==='color'||n==='textcolor'){grp();continue}
+   out(n);continue;
+  }
+  if(c==='^'||c==='_'){i++;texRuns(B,grp(),{...st,sb:c==='_'?1:0,sp:c==='^'?1:0});continue}
+  if(c==='{'||c==='}'){i++;continue}
+  if(c==='&'||c==='~'){out(' ');i++;continue}
+  if(c==="'"){out('′');i++;continue}
+  if(/\s/.test(c)){while(i<s.length&&/\s/.test(s[i]))i++;out(' ');continue}
+  if(c==='-'){out('−');i++;continue}
+  if(c==='*'){out('∗');i++;continue}
+  if(/[a-zA-Z]/.test(c)){out(c,st.up?null:{i:1});i++;continue}
+  out(c);i++;
+ }
 }
 const TSEP=/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
 const tableCells=l=>l.trim().replace(/^\|/,'').replace(/(?<!\\)\|$/,'').split(/(?<!\\)\|/).map(c=>c.trim());
@@ -1162,6 +1278,10 @@ function mdToRuns(src){
   let s=L[k],m,st={},pre='';
   if(/^\s*(```|~~~)/.test(s)){code=!code;continue}
   if(code){line();B.push(s.replace(/\t/g,'  '));continue}
+  if(/^\s*(\$\$|\\\[)/.test(s)){const t0=s.trim(),close=t0.startsWith('$$')?'$$':'\\]';let body=t0.slice(2);
+   if(body.includes(close))body=body.slice(0,body.indexOf(close));
+   else{const acc=[body];let k2=k+1;while(k2<L.length&&!L[k2].includes(close)){acc.push(L[k2]);k2++}if(k2<L.length)acc.push(L[k2].slice(0,L[k2].indexOf(close)));k=k2;body=acc.join(' ')}
+   line();texRuns(B,body,{});continue}
   if(!s.trim()){gap=true;continue}
   if(TSEP.test(s)&&/\|/.test(s+(L[k-1]||'')))continue;
   if(/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(s)){line();B.push('———');stack.length=0;continue}
@@ -1187,6 +1307,9 @@ function htmlToRuns(html){
     if(st.pre){B.push(c.data.replace(/\t/g,'  '),st);continue}
     let t=c.data.replace(/\s+/g,' ');const tl=B.tail();if(B.fresh||!tl||/[\n ]$/.test(tl))t=t.replace(/^ /,'');if(t)B.push(t,st);continue}
    if(c.nodeType!==1)continue;
+   if(c.classList?.contains('katex')||c.classList?.contains('katex-display')||/^(MATH|MJX-CONTAINER)$/i.test(c.tagName)){
+    const an=c.querySelector('annotation[encoding="application/x-tex"]'),disp=c.classList.contains('katex-display')||/block|true/.test(c.getAttribute('display')||'');
+    if(disp)B.nl();if(an)texRuns(B,an.textContent,st);else{const mm=/^MATH$/i.test(c.tagName)?c:c.querySelector('math');B.push(((mm||c).textContent||'').replace(/\s+/g,' '),st)}if(disp)B.nl();continue}
    const tag=c.tagName,cs=(c.getAttribute('style')||'').toLowerCase();
    if(/^(SCRIPT|STYLE|HEAD|META|TITLE|BUTTON|SVG|NOSCRIPT|TEMPLATE|IMG)$/.test(tag)||c.getAttribute('aria-hidden')==='true')continue;
    if(tag==='BR'){B.push('\n',st);continue}
@@ -1222,7 +1345,9 @@ document.querySelectorAll('#ctxNote .seg button[data-f],#ctxNote .seg button[dat
  b.addEventListener('pointerdown',e=>e.preventDefault()); // keep the note's text selection
  b.onclick=()=>{if(b.dataset.f)decorate(b.dataset.f);else fmt({al:b.dataset.al})};
 });
-$('#nDel').addEventListener('pointerdown',e=>e.preventDefault());
+$('#nAuto').addEventListener('pointerdown',e=>e.preventDefault());
+$('#nAuto').onclick=()=>{S.autofmt=!S.autofmt;savePrefs();$('#nAuto').setAttribute('aria-pressed',S.autofmt);toast(S.autofmt?'Auto-format on: **bold**, *italic*, $maths$ and lists format as you type.':'Auto-format off: what you type stays as typed.')};
+$('#nAuto').setAttribute('aria-pressed',S.autofmt);
 $('#nDel').onclick=()=>{const n=activeItem();if(n)deleteNote(n)};
 
 /* ---------- images ---------- */
@@ -1521,6 +1646,17 @@ async function pdfFont(pdf,flags,key,b,i){
   return{font:flags.fonts[file],fake:false,skew:false,std:false};
  }catch(e){console.warn('font',file,e);flags.nofont=f.label;return pdfFont(pdf,flags,'sans',b,i)}
 }
+function canDraw(F,ch){
+ if(F.std){try{F.font.widthOfTextAtSize(ch,10);return true}catch{return false}}
+ try{const fk=F.font.embedder&&F.font.embedder.font;return fk?[...ch].every(c=>fk.hasGlyphForCodePoint(c.codePointAt(0))):true}catch{return true}
+}
+async function mathFont(pdf,flags){
+ flags.fonts||(flags.fonts={});if(flags.fonts.__math!==undefined)return flags.fonts.__math;
+ try{const file='MathFallback.ttf';if(!fontBytes[file]){const r=await fetch('fonts/'+file);if(!r.ok)throw new Error(r.status);fontBytes[file]=new Uint8Array(await r.arrayBuffer())}
+  if(!flags.fk){pdf.registerFontkit(window.fontkit);flags.fk=1}flags.fonts.__math=await pdf.embedFont(fontBytes[file],{subset:false})}
+ catch(e){console.warn('maths font',e);flags.fonts.__math=null}
+ return flags.fonts.__math;
+}
 const metricCv=document.createElement('canvas').getContext('2d');
 function ascent(css,b,i,size){metricCv.font=`${i?'italic ':''}${b?700:400} 100px ${css}`;const m=metricCv.measureText('Hg');return(m.fontBoundingBoxAscent||80)/100*size}
 async function drawNote(pdf,pg,inv,p,n,flags){
@@ -1533,9 +1669,9 @@ async function drawNote(pdf,pg,inv,p,n,flags){
  for(let t;(t=tw.nextNode());){
   const pe=t.parentElement,cs=getComputedStyle(pe),b=+cs.fontWeight>=600,it=/italic|oblique/.test(cs.fontStyle),u=isU(pe,ed);
   for(let k=0;k<t.data.length;){
-   const cp=t.data.codePointAt(k),len=cp>0xffff?2:1,ch=t.data.slice(k,k+len);rg.setStart(t,k);rg.setEnd(t,k+len);k+=len;
-   if(ch==='\n')continue;const rs=rg.getClientRects(),r=rs[rs.length-1];if(!r)continue;
-   chars.push({ch:ch===' '?' ':ch,x:X(r.left),r:X(r.right),top:Y(r.top),h:r.height/z,b,i:it,u});
+   const cp=t.data.codePointAt(k);let len=cp>0xffff?2:1;while(k+len<t.data.length&&/[\u0300-\u036f\u20d0-\u20ff]/.test(t.data[k+len]))len++;const ch=t.data.slice(k,k+len);rg.setStart(t,k);rg.setEnd(t,k+len);k+=len;
+   if(ch==='\n'||ch==='\u200b')continue;const rs=rg.getClientRects(),r=rs[rs.length-1];if(!r)continue;
+   chars.push({ch:ch===' '?' ':ch,x:X(r.left),r:X(r.right),top:Y(r.top),h:r.height/z,b,i:it,u,sz:(parseFloat(cs.fontSize)||n.size*z)/z});
   }
  }
  const lines=[];for(const c of chars){const l=lines[lines.length-1];if(l&&Math.abs(l.top-c.top)<c.h*.5&&c.x>=l.chars[l.chars.length-1].x-1)l.chars.push(c);else lines.push({top:c.top,chars:[c]})}
@@ -1551,13 +1687,17 @@ async function drawNote(pdf,pg,inv,p,n,flags){
  for(const l of lines){
   // words: runs of non-space characters with the same style
   let w=null;const words=[];
-  for(const c of l.chars){if(c.ch===' '||c.ch==='\t'){w=null;continue}if(w&&w.b===c.b&&w.i===c.i&&Math.abs(c.x-w.end)<n.size*.6){w.t+=c.ch;w.end=c.r}else{w={t:c.ch,x:c.x,end:c.r,top:c.top,b:c.b,i:c.i};words.push(w)}}
+  for(const c of l.chars){if(c.ch===' '||c.ch==='\t'){w=null;continue}if(w&&w.b===c.b&&w.i===c.i&&Math.abs(w.sz-c.sz)<.01&&Math.abs(c.x-w.end)<c.sz*.6){w.cs.push(c);w.end=c.r}else{w={cs:[c],x:c.x,end:c.r,top:c.top,b:c.b,i:c.i,sz:c.sz};words.push(w)}}
   for(const wd of words){
-   const F=await pdfFont(pdf,flags,n.font,wd.b,wd.i),y=-(wd.top+ascent(f.css,wd.b,wd.i,n.size));
-   let txt=wd.t;
-   if(F.std)txt=[...txt].map(ch=>{try{F.font.widthOfTextAtSize(ch,10);return ch}catch{flags.bad=true;return '?'}}).join('');
-   const o={x:wd.x,y,size:n.size,font:F.font,color:col};if(F.skew)o.ySkew=O.degrees(12);
-   try{pg.drawText(txt,o);if(F.fake)pg.drawText(txt,{...o,x:o.x+n.size*.035})}catch(e){console.warn(e);flags.bad=true}
+   const F=await pdfFont(pdf,flags,n.font,wd.b,wd.i),y=-(wd.top+ascent(f.css,wd.b,wd.i,wd.sz));
+   // characters the note's font can't draw (Greek, maths) go to the maths font, each at its on-screen position
+   const segs=[];for(const c of wd.cs){const fb=!canDraw(F,c.ch),l2=segs[segs.length-1];if(l2&&l2.fb===fb)l2.t+=c.ch;else segs.push({fb,t:c.ch,x:c.x})}
+   for(const sg of segs){
+    let font=F.font,txt=sg.t;
+    if(sg.fb){const M=await mathFont(pdf,flags);if(M)font=M;else{txt=[...txt].map(()=>'?').join('');flags.bad=true}}
+    const o={x:sg.x,y,size:wd.sz,font,color:col};if((F.skew&&!sg.fb)||(sg.fb&&wd.i))o.ySkew=O.degrees(12);
+    try{pg.drawText(txt,o);if(F.fake&&!sg.fb)pg.drawText(txt,{...o,x:o.x+wd.sz*.035})}catch(e){console.warn(e);flags.bad=true}
+   }
   }
   // underline: one line per underlined stretch
   let u=null;const us=[];
@@ -1630,7 +1770,8 @@ addEventListener('keydown',e=>{
  if(e.target.closest?.('.nt')){
   if(mod&&e.shiftKey&&k==='v')plainPaste=Date.now();
   if(mod&&(k==='b'||k==='i'||k==='u')){e.preventDefault();decorate({b:'bold',i:'italic',u:'underline'}[k]);return}
-  if(k==='enter'&&!mod&&!e.altKey&&isEd(e.target)){e.preventDefault();document.execCommand('insertLineBreak');return}
+  if(mod&&(k==='='||k==='+')){e.preventDefault();decorate(e.shiftKey||k==='+'?'superscript':'subscript');return}
+  if(k==='enter'&&!mod&&!e.altKey&&isEd(e.target)){e.preventDefault();noteEnter(e.target);return}
   if(k==='escape'){e.target.blur();deactivate()}
   if(mod&&k==='s'){e.preventDefault();save()}
   return}
