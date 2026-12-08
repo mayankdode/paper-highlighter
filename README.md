@@ -15,7 +15,8 @@ A browser app for reading and marking up research papers, whether their text is 
 - **Eraser** – remove whole marks, or brush away just part of one.
 - **Select tool** to select and copy text from the paper.
 - **Export PDF** – marks are drawn into the PDF, and the file also carries the original paper plus the annotation data, so opening the export in the app again makes every mark editable.
-- **Remembers your work** – papers, marks and preferences are kept in the browser (IndexedDB), with undo and redo.
+- **Remembers your work** – papers, marks, inserted images and preferences are kept in the browser (IndexedDB), with undo and redo. A paper is recognised by a hash of its contents, and note text is saved as you type.
+- **Protected PDFs** – PDFs with an owner password can be exported as page images with your marks on top.
 - Light and dark mode, keyboard shortcuts for every tool.
 
 ## Keyboard shortcuts
@@ -58,6 +59,9 @@ fonts/       note fonts (TTF), used on screen and embedded into exported PDFs
 ```
 
 ## Built with
+
+Libraries load from jsDelivr's npm mirror, pinned to exact versions; the script tags carry integrity hashes. pdf-lib and fontkit load only when you first export.
+
 
 - [PDF.js](https://mozilla.github.io/pdf.js/) (Apache-2.0) for rendering pages and the text layer
 - [pdf-lib](https://pdf-lib.js.org/) (MIT) and [@pdf-lib/fontkit](https://github.com/Hopding/fontkit) (MIT) for writing the exported PDF
