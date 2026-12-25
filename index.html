@@ -110,7 +110,7 @@ body.has-doc main{touch-action:pan-x pan-y}
 .opts select,.opts input[type=number]{height:30px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 8px;font-size:13px;color:var(--ink)}
 .opts select{padding-right:6px}
 .opts input[type=number]{width:58px}
-.cpick{position:relative;width:24px;height:24px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line2);flex:none}
+.cpick{position:relative;width:24px;height:24px;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px var(--line2);flex:none}
 .cpick input{position:absolute;inset:-6px;width:40px;height:40px;border:0;padding:0;cursor:pointer;background:none}
 .hidden-color{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .danger-ib:hover{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
@@ -169,8 +169,8 @@ body.has-doc main{touch-action:pan-x pan-y}
 
 /* pages */
 .page{position:relative;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(16,18,24,.05),0 1px 3px rgba(16,18,24,.06),0 16px 40px -12px light-dark(rgba(16,18,24,.22),rgba(16,18,24,.7));touch-action:pan-x pan-y}
-.page canvas.pdf,.page canvas.hl{position:absolute;inset:0;width:100%;height:100%;border-radius:2px}
-.page canvas.hl{mix-blend-mode:multiply;pointer-events:none}
+.page canvas.pdf,.page canvas.hl,.page canvas.ik{position:absolute;inset:0;width:100%;height:100%;border-radius:2px}
+.page canvas.hl{mix-blend-mode:multiply;pointer-events:none}.page canvas.ik{pointer-events:none}
 /* a page that has not drawn yet shows a soft shimmer; its first picture fades in */
 .page.pending{background:linear-gradient(100deg,#fff 30%,#F1F2F5 50%,#fff 70%) 0 0/220% 100%;animation:shim 1.3s linear infinite}
 @keyframes shim{to{background-position:-220% 0}}
@@ -204,6 +204,12 @@ body.has-doc main{touch-action:pan-x pan-y}
 .shp button{width:38px;height:38px;border:0;background:none;border-radius:8px;color:var(--ink);display:grid;place-items:center;padding:0}
 .shp button:hover{background:var(--hover)}
 .shp button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.shp.fpop:not([hidden]){display:block;width:272px;padding:12px}.fpop #fillSw{display:flex;flex-wrap:wrap;gap:7px 4px;padding:2px 0 10px}.fpop .sw{margin:0;width:22px;height:22px;border-radius:50%;background:var(--c)}.fpop .sw.none{background:var(--panel)}.fpop .sw[aria-pressed=true]{background:var(--c)}.fpop .sw.none[aria-pressed=true]{background:var(--panel)}
+.frow{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);padding:5px 2px}.fpop .rng{display:flex;padding:7px 2px;font-size:13px}.fpop .rng input{flex:1}.fpop .rng output{min-width:38px;text-align:right}
+.fpop .seg button{width:auto;height:28px;padding:0 11px;border-radius:6px;display:inline-flex;font-size:13px}.fpop .seg button[aria-pressed=true]{background:var(--panel);color:var(--ink)}#fillMore.off{opacity:.45}
+#fillBtn i{width:15px;height:15px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.25),rgba(255,255,255,.35));position:relative;flex:none;overflow:hidden}#fillBtn i.ht{background:repeating-linear-gradient(-45deg,var(--c) 0 2px,transparent 2px 4px)}#fillBtn i.none::after{content:'';position:absolute;left:-2px;right:-2px;top:50%;height:1.5px;margin-top:-.75px;background:var(--danger);transform:rotate(-45deg)}
+.mq{position:absolute;border:1px solid var(--sel);background:rgba(47,91,255,.08);border-radius:2px;pointer-events:none}
+.tf.grp{outline-style:dashed}
 .pop{animation:popIn .14s ease-out;position:fixed;z-index:45;width:304px;background:var(--panel);border-radius:14px;box-shadow:var(--sh2);padding:16px 16px 14px}
 .pop h4{margin:0 0 2px;font-size:14px;font-weight:600;letter-spacing:-.005em}
 .pop p{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
@@ -236,6 +242,7 @@ body.has-doc main{touch-action:pan-x pan-y}
 .tf [data-hd=rot]::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:15px;margin-left:-.75px;background:var(--sel)}
 .tf.nw [data-hd=n],.tf.nw [data-hd=s],.tf.nh [data-hd=e],.tf.nh [data-hd=w]{display:none}
 .tf .x{position:absolute;top:-36px;left:calc(100% + 6px)}
+.tf.ln{inset:0;outline:0;pointer-events:none}.tf.ln>*{pointer-events:auto}.tf.ln [data-hd]{border-radius:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;cursor:move}.tf.ln .md{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:#C9D5FF}
 .overink .page,.overink .textLayer span{cursor:move!important}
 .tf .x:hover,.nt .hd .del:hover{background:var(--danger)}
 .tf .x .ic,.nt .hd .ic{width:15px;height:15px;stroke-width:2}
@@ -249,6 +256,7 @@ body.has-doc main{touch-action:pan-x pan-y}
 .textLayer.selecting .endOfContent{top:0}
 .drawing .textLayer{pointer-events:none}
 .drawing .page{cursor:crosshair;touch-action:none}
+.nib .page{cursor:var(--nib),crosshair}
 .erasing .page{cursor:cell}
 .textonly .page{cursor:text}
 .notetool .page{cursor:copy}
@@ -353,7 +361,7 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".7" fill="currentColor"/></symbol><symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol><symbol id="i-text-select" viewBox="0 0 24 24"><path d="M14 21h1" /> <path d="M14 3h1" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 14v1" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M3 9v1" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M7 12h10" /> <path d="M7 16h6" /> <path d="M7 8h8" /> <path d="M9 21h1" /> <path d="M9 3h1" /></symbol><symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8" /></symbol><symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol><symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol><symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol><symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /> <path d="m18 13-6-6-6 6" /> <path d="M12 7v14" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-text-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /> <path d="M7 22h1a4 4 0 0 0 4-4" /> <path d="M7 2h1a4 4 0 0 1 4 4" /></symbol><symbol id="i-unfold-horizontal" viewBox="0 0 24 24"><path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><circle cx="17" cy="7" r="3"/><path d="M3 21l9.6-9.6"/><path d="M4 15l5-5"/><path d="M9 20l5-5"/></symbol><symbol id="i-sh-free" viewBox="0 0 24 24"><path d="M3 17c3-6 5-6 7-2s4 4 6-1 3-5 5-3"/></symbol><symbol id="i-sh-line" viewBox="0 0 24 24"><path d="M4 20 20 4"/></symbol><symbol id="i-sh-arrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/></symbol><symbol id="i-sh-darrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/><path d="M13 20H4v-9"/></symbol><symbol id="i-sh-rect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/></symbol><symbol id="i-sh-rrect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/></symbol><symbol id="i-sh-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7"/></symbol><symbol id="i-sh-tri" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></symbol><symbol id="i-sh-rtri" viewBox="0 0 24 24"><path d="M4 4v16h16z"/></symbol><symbol id="i-sh-diamond" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/></symbol><symbol id="i-sh-pent" viewBox="0 0 24 24"><path d="M12 3l9 6.5-3.4 10.5H6.4L3 9.5z"/></symbol><symbol id="i-sh-hex" viewBox="0 0 24 24"><path d="M7 4h10l5 8-5 8H7l-5-8z"/></symbol><symbol id="i-sh-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol><symbol id="i-subscript" viewBox="0 0 24 24"><path d="m4 5 8 8"/><path d="m12 5-8 8"/><path d="M20 19h-4c0-1.5.44-2 1.5-2.5S20 15.33 20 14c0-.47-.17-.93-.48-1.29a2.11 2.11 0 0 0-2.62-.44c-.42.24-.74.62-.9 1.07"/></symbol><symbol id="i-superscript" viewBox="0 0 24 24"><path d="m4 19 8-8"/><path d="m12 19-8-8"/><path d="M20 12h-4c0-1.5.442-2 1.5-2.5S20 8.334 20 7.002c0-.472-.17-.93-.484-1.29a2.105 2.105 0 0 0-2.617-.436c-.42.239-.738.614-.899 1.06"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".7" fill="currentColor"/></symbol><symbol id="i-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol><symbol id="i-text-select" viewBox="0 0 24 24"><path d="M14 21h1" /> <path d="M14 3h1" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 14v1" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M3 9v1" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M7 12h10" /> <path d="M7 16h6" /> <path d="M7 8h8" /> <path d="M9 21h1" /> <path d="M9 3h1" /></symbol><symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol><symbol id="i-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /> <path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8" /></symbol><symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol><symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol><symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol><symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /> <path d="m18 13-6-6-6 6" /> <path d="M12 7v14" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-text-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /> <path d="M7 22h1a4 4 0 0 0 4-4" /> <path d="M7 2h1a4 4 0 0 1 4 4" /></symbol><symbol id="i-unfold-horizontal" viewBox="0 0 24 24"><path d="M16 12h6"/><path d="M8 12H2"/><path d="M12 2v2"/><path d="M12 8v2"/><path d="M12 14v2"/><path d="M12 20v2"/><path d="m19 15 3-3-3-3"/><path d="m5 9-3 3 3 3"/></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><circle cx="17" cy="7" r="3"/><path d="M3 21l9.6-9.6"/><path d="M4 15l5-5"/><path d="M9 20l5-5"/></symbol><symbol id="i-sh-free" viewBox="0 0 24 24"><path d="M3 17c3-6 5-6 7-2s4 4 6-1 3-5 5-3"/></symbol><symbol id="i-sketch" viewBox="0 0 24 24"><path d="M4.5 6.5C9 5 15 6 20 5c-.7 4.500 .4 8.500-.4 12.800C14.500 19 9.500 17.700 4 18.800 4.800 14.500 3.600 10.500 4.500 6.500z"/><path d="M3 7.800C9 6.600 14.500 7.400 21 6.400" opacity=".55"/></symbol><symbol id="i-sh-flex" viewBox="0 0 24 24"><path d="M3.5 19.500C3.500 11 9 9.500 12 12.500S18.500 14.500 20 5"/><path d="M15.700 8.300 20 4.500l3 4.700"/></symbol><symbol id="i-group" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="6" height="5" rx="1"/><rect x="11" y="12" width="6" height="5" rx="1"/></symbol><symbol id="i-front" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13" rx="2" fill="currentColor"/><path d="M19.500 9.500A2 2 0 0 1 21 11.500V19a2 2 0 0 1-2 2h-7.500a2 2 0 0 1-2-1.500"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2" fill="currentColor"/><path d="M14.500 4.500A2 2 0 0 0 12.500 3H5a2 2 0 0 0-2 2v7.500a2 2 0 0 0 1.500 2"/></symbol><symbol id="i-sh-line" viewBox="0 0 24 24"><path d="M4 20 20 4"/></symbol><symbol id="i-sh-arrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/></symbol><symbol id="i-sh-darrow" viewBox="0 0 24 24"><path d="M4 20 20 4"/><path d="M11 4h9v9"/><path d="M13 20H4v-9"/></symbol><symbol id="i-sh-rect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/></symbol><symbol id="i-sh-rrect" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/></symbol><symbol id="i-sh-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7"/></symbol><symbol id="i-sh-tri" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></symbol><symbol id="i-sh-rtri" viewBox="0 0 24 24"><path d="M4 4v16h16z"/></symbol><symbol id="i-sh-diamond" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12z"/></symbol><symbol id="i-sh-pent" viewBox="0 0 24 24"><path d="M12 3l9 6.5-3.4 10.5H6.4L3 9.5z"/></symbol><symbol id="i-sh-hex" viewBox="0 0 24 24"><path d="M7 4h10l5 8-5 8H7l-5-8z"/></symbol><symbol id="i-sh-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol><symbol id="i-subscript" viewBox="0 0 24 24"><path d="m4 5 8 8"/><path d="m12 5-8 8"/><path d="M20 19h-4c0-1.5.44-2 1.5-2.5S20 15.33 20 14c0-.47-.17-.93-.48-1.29a2.11 2.11 0 0 0-2.62-.44c-.42.24-.74.62-.9 1.07"/></symbol><symbol id="i-superscript" viewBox="0 0 24 24"><path d="m4 19 8-8"/><path d="m12 19-8-8"/><path d="M20 12h-4c0-1.5.442-2 1.5-2.5S20 8.334 20 7.002c0-.472-.17-.93-.484-1.29a2.105 2.105 0 0 0-2.617-.436c-.42.239-.738.614-.899 1.06"/></symbol></svg>
 <header class="top">
   <button class="brand" id="home" data-tip="Your papers" data-pos="b" aria-label="Your papers"><span class="mark"></span><span class="wm">Paper Highlighter</span></button>
   <button class="ib" id="sideBtn" data-tip="Contents, pages and highlights" data-k="S" data-pos="b" aria-label="Sidebar" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
@@ -428,14 +436,15 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
       <label class="rng" id="esizeL">Size <input id="esize" type="range" min="4" max="60" value="16"><output id="esizeV">16 pt</output></label>
     </div>
     <div id="ctxPen" hidden>
-      <div class="seg" role="group" aria-label="Pen mode"><button id="penFree" data-tip="Draw freehand"><svg class="ic s" aria-hidden="true"><use href="#i-sh-free"/></svg>Draw</button><button id="shapeBtn" aria-haspopup="dialog" aria-expanded="false" data-tip="Draw a shape"><svg class="ic s" aria-hidden="true"><use href="#i-sh-rect"/></svg><span id="shapeLab">Shapes</span><svg class="ic s" style="width:12px;height:12px;margin-left:-3px" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
-      <span class="div"></span>
+      <div class="seg" id="penMode" role="group" aria-label="Pen mode"><button id="penFree" data-tip="Draw freehand"><svg class="ic s" aria-hidden="true"><use href="#i-sh-free"/></svg>Draw</button><button id="shapeBtn" aria-haspopup="dialog" aria-expanded="false" data-tip="Draw a shape"><svg class="ic s" aria-hidden="true"><use href="#i-sh-rect"/></svg><span id="shapeLab">Shapes</span><svg class="ic s" style="width:12px;height:12px;margin-left:-3px" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
+      <div class="seg"><button id="penHand" aria-pressed="false" data-tip="Loose, sketchy shapes and lively strokes"><svg class="ic s" aria-hidden="true"><use href="#i-sketch"/></svg>Hand-drawn</button></div>
+      <div class="seg" id="fillWrap" hidden><button id="fillBtn" aria-haspopup="dialog" aria-expanded="false" data-tip="Fill colour and opacity"><i class="none"></i>Fill<svg class="ic s" style="width:12px;height:12px;margin-left:-3px" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div>
+      <span class="div" id="penModeDiv"></span>
       <div class="swatches" id="penDots" aria-label="Pen colour"></div>
       <span class="cpick" data-tip="Custom pen colour"><input type="color" id="penColor" value="#1b1b1b" aria-label="Custom pen colour"></span>
       <span class="div"></span>
       <label class="rng">Thickness <input id="penW" type="range" min="0.5" max="16" step="0.5" value="2"><output id="penWV">2 pt</output></label>
-      <span id="penSnapWrap" style="display:contents"><span class="div"></span>
-      <div class="seg"><button id="penSnap" data-tip="Turn a rough line, circle, triangle, rectangle or other simple shape into a clean one">Shape assist</button></div></span>
+      <div class="seg" id="selActs" role="group" aria-label="Arrange" hidden><button id="grpBtn" hidden><svg class="ic s" aria-hidden="true"><use href="#i-group"/></svg><span>Group</span></button><button id="toFront" data-tip="Bring to front" data-k="Ctrl ]" aria-label="Bring to front"><svg class="ic s" aria-hidden="true"><use href="#i-front"/></svg></button><button id="toBack" data-tip="Send to back" data-k="Ctrl [" aria-label="Send to back"><svg class="ic s" aria-hidden="true"><use href="#i-back"/></svg></button></div>
     </div>
     <div id="ctxNote" hidden>
       <span class="lab" id="nLab" hidden>Note</span>
@@ -508,6 +517,9 @@ body.over main{outline:2px dashed var(--sel);outline-offset:-10px}
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="card" id="card" hidden role="dialog" aria-label="Link preview"><div id="cardB"></div><div class="cardf"><span id="cardT"></span><button id="cardCp"><svg class="ic s" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button><button id="cardGo">Go there</button></div></div>
+<div class="shp fpop" id="fillPop" hidden role="dialog" aria-label="Fill"><div class="shh">Fill</div><div id="fillSw"></div>
+<div class="frow"><span>Custom colour</span><span class="cpick"><input type="color" id="fillC" value="#ffd43b" aria-label="Custom fill colour"></span></div>
+<div id="fillMore"><label class="rng">Opacity <input id="fillO" type="range" min="5" max="100" step="5" value="30"><output id="fillOV">30%</output></label><div class="frow"><span>Style</span><div class="seg" role="group" aria-label="Fill style"><button data-fs="s">Solid</button><button data-fs="h">Hatched</button></div></div></div></div>
 <div class="shp" id="shapePop" hidden role="dialog" aria-label="Shapes"></div>
 <div class="pop" id="margPop" hidden role="dialog" aria-labelledby="margT">
   <h4 id="margT">Page width</h4>
@@ -528,12 +540,12 @@ const $=s=>document.querySelector(s);
 const COLORS=[['Yellow','#ffd400'],['Green','#4ade3b'],['Pink','#ff4fa0'],['Blue','#3fa9ff'],['Orange','#ff9a1f']];
 const ALPHA=.45, ZOOMS=[.5,.75,1,1.25,1.5,1.75,2,2.5,3];
 const HINTS={
- select:'Select text and copy it with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>C</kbd>. Click a drawing or image to move or resize it; drag the round handle on top to rotate a drawing, and <kbd>Shift</kbd>-click to pick several. Drop or paste images onto a page. Drag the handle beside a page edge to widen its margin. Click a citation or link to follow it. Press <kbd>?</kbd> for all shortcuts.',
+ select:'Select text and copy it with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>C</kbd>. Click a drawing or image to move or resize it; drag the round handle on top to rotate a drawing, and <kbd>Shift</kbd>-click or drag a box around several to group, move or resize them together. Drop or paste images onto a page. Drag the handle beside a page edge to widen its margin. Click a citation or link to follow it. Press <kbd>?</kbd> for all shortcuts.',
  laser:'Point at things while presenting. Hold and drag to draw a glowing trail that fades away by itself. Nothing is saved.',
  smart:'Drag across words to highlight text. Drag over figures or scanned areas to paint. Hold <kbd>Shift</kbd> for a level stroke.',
  text:'Select words to highlight them. Works where the page has real, selectable text.',
  marker:'Paint over anything, like a real highlighter. Hold <kbd>Shift</kbd> to keep the stroke level.',
- ink:'Draw or doodle with the pen, or pick a line, arrow, box, circle or other shape from Shapes and drag it out. Hold <kbd>Shift</kbd> for a straight line or to keep a shape\u2019s proportions, <kbd>Alt</kbd> to draw from the centre. Pick its colour and thickness in the bar above.',
+ ink:'Draw freehand, or pick a shape and drag it out. The shape you just drew stays selected: drag it to move it, use its handles to resize or rotate, or draw the next one beside it. <kbd>Shift</kbd> keeps lines straight and shapes even, <kbd>Alt</kbd> draws from the centre, <kbd>P</kbd> switches between drawing and shapes. With the flexible arrow, drag a path or click from point to point.',
  box:'Drag a rectangle over a region: a figure, an equation, a scanned paragraph.',
  note:'Click anywhere on a page to add a note, then type. Type **bold**, *italic*, $maths$ or \\alpha and they format as you go; start a line with - or 1. for a list. <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>B</kbd>, <kbd>I</kbd>, <kbd>U</kbd> and <kbd>=</kbd> style selected words. Paste markdown or formatted text from a chat and it keeps its bold, italics, headings and lists (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> pastes plain). Need more room? Drag the handle beside a page edge to widen its margin.',
  eraser_whole:'Click or drag across a highlight or note to remove all of it.',
@@ -557,7 +569,7 @@ const PEN_COLORS=['#1b1b1b','#1d4ed8','#dc2626','#15803d','#7c3aed','#ea580c'];
 const BGS=[['','None'],['#fff3a3','Sticky yellow'],['#ffffff','White'],['#ffd6e7','Pink'],['#d6ecff','Sky'],['#d9f7d0','Mint']];
 const NF0={font:'sans',size:12,al:'left',color:'#1b1b1b',bg:'',rad:0,bd:'none',bc:'#1b1b1b',sh:0};
 const npad=n=>n.size*.35;
-const S={side:{open:false,tab:'toc'},cnames:{},autofmt:true,doc:null,bytes:null,name:'',key:'',pages:[],items:[],undo:[],redo:[],tool:'select',color:COLORS[0][1],alpha:ALPHA,size:14,zoom:1.25,nid:1,draft:null,customs:[],emode:'whole',esize:16,nf:{...NF0},active:null,pen:{color:'#1b1b1b',w:2,snap:true,shape:'free'},layout:[],orig:[],selImg:null,selInk:[]};
+const S={side:{open:false,tab:'toc'},cnames:{},autofmt:true,doc:null,bytes:null,name:'',key:'',pages:[],items:[],undo:[],redo:[],tool:'select',color:COLORS[0][1],alpha:ALPHA,size:14,zoom:1.25,nid:1,draft:null,customs:[],emode:'whole',esize:16,nf:{...NF0},active:null,pen:{color:'#1b1b1b',w:2,hand:false,shape:'free',last:'rect',fc:'',fo:.3,fs:'s'},layout:[],orig:[],selImg:null,selInk:[]};
 // opacity and thickness belong to each highlighter tool on its own
 const HLT=['smart','text','marker','box'];
 S.tset={};for(const t of HLT)S.tset[t]={a:ALPHA,s:14};S.lastHl='smart';
@@ -692,7 +704,7 @@ function swatches(){
 }
 function markColor(){document.querySelectorAll('#colors .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.color))}
 function updDots(){document.querySelectorAll('.tool .dot').forEach(d=>d.parentElement.style.setProperty('--dot',d.parentElement.dataset.t==='ink'?S.pen.color:S.color))}
-function setTool(t){const prev=S.tool;S.tool=t;if(HLT.includes(t))S.lastHl=t;if(t!=='laser')laserOff();document.body.classList.toggle('lasering',t==='laser');document.querySelectorAll('.tool[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+function setTool(t){mpEnd();const prev=S.tool;S.tool=t;if(HLT.includes(t))S.lastHl=t;if(t!=='laser')laserOff();document.body.classList.toggle('lasering',t==='laser');document.querySelectorAll('.tool[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
  document.body.classList.toggle('drawing',t==='marker'||t==='box'||t==='eraser'||t==='ink');document.body.classList.toggle('erasing',t==='eraser'&&S.emode==='whole');document.body.classList.toggle('textonly',t==='text');document.body.classList.toggle('notetool',t==='note');document.body.classList.toggle('selectmode',t==='select');
  if(t!=='note'&&t!=='smart'&&t!=='text'&&t!=='select')deactivate();
  if(t!=='select'&&S.selImg!=null)selectImg(null);
@@ -755,7 +767,7 @@ function applyPrefs(o){
  if(typeof o.autofmt==='boolean')S.autofmt=o.autofmt;
  if(o.side&&typeof o.side==='object')S.side={open:o.side.open===true,tab:['toc','pages','marks'].includes(o.side.tab)?o.side.tab:'toc'};
  mergeNames(o.cnames,true);
- if(o.pen&&typeof o.pen==='object'){if(hex.test(o.pen.color))S.pen.color=o.pen.color;if(o.pen.w>=.5&&o.pen.w<=16)S.pen.w=+o.pen.w;if(typeof o.pen.snap==='boolean')S.pen.snap=o.pen.snap;if(/^(free|line|arrow|darrow|rect|rrect|ellipse|tri|rtri|diamond|pent|hex|star)$/.test(o.pen.shape))S.pen.shape=o.pen.shape}
+ if(o.pen&&typeof o.pen==='object'){if(hex.test(o.pen.color))S.pen.color=o.pen.color;if(o.pen.w>=.5&&o.pen.w<=16)S.pen.w=+o.pen.w;S.pen.hand=o.pen.hand===true;if(hex.test(o.pen.fc))S.pen.fc=o.pen.fc;if(o.pen.fo>=.05&&o.pen.fo<=1)S.pen.fo=+o.pen.fo;if(o.pen.fs==='h')S.pen.fs='h';if(typeof o.pen.last==='string'&&/^(line|arrow|darrow|flex|rect|rrect|ellipse|tri|rtri|diamond|pent|hex|star)$/.test(o.pen.last))S.pen.last=o.pen.last;if(/^(free|line|arrow|darrow|flex|rect|rrect|ellipse|tri|rtri|diamond|pent|hex|star)$/.test(o.pen.shape))S.pen.shape=o.pen.shape}
  if(o.zoom>=.5&&o.zoom<=3){S.zoom=+o.zoom;S.zoomPref=true}
  if(['select','smart','text','marker','box','ink','note','eraser'].includes(o.tool))S.tool=o.tool;
  return true;
@@ -784,6 +796,7 @@ addEventListener('drop',e=>{document.body.classList.remove('over');if(!hasFiles(
  openFile(f)});
 document.addEventListener('paste',e=>{
  if(!S.doc||e.target.closest?.('.ed')||e.target.matches?.('input,textarea,select'))return;
+ if(pasteInk(e)){e.preventDefault();return}
  const f=[...(e.clipboardData?.files||[])].find(f=>/^image\//.test(f.type));if(!f)return;
  e.preventDefault();placeImage(currentPage(),null,f);
 });
@@ -819,7 +832,7 @@ function validItem(it){
  const pts=a=>Array.isArray(a)&&a.length>0&&a.every(q=>Array.isArray(q)&&fin(q[0])&&fin(q[1]));
  switch(it.type){
   case'text':case'box':return Array.isArray(it.rects)&&it.rects.every(r=>Array.isArray(r)&&r.length===4&&r.every(fin))&&/^#[0-9a-f]{6}$/i.test(it.color||'');
-  case'pen':case'ink':return pts(it.pts)&&fin(it.w)&&/^#[0-9a-f]{6}$/i.test(it.color||'');
+  case'pen':case'ink':return pts(it.pts)&&(it.type==='pen'||it.pts.every(q=>q.length===2||(q.length===3&&fin(q[2]))))&&(it.sd==null||fin(it.sd))&&(it.k==null||typeof it.k==='string')&&fin(it.w)&&/^#[0-9a-f]{6}$/i.test(it.color||'');
   case'erase':return pts(it.pts)&&fin(it.w);
   case'note':return fin(it.x)&&fin(it.y)&&fin(it.w)&&fin(it.size)&&Array.isArray(it.runs);
   case'img':return fin(it.x)&&fin(it.y)&&fin(it.w)&&fin(it.h)&&it.w>0&&it.h>0&&(typeof it.ik==='string'||typeof it.src==='string');
@@ -909,7 +922,7 @@ async function openBytes(bytes,name,restore){
   drag=tdrag=ndrag=mdrag=null;
   swapImages(imgs.map);reindex();
   if(restore?.cnames){mergeNames(restore.cnames);savePrefs();swatches()}
-  S.nid=1;for(const it of S.items)if(it.id>=S.nid)S.nid=it.id+1;
+  S.nid=1;for(const it of S.items)S.nid=Math.max(S.nid,it.id+1,(it.g||0)+1,Math.ceil(it.z||0)+1);
   for(const L of S.layout)if(L.pid[0]==='b')S.nid=Math.max(S.nid,+L.pid.slice(1)+1);
   io?.disconnect();io2?.disconnect();visible.clear();rq.clear();viewer.replaceChildren();
   $('#empty').hidden=true;viewer.hidden=false;$('#save').disabled=false;document.body.classList.add('has-doc');
@@ -931,7 +944,7 @@ async function openBytes(bytes,name,restore){
   return false;
  }finally{if(tok===loadTok){loading=0;document.body.classList.remove('loading')}}
 }
-function normItem(it){if(!it||typeof it!=='object')return it;it=normNote(it);if(typeof it.page==='number')it={...it,page:'o'+it.page};if('q'in it&&typeof it.q!=='string'){it={...it};delete it.q}return it}
+function normItem(it){if(!it||typeof it!=='object')return it;it=normNote(it);if(it.type==='ink')it=cleanInk(it);if(typeof it.page==='number')it={...it,page:'o'+it.page};if('q'in it&&typeof it.q!=='string'){it={...it};delete it.q}return it}
 const ICON=n=>`<svg class="ic s" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const pageOf=pid=>S.pages.find(p=>p.n===pid);
 /* ---------- the page list: built from S.layout; pages that did not change keep their canvases ---------- */
@@ -942,7 +955,7 @@ function pixelRatio(w,h){let d=Math.min(devicePixelRatio||1,2);if(w*h*d*d>MAXPX)
 let buildTok=0,building=Promise.resolve();
 function pageBox(L,i,ml,mr){
  const box=document.createElement('div');box.className='page pending';box.dataset.i=i;
- box.innerHTML='<canvas class="pdf"></canvas><div class="imgs"></div><div class="pgedge" hidden></div><canvas class="hl" width="0" height="0"></canvas><div class="textLayer"></div><div class="notes"></div><span class="mh l" data-side="l" data-tip="Drag to widen the left margin"></span><span class="mh r" data-side="r" data-tip="Drag to widen the right margin"></span><div class="lbl"><b>'+(i+1)+'</b><span class="kind"></span><span class="pctl">'+(ml||mr?'<button data-pg="mall" data-tip="Give every page these margins">Margins to all</button><button data-pg="mreset" data-tip="Remove the extra margin from this page">Reset margins</button>':'')+'<button data-pg="before" data-tip="Insert a blank page before this one">'+ICON('arrow-up-to-line')+'<span class="bt">Page above</span></button><button data-pg="after" data-tip="Insert a blank page after this one">'+ICON('arrow-down-to-line')+'<span class="bt">Page below</span></button><button class="pdel" data-pg="del" data-tip="Delete this page" aria-label="Delete page">'+ICON('trash-2')+'</button></span></div>';
+ box.innerHTML='<canvas class="pdf"></canvas><div class="imgs"></div><div class="pgedge" hidden></div><canvas class="hl" width="0" height="0"></canvas><canvas class="ik" width="0" height="0"></canvas><div class="textLayer"></div><div class="notes"></div><span class="mh l" data-side="l" data-tip="Drag to widen the left margin"></span><span class="mh r" data-side="r" data-tip="Drag to widen the right margin"></span><div class="lbl"><b>'+(i+1)+'</b><span class="kind"></span><span class="pctl">'+(ml||mr?'<button data-pg="mall" data-tip="Give every page these margins">Margins to all</button><button data-pg="mreset" data-tip="Remove the extra margin from this page">Reset margins</button>':'')+'<button data-pg="before" data-tip="Insert a blank page before this one">'+ICON('arrow-up-to-line')+'<span class="bt">Page above</span></button><button data-pg="after" data-tip="Insert a blank page after this one">'+ICON('arrow-down-to-line')+'<span class="bt">Page below</span></button><button class="pdel" data-pg="del" data-tip="Delete this page" aria-label="Delete page">'+ICON('trash-2')+'</button></span></div>';
  return box;
 }
 function buildPages(opts={}){
@@ -962,7 +975,7 @@ function buildPages(opts={}){
    let p=old.get(L.pid);
    if(p&&p.ml===ml&&p.mr===mr){old.delete(L.pid);p.idx=i;p.L=L;p.box.dataset.i=i;p.box.querySelector('.lbl b').textContent=i+1}
    else{const box=pageBox(L,i,ml,mr),vp1=extVp(vp0,ml,mr);
-    p={n:L.pid,L,idx:i,blank:!page,page,vp1,base:vp0,ml,mr,edge:box.querySelector('.pgedge'),box,cv:box.querySelector('canvas.pdf'),imgs:box.querySelector('.imgs'),imgEls:new Map(),hl:box.querySelector('canvas.hl'),tl:box.querySelector('.textLayer'),kind:box.querySelector('.lbl .kind'),notes:box.querySelector('.notes'),noteEls:new Map(),rendered:0,rendering:0,task:null,snap:null}}
+    p={n:L.pid,L,idx:i,blank:!page,page,vp1,base:vp0,ml,mr,edge:box.querySelector('.pgedge'),box,cv:box.querySelector('canvas.pdf'),imgs:box.querySelector('.imgs'),imgEls:new Map(),hl:box.querySelector('canvas.hl'),ik:box.querySelector('canvas.ik'),tl:box.querySelector('.textLayer'),kind:box.querySelector('.lbl .kind'),notes:box.querySelector('.notes'),noteEls:new Map(),rendered:0,rendering:0,task:null,snap:null}}
    pages.push(p);frag.appendChild(p.box);
   }
   for(const p of old.values())release(p);
@@ -980,7 +993,7 @@ function buildPages(opts={}){
 }
 function release(p){
  rq.delete(p);try{p.task?.cancel()}catch{}p.task=null;p.rendered=0;p.rendering=0;p.snap=null;
- if(p.cv.width){p.cv.width=0;p.cv.height=0}if(p.hl.width){p.hl.width=0;p.hl.height=0}
+ if(p.cv.width){p.cv.width=0;p.cv.height=0}for(const c of[p.hl,p.ik])if(c.width){c.width=0;c.height=0}
  if(p.tl.childNodes.length){const tl=document.createElement('div');tl.className='textLayer';p.tl.replaceWith(tl);p.tl=tl}
  p.tlOk=false;p.box.classList.add('pending');p.lkEl?.remove();p.lkEl=null;p.fEl?.remove();p.fEl=null;
  try{p.page?.cleanup()}catch{}
@@ -988,7 +1001,7 @@ function release(p){
 /* ---------- extended margins: extra paper beside a page; marks keep page coordinates that start at the extended left edge ---------- */
 const MMAX=600;
 function extVp(v,ml,mr){if(!ml&&!mr)return v;const[a,b,c,d,e,f]=v.transform;return{width:v.width+ml+mr,height:v.height,transform:[a,b,c,d,e+ml,f],convertToPdfPoint:(x,y)=>v.convertToPdfPoint(x-ml,y)}}
-function shiftItem(it,dx){const m={...it};if(m.rects)m.rects=m.rects.map(r=>[+(r[0]+dx).toFixed(2),r[1],r[2],r[3]]);if(m.pts)m.pts=m.pts.map(q=>[+(q[0]+dx).toFixed(2),q[1]]);if(typeof m.x==='number')m.x=+(m.x+dx).toFixed(2);return m}
+function shiftItem(it,dx){const m={...it};if(m.rects)m.rects=m.rects.map(r=>[+(r[0]+dx).toFixed(2),r[1],r[2],r[3]]);if(m.pts)m.pts=movePts(m.pts,dx,0);if(m.n)m.n=movePts(m.n,dx,0);if(typeof m.x==='number')m.x=+(m.x+dx).toFixed(2);return m}
 function setMargins(list){
  const before=S.layout.slice(),nl=before.slice(),add=[],del=[];
  for(const[p,ml,mr]of list){
@@ -1030,6 +1043,7 @@ function currentPage(){
 }
 viewer.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;pageAction(b.dataset.pg,+b.closest('.page').dataset.i)});
 function pageAction(a,i){
+ mpEnd();
  const src=S.pages[i];if(!src)return;
  if(a==='retry'){src.rendered=0;src.rendering=0;queueRender(src);return}
  if(a==='mall'||a==='mreset'){if(setMargins(a==='mall'?S.pages.map(p=>[p,src.ml,src.mr]):[[src,0,0]]))toast(a==='mall'?'Every page now has these margins.':'Margins reset for page '+(i+1)+'.');return}
@@ -1044,7 +1058,7 @@ function pageAction(a,i){
 /* sizes and DOM positions follow the zoom at once (the old canvases stretch); pages re-render once zooming pauses */
 let zT=0;
 function layout(now){
- $('#zfit').textContent=Math.round(S.zoom*100)+'%';
+ $('#zfit').textContent=Math.round(S.zoom*100)+'%';nib();
  for(const p of S.pages){p.box.style.width=p.vp1.width*S.zoom+'px';p.box.style.height=p.vp1.height*S.zoom+'px';p.box.style.setProperty('--scale-factor',S.zoom);
   if(p.tl&&(p.ml||p.mr))Object.assign(p.tl.style,{left:p.ml*S.zoom+'px',right:'auto',width:p.base.width*S.zoom+'px'});
   if(p.edge){const on=!!(p.ml||p.mr);p.edge.hidden=!on;if(on)Object.assign(p.edge.style,{left:p.ml*S.zoom+'px',width:p.base.width*S.zoom+'px',borderLeftWidth:p.ml?'1px':'0',borderRightWidth:p.mr?'1px':'0'})}}
@@ -1098,39 +1112,47 @@ async function render(p){
  }catch(e){console.warn(e)}
 }
 /* the highlight layer: a canvas only while the page has marks; committed marks are snapshotted while a stroke or a move is in progress */
-function hlSize(p){const c=p.hl;if(!p.cv.width)return false;if(c.width!==p.cv.width||c.height!==p.cv.height){c.width=p.cv.width;c.height=p.cv.height}return true}
+function lySize(p,c){if(!p.cv.width)return false;if(c.width!==p.cv.width||c.height!==p.cv.height){c.width=p.cv.width;c.height=p.cv.height}return true}
 const markOf=it=>it.type!=='note'&&it.type!=='img';
+/* two layers, each a canvas only while it has something: highlights (which multiply with the paper) and ink (which covers it); the brush eraser works on both */
+const isInk=it=>it.type==='ink',LAYERS=[['hl',it=>markOf(it)&&!isInk(it)],['ik',it=>isInk(it)||it.type==='erase']];
+const has=(L,its)=>its.some(i=>L[1](i)&&i.type!=='erase');
 function paintHl(p){
- const its=itemsOn(p.n),dr=S.draft&&S.draft.page===p.n?S.draft:null,c=p.hl;
- if(!dr&&!its.some(markOf)){if(c.width){c.width=0;c.height=0}return}
- if(!hlSize(p))return;
- const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,c.width,c.height);
- const k=c.width/p.vp1.width;x.setTransform(k,0,0,k,0,0);
- for(const it of its)paint(x,it);
- if(dr)paint(x,dr);
- x.globalCompositeOperation='source-over';x.globalAlpha=1;
+ const its=itemsOn(p.n),dr=S.draft&&S.draft.page===p.n?S.draft:null,all=dr?[...its,dr]:its;
+ for(const L of LAYERS){const c=p[L[0]];
+  if(!has(L,all)){if(c.width){c.width=0;c.height=0}continue}
+  if(!lySize(p,c))return;
+  const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,c.width,c.height);
+  const k=c.width/p.vp1.width;x.setTransform(k,0,0,k,0,0);for(const it of all)if(L[1](it))paint(x,it);
+  x.globalCompositeOperation='source-over';x.globalAlpha=1}
 }
 function liveBox(its){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
- for(const it of its){const h=(it.type==='erase'?it.w*.75:(it.w||0)/2)+3;
+ for(const it of its){const h=it.type==='erase'?it.w*.75+3:isInk(it)?it.w*.8+7:(it.w||0)/2+3;
   if(it.pts)for(const[x,y]of it.pts){if(x-h<x0)x0=x-h;if(x+h>x1)x1=x+h;if(y-h<y0)y0=y-h;if(y+h>y1)y1=y+h}
   if(it.rects)for(const r of it.rects){x0=Math.min(x0,r[0]-2);y0=Math.min(y0,r[1]-2);x1=Math.max(x1,r[0]+r[2]+2);y1=Math.max(y1,r[1]+r[3]+2)}
   if(it.type==='img'||it.type==='note')return null}
  return x1>x0?[x0,y0,x1,y1]:null}
 function drawLive(p,live,skip){
- if(!hlSize(p))return;const c=p.hl,k=c.width/p.vp1.width;
- let fresh=false;
- if(!p.snap){const s=document.createElement('canvas');s.width=c.width;s.height=c.height;const sx=s.getContext('2d');sx.setTransform(k,0,0,k,0,0);
-  for(const it of itemsOn(p.n))if(!skip||!skip.has(it.id))paint(sx,it);p.snap=s;p.lastLive=null;fresh=true}
- const box=liveBox(live),prev=p.lastLive;p.lastLive=box;
- let rx0=0,ry0=0,rx1=c.width,ry1=c.height;
- if(box&&!fresh&&!skip){const u=prev?[Math.min(prev[0],box[0]),Math.min(prev[1],box[1]),Math.max(prev[2],box[2]),Math.max(prev[3],box[3])]:box;
-  rx0=Math.max(0,Math.floor(u[0]*k));ry0=Math.max(0,Math.floor(u[1]*k));rx1=Math.min(c.width,Math.ceil(u[2]*k));ry1=Math.min(c.height,Math.ceil(u[3]*k))}
- if(rx1<=rx0||ry1<=ry0)return;const w=rx1-rx0,h=ry1-ry0;
- const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;
- x.beginPath();x.rect(rx0,ry0,w,h);x.clip();x.clearRect(rx0,ry0,w,h);x.drawImage(p.snap,rx0,ry0,w,h,rx0,ry0,w,h);
- x.setTransform(k,0,0,k,0,0);for(const it of live)paint(x,it);x.restore();x.globalCompositeOperation='source-over';x.globalAlpha=1;
+ const box=liveBox(live),prev=p.lastLive,its=itemsOn(p.n);
+ for(const L of LAYERS){
+  const mine=live.filter(L[1]);if(!mine.length||(!has(L,mine)&&!has(L,its)))continue;const c=p[L[0]];if(!lySize(p,c))continue;const k=c.width/p.vp1.width;
+  p.snap??={};let fresh=false,mid=mine;const all=its.filter(L[1]);let a=all.length,b=all.length;
+  if(skip){a=all.findIndex(i=>skip.has(i.id));b=all.findLastIndex(i=>skip.has(i.id))+1;if(all.slice(b).some(i=>i.type==='erase'))b=all.length;mid=all.slice(a,b)}
+  const shot=(n,L2)=>{const s=p.snap[n]=document.createElement('canvas');s.width=c.width;s.height=c.height;const sx=s.getContext('2d');sx.setTransform(k,0,0,k,0,0);for(const it of L2)paint(sx,it);return s};
+  if(!p.snap[L[0]]){shot(L[0],all.slice(0,a));if(b<all.length)shot(L[0]+'+',all.slice(b));fresh=true}
+  let rx0=0,ry0=0,rx1=c.width,ry1=c.height;
+  if(box&&!fresh&&(prev||!skip)){const u=prev?[Math.min(prev[0],box[0]),Math.min(prev[1],box[1]),Math.max(prev[2],box[2]),Math.max(prev[3],box[3])]:box;
+   rx0=Math.max(0,Math.floor(u[0]*k));ry0=Math.max(0,Math.floor(u[1]*k));rx1=Math.min(c.width,Math.ceil(u[2]*k));ry1=Math.min(c.height,Math.ceil(u[3]*k))}
+  if(rx1<=rx0||ry1<=ry0)continue;const w=rx1-rx0,h=ry1-ry0,top=p.snap[L[0]+'+'];
+  const x=c.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;
+  x.beginPath();x.rect(rx0,ry0,w,h);x.clip();x.clearRect(rx0,ry0,w,h);x.drawImage(p.snap[L[0]],rx0,ry0,w,h,rx0,ry0,w,h);
+  x.setTransform(k,0,0,k,0,0);for(const it of mid)paint(x,it);
+  if(top){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(top,rx0,ry0,w,h,rx0,ry0,w,h)}
+  x.restore();x.globalCompositeOperation='source-over';x.globalAlpha=1;
+ }
+ p.lastLive=box;
 }
-function endLive(p){if(p.snap){p.snap.width=p.snap.height=0;p.snap=null}}
+function endLive(p){if(p.snap){for(const c of Object.values(p.snap))c.width=c.height=0;p.snap=null}p.lastLive=null}
 function drawHl(p){paintHl(p);syncNotes(p);syncImgs(p)}
 function paint(x,it){
  if(it.type==='note'||it.type==='img')return;
@@ -1139,7 +1161,7 @@ function paint(x,it){
  if(er){const w=it.w,h=w/2,P=it.pts,sq=(a,b)=>x.rect(a-h,b-h,w,w);sq(P[0][0],P[0][1]);
   for(let k=1;k<P.length;k++){const[a,b]=P[k-1],[c,d]=P[k],n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/(w/4)));for(let j=1;j<=n;j++)sq(a+(c-a)*j/n,b+(d-b)*j/n)}
   x.fill()}
- else if(it.type==='ink'){x.lineWidth=it.w;x.lineCap='round';x.lineJoin='round';if(it.poly)it.pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));else inkPath(x,it.pts);x.stroke()}
+ else if(it.type==='ink')paintInk(x,it);
  else if(it.type==='pen'){x.lineWidth=it.w;x.lineCap='round';x.lineJoin='round';inkPath(x,it.pts);x.stroke()}
  else{for(const r of it.rects)x.rect(r[0],r[1],r[2],r[3]);x.fill()}
 }
@@ -1151,11 +1173,195 @@ function inkPath(x,P){
 }
 const redraw=ns=>S.pages.forEach(p=>{if(!ns||ns.has(p.n))drawHl(p)});
 
+/* ---------- ink: how pen strokes and shapes are shaped ----------
+   Freehand points are [x,y,q]: q (0–1) is how hard the pen pressed, or how slowly the mouse moved. Width is worked out from q when drawing,
+   so a stroke can switch between the plain and the hand-drawn look later. Strokes saved by earlier versions have no q and stay as they were.
+   Shapes keep their exact outline in pts; the hand-drawn look is derived from it and the seed sd, so it is the same on screen and in the PDF. */
+const movePts=(P,dx,dy)=>P.map(q=>{const r=q.slice();r[0]=+(q[0]+dx).toFixed(2);r[1]=+(q[1]+dy).toFixed(2);return r});
+const LINEAR=/^(line|arrow|darrow)$/;
+/* live input: a speed-adaptive low-pass filter (steady hand at low speed, no lag at high speed), measured in screen pixels and real time */
+function inkStart(q,e){const real=e.pointerType==='pen'&&e.pressure>0;return{F:[[q[0],q[1],real?e.pressure:.5]],x:q[0],y:q[1],raw:q,t:e.timeStamp,sp:0,pr:real?e.pressure:.5,real}}
+function inkAdd(k,q,e){
+ const z=S.zoom,dt=Math.min(100,Math.max(1,e.timeStamp-k.t)),d=Math.hypot(q[0]-k.raw[0],q[1]-k.raw[1])*z;
+ k.sp+=(d/dt*1000-k.sp)*(1-Math.exp(-dt/28));k.t=e.timeStamp;k.raw=q;
+ const a=1-Math.exp(-dt*2*Math.PI*(3.5+.05*k.sp)/1000);k.x+=(q[0]-k.x)*a;k.y+=(q[1]-k.y)*a;
+ const want=k.real?Math.min(1,Math.max(.05,e.pressure)):1/(1+Math.pow(k.sp/850,1.25));k.pr+=(want-k.pr)*Math.min(1,d/(k.real?6:16));
+ const l=k.F[k.F.length-1];if(Math.hypot(k.x-l[0],k.y-l[1])*z>.4)k.F.push([k.x,k.y,k.pr]);
+}
+/* even spacing, then a light blur along the line: removes the pixel staircase of a slow mouse; the last piece always reaches the pointer */
+function inkPts(k){
+ const h=2/S.zoom,A=k.F.concat([[k.raw[0],k.raw[1],k.pr]]),R=[A[0].slice()];let need=h,L=0;
+ for(let i=1;i<A.length;i++){const a=A[i-1],b=A[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!l)continue;L+=l;let t=need;while(t<=l){const f=t/l;R.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]);t+=h}need=t-l}
+ if(L*S.zoom<2)return[[A[0][0],A[0][1],.6]];
+ const e=A[A.length-1];if(Math.hypot(e[0]-R[R.length-1][0],e[1]-R[R.length-1][1])>h*.3)R.push(e.slice());else R[R.length-1]=e.slice();
+ for(let n=0;n<2;n++){let p=R[0];for(let i=1;i<R.length-1;i++){const c=R[i],q=R[i+1],m=[(p[0]+2*c[0]+q[0])/4,(p[1]+2*c[1]+q[1])/4,(p[2]+2*c[2]+q[2])/4];p=c;R[i]=m}}
+ return R;
+}
+/* drop points that change neither the line nor its width by a visible amount (0.04 pt) */
+function slimPts(P,w){
+ if(P.length<3)return P.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2),+(q[2]??.5).toFixed(2)]);
+ const keep=new Uint8Array(P.length),st=[[0,P.length-1]];keep[0]=keep[P.length-1]=1;
+ while(st.length){const[a,b]=st.pop(),A=P[a],B=P[b],dx=B[0]-A[0],dy=B[1]-A[1],l2=dx*dx+dy*dy;let m=0,mi=0;
+  for(let i=a+1;i<b;i++){const q=P[i],t=l2?Math.max(0,Math.min(1,((q[0]-A[0])*dx+(q[1]-A[1])*dy)/l2)):0,d=Math.max(Math.hypot(q[0]-A[0]-t*dx,q[1]-A[1]-t*dy),Math.abs(q[2]-A[2]-(B[2]-A[2])*t)*w*.5);if(d>m){m=d;mi=i}}
+  if(m>.04){keep[mi]=1;st.push([a,mi],[mi,b])}}
+ return P.filter((_,i)=>keep[i]).map(q=>[+q[0].toFixed(2),+q[1].toFixed(2),+q[2].toFixed(2)]);
+}
+/* geometry as [command, ...numbers] lists; fill:true is a filled outline, otherwise a line of width w */
+function inkGeom(it){
+ const P=it.pts,o=[];
+ if(it.poly){
+  if(it.hd&&it.n)return{fill:false,o:roughCurve(it)};
+  if(it.hd)return{fill:false,o:it.k==='ellipse'||it.k==='rrect'?roughLoop(it):roughEdges(it)};
+  if(it.k==='ellipse'&&P.length>8){const n=P.length-1,m=i=>[(P[i%n][0]+P[(i+1)%n][0])/2,(P[i%n][1]+P[(i+1)%n][1])/2],s=m(0);o.push(['M',...s]);for(let i=1;i<=n;i++)o.push(['Q',P[i%n][0],P[i%n][1],...m(i)]);return{fill:false,o}}
+  P.forEach((q,i)=>o.push([i?'L':'M',q[0],q[1]]));return{fill:false,o};
+ }
+ if(P[0].length>2||it.hd)return{fill:true,o:strokeOutline(it)};
+ o.push(['M',P[0][0],P[0][1]]);
+ if(P.length<3){const q=P[1]||[P[0][0]+.01,P[0][1]];o.push(['L',q[0],q[1]])}
+ else{for(let i=1;i<P.length-1;i++)o.push(['Q',P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2]);o.push(['L',P[P.length-1][0],P[P.length-1][1]])}
+ return{fill:false,o};
+}
+/* a stroke of changing width: one outline per smooth run, split at corners tighter than the pen, every run wound the same way so overlaps never leave holes */
+function strokeOutline(it){
+ const P=it.pts,n=P.length,w=it.w,R=new Float64Array(n),o=[],hd=!!it.hd;
+ const arc=(c,r,a,b,first)=>{const m=Math.max(4,Math.ceil(4+Math.sqrt(r)*3));for(let i=0;i<=m;i++){const t=a+(b-a)*i/m;o.push([first&&!i?'M':'L',c[0]+r*Math.cos(t),c[1]+r*Math.sin(t)])}};
+ if(n<2){arc(P[0],w*.65,0,Math.PI*2,true);o.push(['Z']);return o}
+ let L=0;const s=new Float64Array(n);for(let i=1;i<n;i++)s[i]=L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+ const ta=hd?Math.min(L*.35,w*4+3):Math.min(L*.25,w*1.6),tb=hd?Math.min(L*.4,w*6+4):Math.min(L*.25,w*2),fa=hd?.3:.72,fb=hd?.12:.6,ease=t=>t>=1?1:Math.sin(t*Math.PI/2);
+ for(let i=0;i<n;i++){const q=P[i][2]??.5;R[i]=Math.max(.12,w/2*(hd?.5+.85*q:.8+.4*q)*(fa+(1-fa)*ease(s[i]/(ta||1)))*(fb+(1-fb)*ease((L-s[i])/(tb||1))))}
+ const D=[];for(let i=1;i<n;i++)D.push(Math.atan2(P[i][1]-P[i-1][1],P[i][0]-P[i-1][0]));
+ const turn=i=>{let d=D[i]-D[i-1];while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+ let a=0;while(a<n-1){
+  let b=a+1;while(b<n-1){const t=Math.abs(turn(b));if(t>.7||R[b]*Math.tan(t/2)>Math.min(s[b]-s[b-1],s[b+1]-s[b])*.95)break;b++}
+  const nrm=i=>i<=a?D[a]:i>=b?D[b-1]:D[i-1]+turn(i)/2;
+  arc(P[a],R[a],D[a]+Math.PI/2,D[a]+Math.PI*1.5,true);
+  for(let i=a+1;i<b;i++){const t=nrm(i)-Math.PI/2;o.push(['L',P[i][0]+R[i]*Math.cos(t),P[i][1]+R[i]*Math.sin(t)])}
+  arc(P[b],R[b],D[b-1]-Math.PI/2,D[b-1]+Math.PI/2);
+  for(let i=b-1;i>a;i--){const t=nrm(i)+Math.PI/2;o.push(['L',P[i][0]+R[i]*Math.cos(t),P[i][1]+R[i]*Math.sin(t)])}
+  o.push(['Z']);a=b;
+ }
+ return o;
+}
+/* the hand-drawn look for shapes: each side is gone over twice, slightly bowed and not quite meeting at the corners */
+function seeded(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function roughEdges(it){
+ const P=it.pts,rnd=seeded(it.sd||1),r=()=>rnd()*2-1,o=[];
+ for(let i=1;i<P.length;i++){
+  const a=P[i-1],b=P[i],z=P[i-2];if(z&&Math.hypot(z[0]-b[0],z[1]-b[1])<.02)continue; // arrowheads trace back along each barb
+  const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.05)continue;
+  const nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L,A=Math.min(L*.08,1.35+.55*Math.sqrt(it.w)),B=Math.min(L*.028,4.5),bow=r()*B;
+  for(let n=0;n<2;n++){const g=n?.75:1,j=()=>r()*A*.62*g,c1=.22+rnd()*.2,c2=.6+rnd()*.2,o1=bow*(n?.35:1)+r()*A*.7,o2=bow*(n?.35:1)+r()*A*.7,at=(t,k)=>[a[0]+(b[0]-a[0])*t+nx*k,a[1]+(b[1]-a[1])*t+ny*k];
+   o.push(['M',a[0]+j(),a[1]+j()],['C',...at(c1,o1),...at(c2,o2),b[0]+j(),b[1]+j()])}
+ }
+ return o;
+}
+function roughLoop(it){
+ const P=it.pts,rnd=seeded(it.sd||1),r=()=>rnd()*2-1,o=[],N=it.k==='rrect'?120:64,E=[];
+ let per=0;const s=[0];for(let i=1;i<P.length;i++)s.push(per+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));if(per<.1)return[['M',P[0][0],P[0][1]],['L',P[0][0]+.01,P[0][1]]];
+ for(let i=0,j=1;i<N;i++){const t=per*i/N;while(j<P.length-1&&s[j]<t)j++;const f=(t-s[j-1])/((s[j]-s[j-1])||1);E.push([P[j-1][0]+(P[j][0]-P[j-1][0])*f,P[j-1][1]+(P[j][1]-P[j-1][1])*f])}
+ let cx=0,cy=0;for(const q of E){cx+=q[0]/N;cy+=q[1]/N}
+ const A=Math.min(per*.0075,1.1+.45*Math.sqrt(it.w)),T=2*Math.PI;
+ for(let n=0;n<2;n++){
+  const g=n?.8:1,f1=rnd()*T,f2=rnd()*T,f3=rnd()*T,dr=(r()>0?1:-1)*(.7+rnd()*.8)*A*g,st=Math.floor(rnd()*N),m=Math.round(N*(1.04+rnd()*.07)),Q=[];
+  for(let i=0;i<=m;i++){const q=E[(st+i)%N],u=i/N*T,d=A*g*(.75*Math.sin(u+f1)+.5*Math.sin(2*u+f2)+.3*Math.sin(3*u+f3))+dr*(i/m-.5),x=q[0]-cx,y=q[1]-cy,l=Math.hypot(x,y)||1;Q.push([q[0]+x/l*d,q[1]+y/l*d])}
+  o.push(['M',...Q[0]]);for(let i=1;i<Q.length-1;i++)o.push(['Q',...Q[i],(Q[i][0]+Q[i+1][0])/2,(Q[i][1]+Q[i+1][1])/2]);o.push(['L',...Q[Q.length-1]]);
+ }
+ return o;
+}
+/* ---------- bendable lines: a line or arrow with n (three or more nodes) is a smooth curve through them; pts is the drawn outline, used for hits and frames ---------- */
+const r2=v=>+v.toFixed(2);
+const lineEnds=it=>{if(it.n)return[it.n[0],it.n[it.n.length-1]];const P=it.pts;return it.k==='darrow'&&P.length===8?[P[1],P[4]]:[P[0],P[1]]};
+const nodesOf=it=>it.n||lineEnds(it);
+const isLin=it=>LINEAR.test(it.k||'')&&(!!it.n||it.pts.length===({line:2,arrow:5,darrow:8})[it.k]);
+/* centripetal spline: passes through every node without loops or overshoot when they are unevenly spaced; also says where each stretch starts */
+function curveOf(N){
+ const o=[N[0].slice()],at=[0],m=N.length,D=(a,b)=>Math.max(1e-3,Math.sqrt(Math.hypot(b[0]-a[0],b[1]-a[1])));
+ for(let i=0;i<m-1;i++){
+  const a=N[i],b=N[i+1],p=N[i-1],q=N[i+2],d2=D(a,b);let c1,c2;
+  if(p){const d1=D(p,a),k=3*d1*(d1+d2);c1=[0,1].map(j=>(d1*d1*b[j]-d2*d2*p[j]+(2*d1*d1+3*d1*d2+d2*d2)*a[j])/k)}
+  if(q){const d3=D(b,q),k=3*d3*(d3+d2);c2=[0,1].map(j=>(d3*d3*a[j]-d2*d2*q[j]+(2*d3*d3+3*d3*d2+d2*d2)*b[j])/k)}
+  c1??=[0,1].map(j=>a[j]+(c2?(c2[j]-a[j])/2:(b[j]-a[j])/3));c2??=[0,1].map(j=>b[j]+(c1[j]-b[j])/2);
+  const s=Math.min(48,Math.max(6,Math.ceil(d2*d2/5)));
+  for(let k=1;k<=s;k++){const t=k/s,u=1-t;o.push([0,1].map(j=>u*u*u*a[j]+3*u*u*t*c1[j]+3*u*t*t*c2[j]+t*t*t*b[j]))}
+  at.push(o.length-1)}
+ return{P:o,at};
+}
+function barbs(P,w){ // the two sides of an arrowhead at the end of P, turned the way the curve arrives there
+ let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const e=P[P.length-1],hl=Math.min(L*.45,Math.max(9,w*3+6));
+ let f=P[0];for(let i=P.length-2;i>=0;i--)if(Math.hypot(P[i][0]-e[0],P[i][1]-e[1])>=hl*.75){f=P[i];break}
+ const g=Math.atan2(e[1]-f[1],e[0]-f[0]),sp=.45;return[[e[0]-hl*Math.cos(g-sp),e[1]-hl*Math.sin(g-sp)],[e[0]-hl*Math.cos(g+sp),e[1]-hl*Math.sin(g+sp)]];
+}
+/* the same line or arrow through other nodes; everything that changes one goes through here */
+function setNodes(it,N){
+ const m={...it};if(N.length<3){delete m.n;m.pts=linPts(it.k,N[0],N[1],it.w);return m}
+ m.n=N;const P=curveOf(N).P,e=P[P.length-1];let o=P;
+ if(it.k!=='line'){const[h1,h2]=barbs(P,it.w);o=[...P,h1,e,h2];if(it.k==='darrow'){const[t1,t2]=barbs(P.slice().reverse(),it.w);o=[t1,P[0],t2,...o]}}
+ m.pts=o.map(q=>[r2(q[0]),r2(q[1])]);return m;
+}
+/* a drawn path becomes a few nodes: the points where it really turns */
+function flexNodes(P){
+ const z=S.zoom,a=P[0],e=P[P.length-1],ch=Math.hypot(e[0]-a[0],e[1]-a[1]);let L=0,dev=0;
+ for(let i=1;i<P.length;i++){L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(ch)dev=Math.max(dev,Math.abs((P[i][0]-a[0])*(e[1]-a[1])-(P[i][1]-a[1])*(e[0]-a[0]))/ch)}
+ if(P.length<3||(L<ch*1.06&&dev<Math.max(5/z,ch*.045)))return[a,e].map(q=>[r2(q[0]),r2(q[1])]);
+ const tol=Math.max(5/z,Math.min(L*.026,12/z)),keep=[0,P.length-1],st=[[0,P.length-1]];
+ while(st.length){const[i,j]=st.pop(),A=P[i],B=P[j],dx=B[0]-A[0],dy=B[1]-A[1],l2=dx*dx+dy*dy;let m=0,mi=0;
+  for(let k=i+1;k<j;k++){const t=l2?Math.max(0,Math.min(1,((P[k][0]-A[0])*dx+(P[k][1]-A[1])*dy)/l2)):0,d=Math.hypot(P[k][0]-A[0]-t*dx,P[k][1]-A[1]-t*dy);if(d>m){m=d;mi=k}}
+  if(m>tol){keep.push(mi);st.push([i,mi],[mi,j])}}
+ keep.sort((x,y)=>x-y);const N=keep.map(i=>P[i]),o=[N[0]],gap=16/z;
+ for(let i=1;i<N.length-1;i++)if(Math.hypot(N[i][0]-o[o.length-1][0],N[i][1]-o[o.length-1][1])>gap&&Math.hypot(N[i][0]-e[0],N[i][1]-e[1])>gap)o.push(N[i]);
+ o.push(e);return o.map(q=>[r2(q[0]),r2(q[1])]);
+}
+function roughCurve(it){
+ const P=curveOf(it.n).P,rnd=seeded(it.sd||1),r=()=>rnd()*2-1,o=[],T=2*Math.PI,s=[0];for(let i=1;i<P.length;i++)s.push(s[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+ const L=s[s.length-1]||1,A=Math.min(L*.02,.9+.5*Math.sqrt(it.w)),f=Math.max(1,L/170);
+ for(let n=0;n<2;n++){const a=rnd()*T,b=rnd()*T,g=n?.8:1,Q=P.map((q,i)=>{const p=P[Math.max(0,i-1)],e=P[Math.min(P.length-1,i+1)],l=Math.hypot(e[0]-p[0],e[1]-p[1])||1,u=s[i]/L,d=A*g*(.8*Math.sin(u*T*f*.8+a)+.45*Math.sin(u*T*f*1.9+b));return[q[0]-(e[1]-p[1])/l*d,q[1]+(e[0]-p[0])/l*d]});
+  Q[0]=[P[0][0]+r()*A*.5,P[0][1]+r()*A*.5];o.push(['M',...Q[0]]);for(let i=1;i<Q.length-1;i++)o.push(['Q',...Q[i],(Q[i][0]+Q[i+1][0])/2,(Q[i][1]+Q[i+1][1])/2]);o.push(['L',...Q[Q.length-1]])}
+ if(it.k!=='line'){const h=(p,x)=>o.push(...roughEdges({pts:p,sd:(it.sd||1)+x,w:it.w}));h(it.pts.slice(-3),7);if(it.k==='darrow')h(it.pts.slice(0,3),13)}
+ return o;
+}
+
+/* ---------- fills: any shape that closes, and any freehand loop whose ends meet ---------- */
+const clCache=new WeakMap();
+function closable(it){
+ if(it.type!=='ink'||isLin(it))return false;let c=clCache.get(it);if(c!=null)return c;const P=it.pts,n=P.length;c=false;
+ if(n>3){const g=Math.hypot(P[0][0]-P[n-1][0],P[0][1]-P[n-1][1]);if(it.poly)c=g<1;else{let L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);c=L>30&&g<Math.max(9,it.w*2,L*.07)}}
+ clCache.set(it,c);return c;
+}
+function inside(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+/* hatch:true is a set of parallel lines across the shape, for the sketched look; otherwise the outline itself */
+const hatchW=it=>Math.max(.7,it.w*.55);
+function fillGeom(it){
+ const P=it.pts,o=[];
+ if(it.fs!=='h'){if(it.poly&&it.k==='ellipse'&&!it.hd)return{hatch:false,o:[...inkGeom(it).o,['Z']]};P.forEach((q,i)=>o.push([i?'L':'M',q[0],q[1]]));o.push(['Z']);return{hatch:false,o}}
+ const an=-.72,c=Math.cos(an),s=Math.sin(an),Q=P.map(q=>[q[0]*c+q[1]*s,-q[0]*s+q[1]*c]),rnd=seeded((it.sd||1)+99),j=it.hd?.9:0;let v0=1e9,v1=-1e9;for(const q of Q){v0=Math.min(v0,q[1]);v1=Math.max(v1,q[1])}
+ const gap=Math.max(4.5+hatchW(it)*1.6,(v1-v0)/400);
+ for(let v=v0+gap*.6;v<v1;v+=gap){const X=[];for(let i=0,k=Q.length-1;i<Q.length;k=i++){const a=Q[i],b=Q[k];if((a[1]>v)!==(b[1]>v))X.push((b[0]-a[0])*(v-a[1])/(b[1]-a[1])+a[0])}X.sort((a,b)=>a-b);
+  for(let i=0;i+1<X.length;i+=2){if(X[i+1]-X[i]<.6)continue;const e=(u,w)=>[u*c-w*s,u*s+w*c],y=()=>(rnd()*2-1)*j;o.push(['M',...e(X[i]+y(),v+y())],['L',...e(X[i+1]+y(),v+y())])}}
+ return{hatch:true,o};
+}
+const toPath=o=>{const p=new Path2D();for(const c of o)switch(c[0]){case'M':p.moveTo(c[1],c[2]);break;case'L':p.lineTo(c[1],c[2]);break;case'Q':p.quadraticCurveTo(c[1],c[2],c[3],c[4]);break;case'C':p.bezierCurveTo(c[1],c[2],c[3],c[4],c[5],c[6]);break;default:p.closePath()}return p};
+/* items are replaced, never changed, so each one's paths are built once */
+const pathOf=new WeakMap();
+function inkPath2D(it){let g=pathOf.get(it);if(g)return g;const a=inkGeom(it);g={fill:a.fill,p:toPath(a.o)};if(it.fc){const f=fillGeom(it);g.hatch=f.hatch;g.fp=toPath(f.o)}pathOf.set(it,g);return g}
+function paintInk(x,it){
+ const g=inkPath2D(it);x.lineCap='round';x.lineJoin='round';
+ if(g.fp){x.globalAlpha=it.fo??.3;if(g.hatch){x.strokeStyle=it.fc;x.lineWidth=hatchW(it);x.stroke(g.fp)}else{x.fillStyle=it.fc;x.fill(g.fp)}x.globalAlpha=1;x.fillStyle=x.strokeStyle=it.color}
+ if(g.fill)x.fill(g.p);else{x.lineWidth=it.w;x.stroke(g.p)}
+}
+/* every way of moving a drawing keeps its nodes with it */
+const moveInk=(it,dx,dy)=>{const m={...it,pts:movePts(it.pts,dx,dy)};if(m.n)m.n=movePts(m.n,dx,dy);return m};
+/* stored drawings: drop any extra that isn't valid instead of losing the drawing */
+function cleanInk(it){
+ const m={...it},P2=a=>Array.isArray(a)&&a.length>2&&a.length<500&&a.every(q=>Array.isArray(q)&&fin(q[0])&&fin(q[1]));
+ if('n'in m&&!(P2(m.n)&&LINEAR.test(m.k||'')))delete m.n;if('fc'in m&&!/^#[0-9a-f]{6}$/i.test(m.fc))delete m.fc;
+ if('fo'in m&&!(fin(m.fo)&&m.fo>=0&&m.fo<=1))delete m.fo;if('fs'in m&&m.fs!=='h')delete m.fs;for(const k of['g','z','sd'])if(k in m&&!fin(m[k]))delete m[k];return m;
+}
+
 /* ---------- items by page: one index, rebuilt on every change, so page work never scans the whole document ---------- */
 let byPage=new Map(),idPos=new Map();
 function reindex(){byPage=new Map();idPos=new Map();
  S.items.forEach((it,i)=>{idPos.set(it.id,i);let a=byPage.get(it.page);if(!a)byPage.set(it.page,a=[]);a.push(it)});
- for(const a of byPage.values())a.sort((m,n)=>m.id-n.id)}
+ for(const a of byPage.values())a.sort((m,n)=>(m.z??m.id)-(n.z??n.id))}
 const itemsOn=pid=>byPage.get(pid)||[];
 const itemById=id=>{const i=idPos.get(id);return i==null?null:S.items[i]};
 /* replace an item in place during a drag (same id, same page), keeping the index in step */
@@ -1164,12 +1370,12 @@ function setLive(n){const i=idPos.get(n.id);if(i==null)return;S.items[i]=n;const
 /* ---------- history ---------- */
 const UNDO_MAX=200;
 function apply(op,rev){const add=rev?op.del:op.add,del=rev?op.add:op.del,ids=new Set(del.map(i=>i.id));S.items=S.items.filter(i=>!ids.has(i.id)).concat(add);reindex();
- if(S.selImg!=null&&!idPos.has(S.selImg))S.selImg=null;S.selInk=S.selInk.filter(id=>idPos.has(id));
+ if(S.selImg!=null&&!idPos.has(S.selImg))S.selImg=null;if(S.selInk.some(id=>!idPos.has(id))){S.selInk=S.selInk.filter(id=>idPos.has(id));showCtx()}
  if(op.lay){S.layout=(rev?op.lay[0]:op.lay[1]).slice();buildPages()}else redraw(new Set([...op.add,...op.del].map(i=>i.page)));persist();updUi()}
 function pushUndo(op){S.undo.push(op);if(S.undo.length>UNDO_MAX)S.undo.splice(0,S.undo.length-UNDO_MAX);S.redo=[]}
 function commit(op){apply(op);pushUndo(op);updUi()}
-function undo(){if(!S.doc||drag||tdrag||ndrag||mdrag)return;const op=S.undo.pop();if(op){apply(op,true);S.redo.push(op);updUi()}}
-function redo(){if(!S.doc||drag||tdrag||ndrag||mdrag)return;const op=S.redo.pop();if(op){apply(op);S.undo.push(op);updUi()}}
+function undo(){if(mp){mpBack();return}if(!S.doc||drag||tdrag||ndrag||mdrag)return;penFlush();const op=S.undo.pop();if(op){apply(op,true);S.redo.push(op);updUi()}}
+function redo(){if(mp||!S.doc||drag||tdrag||ndrag||mdrag)return;penFlush();const op=S.redo.pop();if(op){apply(op);S.undo.push(op);updUi()}}
 $('#undo').onclick=undo;$('#redo').onclick=redo;
 function updUi(){marksSoon();$('#undo').disabled=!S.undo.length;$('#redo').disabled=!S.redo.length;
  const n={};for(const i of S.items)n[i.type]=(n[i.type]||0)+1;const pl=(k,w)=>k+' '+w+(k===1?'':'s'),h=(n.text||0)+(n.pen||0)+(n.box||0);
@@ -1232,11 +1438,11 @@ function bbOf(it){let b=bbCache.get(it);if(b)return b;let x0=1e9,y0=1e9,x1=-1e9,
  if(it.pts)for(const[x,y]of it.pts){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
  else if(it.rects)for(const r of it.rects){x0=Math.min(x0,r[0]);y0=Math.min(y0,r[1]);x1=Math.max(x1,r[0]+r[2]);y1=Math.max(y1,r[1]+r[3])}
  const h=(it.w||0)/2;b=[x0-h,y0-h,x1+h,y1+h];bbCache.set(it,b);return b}
-function hit(it,[x,y],tol=3){
+function hit(it,[x,y],tol=3,line){
  if(it.type==='img'){if(it.rot){const cx=it.x+it.w/2,cy=it.y+it.h/2,c=Math.cos(-it.rot),sn=Math.sin(-it.rot),u=(x-cx)*c-(y-cy)*sn+cx,v=(x-cx)*sn+(y-cy)*c+cy;x=u;y=v}return x>=it.x&&x<=it.x+it.w&&y>=it.y&&y<=it.y+it.h}
  if(it.type==='pen'||it.type==='ink'){const b=bbOf(it);if(x<b[0]-tol||x>b[2]+tol||y<b[1]-tol||y>b[3]+tol)return false;
   const r=it.w/2+tol,P=it.pts;if(P.length===1)return Math.hypot(x-P[0][0],y-P[0][1])<r;
-  for(let i=1;i<P.length;i++){const[a,b2]=P[i-1],[c,d]=P[i],dx=c-a,dy=d-b2,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a)*dx+(y-b2)*dy)/l));if(Math.hypot(x-a-t*dx,y-b2-t*dy)<r)return true}return false}
+  for(let i=1;i<P.length;i++){const[a,b2]=P[i-1],[c,d]=P[i],dx=c-a,dy=d-b2,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a)*dx+(y-b2)*dy)/l));if(Math.hypot(x-a-t*dx,y-b2-t*dy)<r)return true}return!line&&!!it.fc&&inside(P,x,y)}
  return(it.rects||[]).some(r=>x>=r[0]-2&&x<=r[0]+r[2]+2&&y>=r[1]-2&&y<=r[1]+r[3]+2)}
 function hitNote(p,n,[x,y]){const el=p.noteEls.get(n.id),h=el?el.offsetHeight/S.zoom:n.size*2;return x>=n.x-2&&x<=n.x+n.w+2&&y>=n.y-2&&y<=n.y+h+2}
 function eraseAt(p,pt){const gone=itemsOn(p.n).filter(i=>i.type!=='erase'&&(i.type==='note'?hitNote(p,i,pt):hit(i,pt)));if(!gone.length)return;
@@ -1245,13 +1451,17 @@ const topAt=(p,pt)=>{const a=itemsOn(p.n);for(let i=a.length-1;i>=0;i--){const i
 viewer.addEventListener('pointerdown',e=>{
  if(S.tool==='laser'||drag||tdrag||ndrag||mdrag)return;
  const box=e.target.closest('.page');if(!box||e.button!==0||e.target.closest('.lbl,.perr'))return;
- const p=S.pages[+box.dataset.i];if(!p)return;const t=S.tool,mh=e.target.closest('.mh');
+ const p=S.pages[+box.dataset.i];if(!p)return;
+ if(mp){e.preventDefault();if(p!==mp.p){mpEnd();return}let q=toPt(p,e);const l=mp.N[mp.N.length-1];if(e.shiftKey)q=snapTo(l,q);if(Math.hypot(q[0]-l[0],q[1]-l[1])*S.zoom<7){mpEnd(mp.N.length>1);return}mp.N.push(q.map(r2));mpShow();return}
+ const t=S.tool,mh=e.target.closest('.mh');
  if(mh){e.preventDefault();getSelection().removeAllRanges();const side=mh.dataset.side;mdrag={p,side,v0:side==='l'?p.ml:p.mr,v:null,sx:e.clientX,el:mh};mh.classList.add('on');try{mh.setPointerCapture(e.pointerId)}catch{}return}
  const onText=e.target.tagName==='SPAN'&&e.target.closest('.textLayer');
  const tf=e.target.closest('.tf');
- if(tf){e.preventDefault();const sel=curSel(p);if(!sel)return;
+ const xBtn=tf&&t==='ink'&&e.target.closest('.x')?selInkItems():null;
+ if(tf&&!xBtn){e.preventDefault();const sel=curSel(p);if(!sel)return;
+  if(e.shiftKey&&sel.kind==='ink'&&!e.target.closest('[data-hd],.x')){const o=topAt(p,toPt(p,e));if(o&&isInk(o)){toggleSel(p,o.id);return}}
   if(e.target.closest('.x')){if(sel.kind==='img')deleteItem(sel.items[0]);else deleteInk();return}
-  const hd=e.target.closest('[data-hd]')?.dataset.hd;startT(p,sel,hd?(hd==='rot'?'rot':'rz'):'mv',hd,e,tf);return}
+  const hd=e.target.closest('[data-hd]')?.dataset.hd;startT(p,sel,hd?(hd==='rot'?'rot':/^[nm]\d+$/.test(hd)?'nd':'rz'):'mv',hd,e,tf);return}
  const nt=e.target.closest('.nt');
  if(nt){
   const n=itemById(+nt.dataset.id);if(!n)return;
@@ -1264,46 +1474,57 @@ viewer.addEventListener('pointerdown',e=>{
  if(t==='note'){e.preventDefault();getSelection().removeAllRanges();addNote(p,toPt(p,e));return}
  if(t==='select'){
   const pt=toPt(p,e),top=topAt(p,pt),im=top&&top.type==='img'?top:null;
+  // text under a filled shape stays selectable: a drag selects the text, a click picks the shape
+  inkClick=null;if(onText&&top&&top.type==='ink'&&!S.selInk.includes(top.id)&&!hit(top,pt,4/S.zoom+2,true)){inkClick=[p,top.id,e.clientX,e.clientY];if(S.selImg!=null)selectImg(null);if(S.selInk.length&&!e.shiftKey)selectInk([]);p.tl.classList.add('selecting');return}
   if(top&&top.type==='ink'){e.preventDefault();getSelection().removeAllRanges();if(S.selImg!=null)selectImg(null);
    let ids=S.selInk.filter(id=>itemById(id)?.page===p.n);
-   if(e.shiftKey){selectInk(ids.includes(top.id)?ids.filter(i=>i!==top.id):[...ids,top.id]);return}
+   if(e.shiftKey){toggleSel(p,top.id);return}
    if(!ids.includes(top.id))ids=[top.id];selectInk(ids);
    startT(p,curSel(p),'mv',null,e,p.notes.querySelector('.tf')||box);return}
   if(im){e.preventDefault();getSelection().removeAllRanges();if(S.selInk.length)selectInk([]);selectImg(im.id);startT(p,curSel(p),'mv',null,e,p.notes.querySelector('.tf')||box);return}
   if(S.selImg!=null)selectImg(null);
   if(S.selInk.length&&!e.shiftKey)selectInk([]);
+  if(!onText&&e.pointerType!=='touch'&&!linkAt(e)&&itemsOn(p.n).some(isInk)){e.preventDefault();getSelection().removeAllRanges();drag={p,mode:'mq',start:pt,hits:[],base:S.selInk.slice()};try{box.setPointerCapture(e.pointerId)}catch{}return}
  }
  if(onText)p.tl.classList.add('selecting');
  if(t==='select'||t==='text'||(t==='smart'&&(onText||e.pointerType==='touch')))return;
+ if(e.pointerType==='pen')lastPen=Date.now();else if(e.pointerType==='touch'&&t==='ink'&&Date.now()-lastPen<1500)return; // a resting palm while writing with a stylus
+ // with a shape tool, the shape just drawn stays selected: drag it to move it, drag anywhere else to draw the next one
+ if(t==='ink'){const pt=toPt(p,e),had=S.selInk.length>0;if(had&&!xBtn&&!e.shiftKey&&selInkItems().some(i=>i.page===p.n&&hit(i,pt,4/S.zoom+2))){e.preventDefault();startT(p,curSel(p),'mv',null,e,box);return}if(had&&!(e.shiftKey&&shapeOn()))selectInk([])}
  e.preventDefault();getSelection().removeAllRanges();
  const pt=toPt(p,e),mode=t==='eraser'?(S.emode==='brush'?'brush':'erase'):t==='box'?'box':t==='ink'?'ink':'pen';
- drag={p,mode,start:pt,hits:[]};try{box.setPointerCapture(e.pointerId)}catch{}
+ drag={p,mode,start:pt,hits:[],del:xBtn,sh:e.shiftKey};try{box.setPointerCapture(e.pointerId)}catch{}
  if(mode==='erase'){eraseAt(p,pt);return}
  if(mode==='brush')S.draft={type:'erase',page:p.n,w:S.esize,pts:[pt]};
- else if(mode==='ink'){const sk=S.pen.shape&&S.pen.shape!=='free'?S.pen.shape:null;drag.shape=sk;S.draft={type:'ink',page:p.n,color:S.pen.color,w:S.pen.w,pts:sk?shapePts(sk,pt,pt):[pt]};if(sk)S.draft.poly=1}
+ else if(mode==='ink'){const sk=shapeOn();drag.shape=sk;if(!sk||sk==='flex')drag.k=inkStart(pt,e);S.draft={type:'ink',page:p.n,color:S.pen.color,w:S.pen.w,pts:sk==='flex'?[pt,[pt[0]+.01,pt[1]]]:sk?shapePts(sk,pt,pt):[[pt[0],pt[1],.6]]};if(S.pen.hand)S.draft.hd=1;if(sk){S.draft.poly=1;S.draft.k=sk==='flex'?'arrow':sk;S.draft.sd=1+Math.floor(Math.random()*2e9);if(S.pen.fc&&!/^(line|arrow|darrow|flex)$/.test(sk)){S.draft.fc=S.pen.fc;S.draft.fo=S.pen.fo;if(S.pen.fs==='h')S.draft.fs='h'}}}
  else S.draft=mode==='pen'?{type:'pen',page:p.n,color:S.color,a:S.alpha,w:S.size,pts:[pt]}:{type:'box',page:p.n,color:S.color,a:S.alpha,rects:[[pt[0],pt[1],0,0]]};
  drawLive(p,[S.draft]);
 });
-let raf=0,hovRaf=0,hovEv=null;
-function hoverInk(){hovRaf=0;const e=hovEv;hovEv=null;if(!e||S.tool!=='select'||drag||tdrag||ndrag||mdrag)return;
+let inkClick=null;
+viewer.addEventListener('click',e=>{const c=inkClick;inkClick=null;if(!c||S.tool!=='select'||Math.hypot(e.clientX-c[2],e.clientY-c[3])>4||!getSelection().isCollapsed||linkAt(e)||!itemById(c[1]))return;if(e.shiftKey)toggleSel(c[0],c[1]);else selectInk([c[1]])});
+let raf=0,hovRaf=0,hovEv=null,lastPen=0;
+function hoverInk(){hovRaf=0;const e=hovEv;hovEv=null;if(!e||!selOn()||drag||tdrag||ndrag||mdrag)return;
  const bx=e.target.closest?.('.page');let ov=false;
- if(bx&&!e.target.closest('.tf,.nt,.lbl,.mh')){const p=S.pages[+bx.dataset.i];if(p){const pt=toPt(p,e);ov=itemsOn(p.n).some(i=>i.type==='ink'&&hit(i,pt,4/S.zoom+2))}}
+ if(bx&&!e.target.closest('.tf,.nt,.lbl,.mh')){const p=S.pages[+bx.dataset.i];if(p){const pt=toPt(p,e);ov=(S.tool==='select'?itemsOn(p.n):selInkItems().filter(i=>i.page===p.n)).some(i=>i.type==='ink'&&hit(i,pt,4/S.zoom+2,!!e.target.closest('.textLayer span')))}}
  document.body.classList.toggle('overink',ov)}
 viewer.addEventListener('pointermove',e=>{
  ring(e);
- if(tdrag){const T=tdrag,z=S.zoom,F=T.F0,ca=Math.cos(F.ang),sa=Math.sin(F.ang),dxw=(e.clientX-T.sx)/z,dyw=(e.clientY-T.sy)/z;T.moved=true;const F1={...F};
+ if(tdrag){const T=tdrag,z=S.zoom,F=T.F0,ca=Math.cos(F.ang),sa=Math.sin(F.ang),dxw=(e.clientX-T.sx)/z,dyw=(e.clientY-T.sy)/z;if(!T.moved&&Math.hypot(dxw,dyw)*z<2)return;T.moved=true;const F1={...F};
+  if(T.kind==='nd'){const it=T.orig[0],i=+T.hd.slice(1),N=nodesOf(it).slice();let q=toPt(T.p,e);if(T.hd[0]==='m'){N.splice(i+1,0,q);T.at=i+1}else{if(e.shiftKey)q=snapTo(N[i?i-1:1],q);N[i]=q;T.at=i}T.next=[setNodes(it,N)]}
+  else{
   if(T.kind==='mv'){F1.cx+=dxw;F1.cy+=dyw}
   else if(T.kind==='rot'){const r=T.p.box.getBoundingClientRect();let a=F.ang+Math.atan2((e.clientY-r.top)/z-F.cy,(e.clientX-r.left)/z-F.cx)-T.a0;if(e.shiftKey)a=Math.round(a/(Math.PI/12))*(Math.PI/12);F1.ang=a}
   else{const dx=dxw*ca+dyw*sa,dy=-dxw*sa+dyw*ca,[hx,hy]=HDS[T.hd],al=e.altKey?2:1,keep=hx&&hy?T.keep!==e.shiftKey:e.shiftKey;
    let w1=F.w+hx*dx*al,h1=F.h+hy*dy*al;
-   if(keep){const k=hx&&hy?Math.max(w1/F.w,h1/F.h):hx?w1/F.w:h1/F.h;w1=F.w*k;h1=F.h*k}
-   const mn=2*(F.pad||0)+6;w1=Math.max(mn,w1);h1=Math.max(mn,h1);
+   if(keep){const p2=2*(F.pad||0),a=Math.max(.01,F.w-p2),b=Math.max(.01,F.h-p2),k=Math.max(6/Math.max(a,b),hx&&hy?((w1-p2)*a+(h1-p2)*b)/(a*a+b*b):hx?(w1-p2)/a:(h1-p2)/b);w1=a*k+p2;h1=b*k+p2}
+   const mn=2*(F.pad||0)+6;if(!keep){w1=Math.max(mn,w1);h1=Math.max(mn,h1)}
    const ox=e.altKey?0:hx*(w1-F.w)/2,oy=e.altKey?0:hy*(h1-F.h)/2;
    F1.w=w1;F1.h=h1;F1.cx=F.cx+ox*ca-oy*sa;F1.cy=F.cy+ox*sa+oy*ca}
-  T.next=applyT(T,F1);for(const n of T.next)setLive(n);
+  T.next=applyT(T,F1)}
+  for(const n of T.next)setLive(n);
   if(!raf)raf=requestAnimationFrame(()=>{raf=0;const T2=tdrag;if(!T2||!T2.next)return;if(T2.sel.kind==='img')syncImgs(T2.p);else{drawLive(T2.p,T2.next,T2.skip);syncSel(T2.p)}});
   return}
- if(S.tool==='select'&&!drag&&!ndrag&&!mdrag){hovEv=e;if(!hovRaf)hovRaf=requestAnimationFrame(hoverInk)}
+ if(selOn()&&!drag&&!ndrag&&!mdrag){hovEv=e;if(!hovRaf)hovRaf=requestAnimationFrame(hoverInk)}
  if(mdrag){const{p,side,v0,sx}=mdrag,z=S.zoom,d=(e.clientX-sx)/z*(side==='l'?-1:1),v=Math.round(Math.max(0,Math.min(MMAX,v0+d)));mdrag.v=v;
   let pv=p.box.querySelector('.mprev');if(!pv){pv=document.createElement('div');pv.className='mprev';p.box.appendChild(pv)}
   const dv=v-v0;pv.style.left=(side==='l'?-dv*z:0)+'px';pv.style.width=(p.vp1.width+dv)*z+'px';
@@ -1315,20 +1536,24 @@ viewer.addEventListener('pointermove',e=>{
   else{el.style.width=Math.max(40,Math.min(ndrag.p.vp1.width-n.x,n.w+dx))*z+'px'}
   return}
  if(!drag)return;const{p,start}=drag,pt=toPt(p,e);
+ if(drag.mode==='mq'){const d=drag;if(d.el||Math.hypot(pt[0]-start[0],pt[1]-start[1])*S.zoom>4)marquee(d,pt);return}
  if(drag.mode==='erase'){eraseAt(p,pt);return}
  const d=S.draft;if(!d)return;
  const evs=e.getCoalescedEvents?.()||[];const each=f=>{for(const ce of evs.length?evs:[e])f(toPt(p,ce))};
  if(d.type==='erase')each(q=>{const l=d.pts[d.pts.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.8)d.pts.push(q)});
- else if(d.type==='ink'&&drag.shape)d.pts=shapePts(drag.shape,start,pt,e.shiftKey,e.altKey);
- else if(d.type==='ink'){if(e.shiftKey)d.pts=[start,pt];else each(q=>{const l=d.pts[d.pts.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.6)d.pts.push(q)})}
+ else if(d.type==='ink'&&drag.shape&&drag.shape!=='flex')d.pts=shapePts(drag.shape,start,pt,e.shiftKey,e.altKey);
+ else if(d.type==='ink'){for(const ce of evs.length?evs:[e])inkAdd(drag.k,toPt(p,ce),ce);drag.str=e.shiftKey}
  else if(d.type==='pen'){if(e.shiftKey)d.pts=[start,[pt[0],start[1]]];else each(q=>{const l=d.pts[d.pts.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>.8)d.pts.push(q)})}
  else d.rects=[[Math.min(start[0],pt[0]),Math.min(start[1],pt[1]),Math.abs(pt[0]-start[0]),Math.abs(pt[1]-start[1])]];
- if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(drag&&S.draft)drawLive(drag.p,[S.draft])});
+ if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(drag&&S.draft){shapeDraft();drawLive(drag.p,[S.draft])}});
 });
+/* the draft is replaced, not changed, on every frame, so its cached path is always the current one */
+function shapeDraft(){const d=S.draft;if(d.type!=='ink')return;if(drag.shape==='flex'){const a=drag.start,e=drag.k.raw;S.draft=setNodes({...d,k:'arrow'},drag.str?[a,snapTo(a,e)]:flexNodes(inkPts(drag.k)));return}S.draft=drag.k?{...d,pts:drag.str?[[...drag.start,.5],[...drag.k.raw,.5]]:inkPts(drag.k)}:{...d}}
 function endDrag(){
  if(tdrag){const T=tdrag;tdrag=null;
   for(const o of T.orig)setLive(o);endLive(T.p);
-  if(T.moved&&T.next)commit({add:T.next.map(roundItem),del:T.orig});else drawHl(T.p);
+  if(T.moved&&T.next){let add=T.next;if(T.kind==='nd')add=add.map(i=>tidyNodes(i,T.at));commit({add:add.map(roundItem),del:T.orig})}
+  else{drawHl(T.p);if(T.kind==='mv'&&T.sel.kind==='ink'&&S.selInk.length>1&&!T.fresh){const o=topAt(T.p,T.pt);if(o&&isInk(o))selectInk([o.id])}}
   return}
  if(mdrag){const{p,side,v0,v,el}=mdrag;mdrag=null;el.classList.remove('on');p.box.querySelector('.mprev')?.remove();restoreHint();
   if(v!=null&&v!==v0&&S.pages.includes(p))setMargins([[p,side==='l'?v:p.ml,side==='r'?v:p.mr]]);
@@ -1337,15 +1562,18 @@ function endDrag(){
   const cur=itemById(n.id);
   if(moved&&cur){const patch=kind==='mv'?{x:+(parseFloat(el.style.left)/z).toFixed(2),y:+(parseFloat(el.style.top)/z).toFixed(2)}:kind==='rzl'?{x:+(parseFloat(el.style.left)/z).toFixed(2),w:+(parseFloat(el.style.width)/z).toFixed(2)}:{w:+(parseFloat(el.style.width)/z).toFixed(2)};replaceNote(commitEd(cur),patch)}
   if(el.isConnected)el.querySelector('.ed')?.focus({preventScroll:true});return}
- if(!drag)return;const{p,mode,hits,shape,start}=drag,d=S.draft;drag=null;S.draft=null;endLive(p);
+ if(!drag)return;if(drag.mode==='mq'){drag.el?.remove();drag=null;return}if(drag.k&&S.draft)shapeDraft();const{p,mode,hits,shape,start,del,sh,k:ik}=drag,d=S.draft;drag=null;S.draft=null;endLive(p);
  if(mode==='erase'){if(hits.length){pushUndo({add:[],del:hits});persist();updUi()}return}
  if(!d){drawHl(p);return}
- // a click without a drag drops a one-inch shape
- if(shape){const b=bbOf({pts:d.pts});if(b[2]-b[0]<4&&b[3]-b[1]<4)d.pts=shapePts(shape,start,[start[0]+72,start[1]+(/arrow|line/.test(shape)?0:72)])}
+ // with a shape tool, a click draws nothing: it picks the drawing under the pointer, or just drops the selection
+ if(shape){const b=bbOf({pts:d.pts});if(Math.max(b[2]-b[0],b[3]-b[1])*S.zoom<5){drawHl(p);if(del){commit({add:[],del:del.filter(i=>itemById(i.id)===i)});return}
+  if(shape==='flex'&&!sh){const{id,pts,n,...base}=d;mpStart(p,start,base);return}
+  const its=itemsOn(p.n);for(let i=its.length-1;i>=0;i--)if(isInk(its[i])&&hit(its[i],start,4/S.zoom+2)){if(sh)toggleSel(p,its[i].id);else selectInk([its[i].id]);break}return}}
  const ok=d.type==='pen'||d.type==='ink'||(d.type==='erase'&&itemsOn(p.n).some(i=>['text','pen','box','ink'].includes(i.type)))||(d.rects&&d.rects[0][2]>2&&d.rects[0][3]>2);
- if(ok){d.id=S.nid++;if(d.pts)d.pts=d.pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]);commit({add:[d],del:[]});if(d.type==='ink'&&S.pen.snap&&!shape)snapShape(d)}else drawHl(p);
+ if(ok){d.id=S.nid++;if(d.pts)d.pts=ik&&!shape?slimPts(d.pts,d.w):movePts(d.pts,0,0);commit({add:[d],del:[]});if(shape)selectInk([d.id])}else drawHl(p);
 }
 function cancelDrag(){
+ if(drag?.mode==='mq'){endDrag();return}
  if(drag){const{p,mode,hits}=drag;drag=null;S.draft=null;if(mode==='erase'&&hits.length){S.items=S.items.concat(hits);reindex();updUi()}endLive(p);drawHl(p)}
  else if(tdrag||ndrag||mdrag)endDrag();
 }
@@ -1403,11 +1631,15 @@ $('#esize').value=S.esize;$('#esizeV').textContent=S.esize+' pt';setEmode(S.emod
 const ringEl=$('#ring');
 function ringOff(){ringEl.style.display='none'}
 function ring(e){
- const br=S.tool==='eraser'&&S.emode==='brush',mk=S.tool==='marker',ik=S.tool==='ink'&&(S.pen.shape||'free')==='free';
- if(e.pointerType!=='mouse'||!(br||mk||ik)||!e.target.closest('.page')||e.target.closest('.lbl,.mh')){ringOff();return}
- const d=Math.max(4,(br?S.esize:ik?S.pen.w:S.size)*S.zoom);ringEl.classList.toggle('sq',br);Object.assign(ringEl.style,{display:'block',width:d+'px',height:d+'px',transform:`translate(${e.clientX-d/2}px,${e.clientY-d/2}px)`,borderColor:br?'#1b1b1b':ik?S.pen.color:S.color});
+ const br=S.tool==='eraser'&&S.emode==='brush',mk=S.tool==='marker';
+ if(e.pointerType!=='mouse'||!(br||mk)||!e.target.closest('.page')||e.target.closest('.lbl,.mh')){ringOff();return}
+ const d=Math.max(4,(br?S.esize:S.size)*S.zoom);ringEl.classList.toggle('sq',br);Object.assign(ringEl.style,{display:'block',width:d+'px',height:d+'px',transform:`translate(${e.clientX-d/2}px,${e.clientY-d/2}px)`,borderColor:br?'#1b1b1b':S.color});
 }
 viewer.addEventListener('pointerleave',ringOff);
+let nibKey='';
+function nib(){const on=S.tool==='ink'&&!shapeOn();document.body.classList.toggle('nib',on);if(!on)return;
+ const r=Math.max(1.5,Math.min(30,S.pen.w*S.zoom/2)),key=S.pen.color+r.toFixed(1);if(key===nibKey)return;nibKey=key;const c=Math.ceil(r)+3,D=c*2;
+ viewer.style.setProperty('--nib',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${D}" height="${D}"><circle cx="${c}" cy="${c}" r="${r+.9}" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="${c}" cy="${c}" r="${r}" fill="${S.pen.color}"/></svg>`)}") ${c} ${c}`)}
 
 /* ---------- text notes (rich text: bold / italic / underline on any words) ---------- */
 try{document.execCommand('styleWithCSS',false,false)}catch{}
@@ -1435,8 +1667,8 @@ function readRuns(ed){
  return out.filter(r=>r.t).map(r=>{const o={t:r.t};if(r.b)o.b=1;if(r.i)o.i=1;if(r.u)o.u=1;if(r.v==='sub')o.sb=1;if(r.v==='super')o.sp=1;return o});
 }
 function showCtx(){fillAll();
- const er=S.tool==='eraser',nn=S.tool==='note'||S.active!=null,pn=S.tool==='ink'&&!nn,hl=['smart','text','marker','box'].includes(S.tool)&&!nn;
- $('#ctxErase').hidden=!er||nn;$('#ctxNote').hidden=!nn;$('#ctxPen').hidden=!pn;if(!pn){$('#shapePop').hidden=true;$('#shapeBtn').setAttribute('aria-expanded','false')}$('#ctxHl').hidden=!hl;$('#ctx').hidden=!er&&!nn&&!pn&&!hl;
+ const er=S.tool==='eraser',nn=S.tool==='note'||S.active!=null,pn=(S.tool==='ink'||(S.tool==='select'&&S.selInk.length>0))&&!nn,hl=['smart','text','marker','box'].includes(S.tool)&&!nn;
+ $('#ctxErase').hidden=!er||nn;$('#ctxNote').hidden=!nn;$('#ctxPen').hidden=!pn;if(pn)penUi();else{$('#shapePop').hidden=true;$('#shapeBtn').setAttribute('aria-expanded','false')}$('#ctxHl').hidden=!hl;$('#ctx').hidden=!er&&!nn&&!pn&&!hl;
  const sz=S.tool==='smart'||S.tool==='marker';$('#sizeL').hidden=!sz;$('#sizeDiv').hidden=!sz;
  if(nn){const n=activeItem();loadFmt(n||S.nf);$('#nDel').hidden=!n;$('#nDelDiv').hidden=!n}
 }
@@ -1815,7 +2047,11 @@ async function placeImage(p,pt,file){
 /* ---------- pen ---------- */
 /* ---------- selecting drawings: move, resize, rotate ---------- */
 const selInkItems=()=>S.selInk.map(itemById).filter(Boolean);
-function selectInk(ids){S.selInk=ids;S.pages.forEach(syncSel)}
+function selectInk(ids,alone){penFlush();S.selInk=alone?ids:withGroups(ids);S.pages.forEach(syncSel);showCtx()}
+const shapeOn=()=>SHAPES[S.pen.shape]?S.pen.shape:null;
+const selOn=()=>S.tool==='select'||(S.tool==='ink'&&!!shapeOn());
+/* lines and arrows are held by their two ends, not by a box */
+const linOf=sel=>sel.kind==='ink'&&sel.items.length===1&&isLin(sel.items[0])?sel.items[0]:null;
 /* ---------- one selection frame for drawings and images: 8 handles to stretch, a handle to rotate ---------- */
 const HDS={nw:[-1,-1],n:[0,-1],ne:[1,-1],e:[1,0],se:[1,1],s:[0,1],sw:[-1,1],w:[-1,0]};
 function curSel(p){
@@ -1828,117 +2064,65 @@ function frameOf(sel){
  for(const it of sel.items){const h=it.w/2+4;for(const[x,y]of it.pts){const u=x*c+y*sn,v=-x*sn+y*c;u0=Math.min(u0,u-h);u1=Math.max(u1,u+h);v0=Math.min(v0,v-h);v1=Math.max(v1,v+h)}}
  const uc=(u0+u1)/2,vc=(v0+v1)/2;return{cx:uc*c-vc*sn,cy:uc*sn+vc*c,w:u1-u0,h:v1-v0,ang,pad:Math.max(...sel.items.map(it=>it.w/2+4))};
 }
-const roundItem=it=>{const m={...it};if(m.pts)m.pts=m.pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)]);for(const k of['x','y','w','h'])if(typeof m[k]==='number')m[k]=+m[k].toFixed(2);if(m.rot!=null)m.rot=+(((m.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI)).toFixed(4);if(m.fa!=null)m.fa=+(m.fa%(2*Math.PI)).toFixed(4);return m};
+const roundItem=it=>{const m={...it};if(m.pts)m.pts=movePts(m.pts,0,0);if(m.n)m.n=movePts(m.n,0,0);for(const k of['x','y','w','h'])if(typeof m[k]==='number')m[k]=+m[k].toFixed(2);if(m.rot!=null)m.rot=+(((m.rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI)).toFixed(4);if(m.fa!=null)m.fa=+(m.fa%(2*Math.PI)).toFixed(4);return m};
 function applyT(T,F1){
- const F=T.F0,ca=Math.cos(F.ang),sa=Math.sin(F.ang),c2=Math.cos(F1.ang),s2=Math.sin(F1.ang),pd=F.pad||0,kx=(F1.w-2*pd)/Math.max(1e-6,F.w-2*pd),ky=(F1.h-2*pd)/Math.max(1e-6,F.h-2*pd),da=F1.ang-F.ang;
+ const F=T.F0,ca=Math.cos(F.ang),sa=Math.sin(F.ang),c2=Math.cos(F1.ang),s2=Math.sin(F1.ang),pd=F.pad||0;let kx=(F1.w-2*pd)/Math.max(1e-6,F.w-2*pd),ky=(F1.h-2*pd)/Math.max(1e-6,F.h-2*pd),da=F1.ang-F.ang;
+ if(T.kind==='mv'&&T.sel.kind!=='img'){const dx=F1.cx-F.cx,dy=F1.cy-F.cy;return T.orig.map(it=>moveInk(it,dx,dy))}
+ // a level or upright line has no size to scale in one direction
+ if(T.kind!=='rz'||F.w-2*pd<.5)kx=1;if(T.kind!=='rz'||F.h-2*pd<.5)ky=1;
  if(T.sel.kind==='img')return[{...T.orig[0],x:F1.cx-F1.w/2,y:F1.cy-F1.h/2,w:F1.w,h:F1.h,rot:F1.ang}];
- const map=([x,y])=>{const lx=((x-F.cx)*ca+(y-F.cy)*sa)*kx,ly=(-(x-F.cx)*sa+(y-F.cy)*ca)*ky;return[F1.cx+lx*c2-ly*s2,F1.cy+lx*s2+ly*c2]};
+ const map=([x,y,q])=>{const lx=((x-F.cx)*ca+(y-F.cy)*sa)*kx,ly=(-(x-F.cx)*sa+(y-F.cy)*ca)*ky;const r=[F1.cx+lx*c2-ly*s2,F1.cy+lx*s2+ly*c2];if(q!=null)r.push(q);return r};
  const kw=Math.sqrt(kx*ky);
- return T.orig.map(it=>({...it,pts:it.pts.map(map),w:T.kind==='rz'&&!it.poly?Math.max(.3,it.w*kw):it.w,fa:(it.fa||0)+da}));
+ return T.orig.map(it=>{if(isLin(it))return setNodes(it,nodesOf(it).map(map));const pts=it.pts.map(map);return{...it,pts,w:T.kind==='rz'&&!it.poly?Math.max(.3,it.w*kw):it.w,fa:(it.fa||0)+da}});
 }
 function startT(p,sel,kind,hd,e,el){
  if(!sel)return;const F0=frameOf(sel);
- // corners keep proportions for images and freehand drawings, and stretch freely for shapes (Shift swaps)
- tdrag={p,sel,kind,hd,F0,orig:sel.items,skip:new Set(sel.items.map(i=>i.id)),sx:e.clientX,sy:e.clientY,moved:false,keep:sel.kind==='img'||sel.items.some(i=>!i.poly)};
+ // corners keep proportions for images, groups and freehand drawings, and stretch freely for single shapes (Shift swaps)
+ tdrag={p,sel,kind,hd,F0,pt:toPt(p,e),orig:sel.items,skip:new Set(sel.items.map(i=>i.id)),sx:e.clientX,sy:e.clientY,moved:false,keep:sel.kind==='img'||sel.items.length>1||sel.items.some(i=>!i.poly)};
  if(kind==='rot'){const r=p.box.getBoundingClientRect();tdrag.a0=Math.atan2((e.clientY-r.top)/S.zoom-F0.cy,(e.clientX-r.left)/S.zoom-F0.cx)}
  try{el.setPointerCapture(e.pointerId)}catch{}
 }
+function lineFrame(p,fr,it){
+ const N=nodesOf(it),z=S.zoom,c=curveOf(N),M=[];
+ for(let i=0;i<N.length-1;i++)if(Math.hypot(N[i+1][0]-N[i][0],N[i+1][1]-N[i][1])*z>44)M.push([i,c.P[(c.at[i]+c.at[i+1])>>1]]);if(N.length===2&&M.length)M[0][1]=[(N[0][0]+N[1][0])/2,(N[0][1]+N[1][1])/2];
+ const key=N.length+':'+M.map(m=>m[0]);
+ if(!fr){fr=document.createElement('div');fr.className='tf ln';p.notes.appendChild(fr)}
+ if(fr.dataset.key!==key){fr.dataset.key=key;fr.innerHTML=N.map((_,i)=>`<span data-hd="n${i}"${i&&i<N.length-1?' data-tip="Drag to move. Double-click to remove this bend"':''}></span>`).join('')+M.map(m=>`<span class="md" data-hd="m${m[0]}" data-tip="Drag to bend"></span>`).join('')+'<button class="x" data-tip="Delete" data-k="Del" aria-label="Delete">'+ICON('x')+'</button>'}
+ const at=(q,e)=>{e.style.left=q[0]*z+'px';e.style.top=q[1]*z+'px'};N.forEach((q,i)=>at(q,fr.querySelector(`[data-hd=n${i}]`)));for(const m of M)at(m[1],fr.querySelector(`[data-hd=m${m[0]}]`));
+ const b=bbOf(it);at([b[2]+8/z,b[1]-36/z],fr.querySelector('.x'))}
+/* after a bend is dragged: drop it when it landed on a neighbour, or when it no longer bends anything */
+function tidyNodes(it,i){const N=it.n;if(!N||i<=0||i>=N.length-1)return it;const z=S.zoom,a=N[i-1],b=N[i+1],q=N[i],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,D=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])*z,off=Math.abs((q[0]-a[0])*(b[1]-a[1])-(q[1]-a[1])*(b[0]-a[0]))/l*z;
+ if(D(q,a)>9&&D(q,b)>9&&!(N.length===3&&off<4))return it;const M=N.slice();M.splice(i,1);return setNodes(it,M)}
 function syncSel(p){
- let fr=p.notes.querySelector('.tf');const sel=S.tool==='select'?curSel(p):null;
+ let fr=p.notes.querySelector('.tf');const sel=selOn()?curSel(p):null;
  if(!sel){fr?.remove();return}
+ const lin=linOf(sel);if(fr&&fr.classList.contains('ln')!==!!lin){fr.remove();fr=null}
+ if(lin){lineFrame(p,fr,lin);return}
  if(!fr){fr=document.createElement('div');fr.className='tf';
   fr.innerHTML='<span data-hd="rot" data-tip="Drag to rotate. Hold Shift to snap to 15°"></span>'+Object.keys(HDS).map(h=>`<span data-hd="${h}"></span>`).join('')+'<button class="x" data-tip="Delete" data-k="Del" aria-label="Delete">'+ICON('x')+'</button>';
   fr.title='';p.notes.appendChild(fr)}
  const z=S.zoom,F=frameOf(sel),W=F.w*z,H=F.h*z;
  Object.assign(fr.style,{left:Math.round(F.cx*z-W/2)+'px',top:Math.round(F.cy*z-H/2)+'px',width:Math.round(W)+'px',height:Math.round(H)+'px',transform:F.ang?`rotate(${F.ang}rad)`:''});
- fr.querySelector('.x').style.transform=F.ang?`rotate(${-F.ang}rad)`:'';fr.classList.toggle('nw',W<44);fr.classList.toggle('nh',H<44);
+ fr.querySelector('.x').style.transform=F.ang?`rotate(${-F.ang}rad)`:'';fr.classList.toggle('grp',sel.items.length>1&&groupState()==='ungroup');fr.classList.toggle('nw',W<44);fr.classList.toggle('nh',H<44);
  const curs=['ew-resize','nwse-resize','ns-resize','nesw-resize'];
  for(const[h,[hx,hy]]of Object.entries(HDS)){const deg=(Math.atan2(hy,hx)+F.ang)*180/Math.PI,i=((Math.round(deg/45)%4)+4)%4;fr.querySelector(`[data-hd="${h}"]`).style.cursor=curs[i]}
 }
-function deleteInk(){const its=selInkItems();S.selInk=[];if(its.length)commit({add:[],del:its})}
-/* ---------- shape assist: a rough single-stroke shape becomes a clean one ---------- */
-function recognizeShape(P){
- if(!P||P.length<8)return null;
- const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
- let L=0;for(let i=1;i<P.length;i++)L+=dist(P[i-1],P[i]);
- const bbox=Q=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of Q){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return{x0,y0,x1,y1,w:x1-x0,h:y1-y0,d:Math.hypot(x1-x0,y1-y0)}};
- const B=bbox(P);if(B.d<30)return null;
- const a=P[0],b=P[P.length-1],chord=dist(a,b);
- // straight line (snaps to horizontal, vertical or 45 degrees when close)
- if(chord/L>.94){
-  const dx=b[0]-a[0],dy=b[1]-a[1];let dev=0;for(const p of P)dev=Math.max(dev,Math.abs((p[0]-a[0])*dy-(p[1]-a[1])*dx)/chord);
-  if(dev>Math.max(3,chord*.06))return null;
-  const ang=Math.atan2(dy,dx),sn=Math.round(ang/(Math.PI/4))*(Math.PI/4);let e=b.slice();
-  if(Math.abs(ang-sn)<.1)e=[a[0]+Math.cos(sn)*chord,a[1]+Math.sin(sn)*chord];
-  return{name:'straight line',pts:[a.slice(),e]};
- }
- // closed shapes: cut off any overshoot past the starting point
- let j=P.length-1,best=chord;
- {let run=0;for(let i=1;i<P.length;i++){run+=dist(P[i-1],P[i]);if(run>L*.6){const dd=dist(P[i],a);if(dd<best){best=dd;j=i}}}}
- if(best>Math.max(.25*B.d,12))return null;
- const C=P.slice(0,j+1);
- // resample evenly around the closed outline
- const N=96,R=[];{const ring=C.concat([C[0]]);let per=0;const seg=[];for(let i=1;i<ring.length;i++){const l=dist(ring[i-1],ring[i]);seg.push(l);per+=l}
-  const step=per/N;let k=0,acc=0;for(let n=0;n<N;n++){const t=n*step;while(k<seg.length-1&&acc+seg[k]<t){acc+=seg[k];k++}const f=seg[k]?(t-acc)/seg[k]:0;R.push([ring[k][0]+(ring[k+1][0]-ring[k][0])*f,ring[k][1]+(ring[k+1][1]-ring[k][1])*f])}}
- const RB=bbox(R),D=RB.d;
- // ellipse (axis aligned) error
- const cx=(RB.x0+RB.x1)/2,cy=(RB.y0+RB.y1)/2,ea=RB.w/2,eb=RB.h/2;
- let ellErr=0;for(const[x,y]of R)ellErr+=Math.abs(Math.hypot((x-cx)/(ea||1),(y-cy)/(eb||1))-1);ellErr/=R.length;
- // polygon: split at the point farthest from the start, simplify each half, then drop near-straight corners
- const rdp=(Q,eps)=>{if(Q.length<3)return Q.slice();const s=Q[0],e=Q[Q.length-1],l=dist(s,e)||1;let m=0,mi=0;for(let i=1;i<Q.length-1;i++){const d=Math.abs((Q[i][0]-s[0])*(e[1]-s[1])-(Q[i][1]-s[1])*(e[0]-s[0]))/l;if(d>m){m=d;mi=i}}
-  if(m<=eps)return[s,e];const A=rdp(Q.slice(0,mi+1),eps),Bq=rdp(Q.slice(mi),eps);return A.slice(0,-1).concat(Bq)};
- let far=0,fi=0;for(let i=0;i<R.length;i++){const d=dist(R[i],R[0]);if(d>far){far=d;fi=i}}
- const eps=.055*D;let V=rdp(R.slice(0,fi+1),eps).slice(0,-1).concat(rdp(R.slice(fi).concat([R[0]]),eps).slice(0,-1));
- for(let changed=true;changed&&V.length>3;){changed=false;
-  for(let i=0;i<V.length;i++){const p0=V[(i-1+V.length)%V.length],p1=V[i],p2=V[(i+1)%V.length];
-   const a1=Math.atan2(p0[1]-p1[1],p0[0]-p1[0]),a2=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]);let ang=Math.abs(a1-a2);if(ang>Math.PI)ang=2*Math.PI-ang;
-   if(ang>Math.PI*.83||dist(p0,p1)<.1*D){V.splice(i,1);changed=true;break}}}
- const segDist=(p,s,e)=>{const dx=e[0]-s[0],dy=e[1]-s[1],l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p[0]-s[0])*dx+(p[1]-s[1])*dy)/l));return Math.hypot(p[0]-s[0]-t*dx,p[1]-s[1]-t*dy)};
- let polyErr=0;for(const p of R){let m=1e9;for(let i=0;i<V.length;i++)m=Math.min(m,segDist(p,V[i],V[(i+1)%V.length]));polyErr+=m}polyErr/=R.length*D;
- const k=V.length,close=Q=>Q.concat([Q[0].slice()]);
- if(k>=3&&k<=6&&polyErr<.024&&(ellErr>.07||polyErr*D<ellErr*Math.min(ea,eb)*.6)){
-  if(k===4){
-   // rectangle or square when every corner is close to a right angle
-   const angs=V.map((p1,i)=>{const p0=V[(i+3)%4],p2=V[(i+1)%4];let x=Math.abs(Math.atan2(p0[1]-p1[1],p0[0]-p1[0])-Math.atan2(p2[1]-p1[1],p2[0]-p1[0]));if(x>Math.PI)x=2*Math.PI-x;return x});
-   if(angs.every(x=>Math.abs(x-Math.PI/2)<.33)){
-    let th=0,sw=0;for(let i=0;i<4;i++){const p=V[i],q=V[(i+1)%4],l=dist(p,q);let t=Math.atan2(q[1]-p[1],q[0]-p[0]);t=((t%(Math.PI/2))+Math.PI/2)%(Math.PI/2);if(t>Math.PI/4)t-=Math.PI/2;th+=t*l;sw+=l}th/=sw;if(Math.abs(th)<.1)th=0;
-    const c=Math.cos(th),s=Math.sin(th),mx=V.reduce((m,p)=>m+p[0],0)/4,my=V.reduce((m,p)=>m+p[1],0)/4;
-    const loc=V.map(([x,y])=>[(x-mx)*c+(y-my)*s,-(x-mx)*s+(y-my)*c]);let hw=loc.reduce((m,p)=>m+Math.abs(p[0]),0)/4,hh=loc.reduce((m,p)=>m+Math.abs(p[1]),0)/4;
-    const sq=Math.min(hw,hh)/Math.max(hw,hh)>.88;if(sq)hw=hh=(hw+hh)/2;
-    const out=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([x,y])=>[mx+x*c-y*s,my+x*s+y*c]);
-    return{name:sq?(Math.abs(Math.abs(th)-Math.PI/4)<.2?'diamond':'square'):'rectangle',pts:close(out)};
-   }
-   // diamond when the corners sit at the middle of each side of the bounding box
-   const mids=[[cx,RB.y0],[RB.x1,cy],[cx,RB.y1],[RB.x0,cy]];
-   if(mids.every(m=>V.some(v=>dist(v,m)<.12*D)))return{name:'diamond',pts:close(mids)};
-  }
-  // straighten edges that are nearly horizontal or vertical
-  const W=V.map(p=>p.slice());
-  for(let i=0;i<k;i++){const p=W[i],q=W[(i+1)%k],t=Math.abs(Math.atan2(q[1]-p[1],q[0]-p[0]));
-   if(t<.09||Math.abs(t-Math.PI)<.09){const y=(p[1]+q[1])/2;p[1]=q[1]=y}else if(Math.abs(t-Math.PI/2)<.09){const x=(p[0]+q[0])/2;p[0]=q[0]=x}}
-  return{name:['triangle','four-sided shape','pentagon','hexagon'][k-3],pts:close(W)};
- }
- if(ellErr<.08){
-  const circ=Math.min(ea,eb)/Math.max(ea,eb)>.85,ra=circ?(ea+eb)/2:ea,rb=circ?(ea+eb)/2:eb,out=[];
-  for(let i=0;i<72;i++){const t=i/72*2*Math.PI;out.push([cx+ra*Math.cos(t),cy+rb*Math.sin(t)])}
-  return{name:circ?'circle':'ellipse',pts:close(out)};
- }
- return null;
-}
-
+function deleteInk(){penFlush();const its=selInkItems();S.selInk=[];showCtx();if(its.length)commit({add:[],del:its})}
 /* ---------- shapes gallery ---------- */
-const SHAPES={line:'Line',arrow:'Arrow',darrow:'Double arrow',rect:'Rectangle',rrect:'Rounded rectangle',ellipse:'Ellipse',tri:'Triangle',rtri:'Right triangle',diamond:'Diamond',pent:'Pentagon',hex:'Hexagon',star:'Star'};
+const SHAPES={line:'Line',arrow:'Arrow',darrow:'Double arrow',flex:'Flexible arrow',rect:'Rectangle',rrect:'Rounded rectangle',ellipse:'Ellipse',tri:'Triangle',rtri:'Right triangle',diamond:'Diamond',pent:'Pentagon',hex:'Hexagon',star:'Star'};
+function linPts(k,s,e,w){s=s.slice(0,2);e=e.slice(0,2);
+ const L=Math.hypot(e[0]-s[0],e[1]-s[1]);if(k==='line'||L<1)return[s,e];
+ // arrowheads are drawn by tracing out to each barb and back, so a drawing stays one stroke
+ const hl=Math.min(L*.45,Math.max(9,w*3+6)),an=Math.atan2(e[1]-s[1],e[0]-s[0]),sp=.45;
+ const head=(p,g)=>[[p[0]-hl*Math.cos(g-sp),p[1]-hl*Math.sin(g-sp)],[p[0]-hl*Math.cos(g+sp),p[1]-hl*Math.sin(g+sp)]];
+ const[h1,h2]=head(e,an);if(k==='arrow')return[s,e,h1,e,h2];
+ const[t1,t2]=head(s,an+Math.PI);return[t1,s,t2,s,e,h1,e,h2];
+}
 function shapePts(k,a,b,shift,alt){
  if(k==='line'||k==='arrow'||k==='darrow'){
   let dx=b[0]-a[0],dy=b[1]-a[1];
   if(shift){const L=Math.hypot(dx,dy),an=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4);dx=Math.cos(an)*L;dy=Math.sin(an)*L}
-  const s=alt?[a[0]-dx,a[1]-dy]:a.slice(),e=[a[0]+dx,a[1]+dy],L=Math.hypot(e[0]-s[0],e[1]-s[1]);
-  if(k==='line'||L<1)return[s,e];
-  // arrowheads are drawn by tracing out to each barb and back, so a drawing stays one stroke
-  const hl=Math.min(L*.45,Math.max(9,S.pen.w*3+6)),an=Math.atan2(e[1]-s[1],e[0]-s[0]),sp=.45;
-  const head=(p,g)=>[[p[0]-hl*Math.cos(g-sp),p[1]-hl*Math.sin(g-sp)],[p[0]-hl*Math.cos(g+sp),p[1]-hl*Math.sin(g+sp)]];
-  const[h1,h2]=head(e,an);if(k==='arrow')return[s,e,h1,e,h2];
-  const[t1,t2]=head(s,an+Math.PI);return[t1,s,t2,s,e,h1,e,h2];
+  return linPts(k,alt?[a[0]-dx,a[1]-dy]:a.slice(),[a[0]+dx,a[1]+dy],S.pen.w);
  }
  let x0=a[0],y0=a[1],W=b[0]-a[0],H=b[1]-a[1];
  if(shift){const m=Math.max(Math.abs(W),Math.abs(H));W=(W<0?-1:1)*m;H=(H<0?-1:1)*m}
@@ -1962,33 +2146,121 @@ function shapePts(k,a,b,shift,alt){
  }
  const P=U.map(([u,v])=>[X+u*aw,Y+v*ah]);P.push(P[0].slice());return P;
 }
-function snapShape(d){
- let r=null;try{r=recognizeShape(d.pts)}catch(err){console.warn(err)}
- if(!r)return;
- commit({add:[{...d,poly:1,pts:r.pts.map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)])}],del:[d]});
- toast('Made it a clean '+r.name+'. Press Ctrl/Cmd+Z to keep your freehand stroke.');
-}
+/* what the bar shows: the selected drawing's style, or the pen's */
+const penNow=()=>{const L=selInkItems(),it=L[0],f=L.find(i=>i.fc)||L.find(closable);return it?{color:it.color,w:it.w,hand:!!it.hd,fc:f?.fc||'',fo:f?.fo??S.pen.fo,fs:f?.fs||(f?.fc?'s':S.pen.fs)}:S.pen};
 function penUi(){
- $('#penDots').innerHTML=PEN_COLORS.map(c=>`<button class="sw" data-pc="${c}" style="--c:${c}" aria-label="Pen colour ${c}" aria-pressed="${c===S.pen.color}"></button>`).join('');updDots();
- $('#penColor').value=S.pen.color;$('#penW').value=S.pen.w;$('#penWV').textContent=S.pen.w+' pt';$('#penSnap').setAttribute('aria-pressed',!!S.pen.snap);
- const sk=SHAPES[S.pen.shape]?S.pen.shape:'free';$('#penFree').setAttribute('aria-pressed',sk==='free');$('#shapeBtn').setAttribute('aria-pressed',sk!=='free');
- $('#shapeBtn use').setAttribute('href','#i-sh-'+(sk==='free'?'rect':sk));$('#shapeLab').textContent=sk==='free'?'Shapes':SHAPES[sk];$('#penSnapWrap').hidden=sk!=='free';
- document.querySelectorAll('#shapePop [data-sk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sk===sk));fillAll();
+ const n=penNow();
+ $('#penDots').innerHTML=PEN_COLORS.map((c,i)=>`<button class="sw" data-pc="${c}" style="--c:${c}" data-tip="Pen colour" data-k="${i+1}" aria-label="Pen colour ${c}" aria-pressed="${c===n.color}"></button>`).join('');updDots();
+ $('#penColor').value=n.color;$('#penW').value=n.w;$('#penWV').textContent=+n.w.toFixed(1)+' pt';$('#penHand').setAttribute('aria-pressed',!!n.hand);
+ const sk=shapeOn();$('#penMode').hidden=S.tool!=='ink';$('#penFree').setAttribute('aria-pressed',!sk);$('#shapeBtn').setAttribute('aria-pressed',!!sk);
+ $('#shapeBtn use').setAttribute('href','#i-sh-'+(sk||S.pen.last));$('#shapeLab').textContent=sk?SHAPES[sk]:'Shapes';
+ document.querySelectorAll('#shapePop [data-sk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sk===sk));fillUi(n);fillAll();nib();
 }
+function setShape(k){mpEnd();S.pen.shape=k||'free';if(k)S.pen.last=k;selectInk([]);savePrefs();penUi();ringOff()}
+/* a style change sets the pen and restyles the selection; sliders and the colour picker preview live and count as one undo step */
+let styO=null;
+const styled=(it,c)=>{const m={...it};if(c.color)m.color=c.color;if(c.w){m.w=c.w;if(isLin(it))m.pts=setNodes({...it,w:c.w},nodesOf(it)).pts}
+ if(closable(it)){if(c.fc!=null){if(c.fc){m.fc=c.fc;m.fo=it.fo??S.pen.fo;if(S.pen.fs==='h'&&!it.fc)m.fs='h'}else{delete m.fc;delete m.fo;delete m.fs}}if(m.fc){if(c.fo!=null)m.fo=c.fo;if(c.fs)c.fs==='h'?m.fs='h':delete m.fs}}
+ if(c.hand!=null){if(c.hand){m.hd=1;m.sd??=1+Math.floor(Math.random()*2e9)}else delete m.hd}return m};
+function penSet(c,done=true){
+ Object.assign(S.pen,c);savePrefs();nib();updDots();const its=selInkItems();
+ if(its.length){styO??=its;for(const it of its)setLive(styled(it,c));for(const p of S.pages)if(its.some(i=>i.page===p.n))paintHl(p);S.pages.forEach(syncSel)}
+ if(done){penFlush();penUi()}
+}
+function penFlush(){if(!styO)return;const o=styO;styO=null;const add=o.map(i=>itemById(i.id)).filter(Boolean).map(roundItem);if(add.length!==o.length)return;for(const i of o)setLive(i);if(add.some((a,i)=>JSON.stringify(a)!==JSON.stringify(o[i])))commit({add,del:o})}
 {const pop=$('#shapePop'),bt=$('#shapeBtn');
- pop.innerHTML='<div class="shh">Shapes</div>'+Object.entries(SHAPES).map(([k,n])=>`<button data-sk="${k}" data-tip="${n}" aria-label="${n}"><svg class="ic" aria-hidden="true"><use href="#i-sh-${k}"/></svg></button>`).join('')+'<div class="shf">Drag on the page to draw. <b>Shift</b> keeps proportions, <b>Alt</b> draws from the centre.</div>';
+ pop.innerHTML='<div class="shh">Shapes</div>'+Object.entries(SHAPES).map(([k,n])=>`<button data-sk="${k}" data-tip="${n}" aria-label="${n}"><svg class="ic" aria-hidden="true"><use href="#i-sh-${k}"/></svg></button>`).join('')+'<div class="shf">Drag on the page to draw. <b>Shift</b> keeps proportions, <b>Alt</b> draws from the centre. Click a drawing to select it, <b>Shift</b>-click for more.</div>';
  const close=()=>{if(pop.contains(document.activeElement))document.activeElement.blur();pop.hidden=true;bt.setAttribute('aria-expanded','false')};
  bt.onclick=()=>{if(!pop.hidden){close();return}penUi();pop.hidden=false;bt.setAttribute('aria-expanded','true');const r=bt.getBoundingClientRect();pop.style.top=r.bottom+10+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.left))+'px'};
- pop.onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;S.pen.shape=b.dataset.sk;savePrefs();penUi();close()};
+ pop.onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;setShape(b.dataset.sk);close()};
  document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!bt.contains(e.target))close()},true);
  pop.addEventListener('keydown',e=>{if(e.key==='Escape'){close();bt.focus()}e.stopPropagation()});
  addEventListener('resize',close);
- $('#penFree').onclick=()=>{S.pen.shape='free';savePrefs();penUi();close()};
+ $('#penFree').onclick=()=>{setShape(null);close()};
 }
-$('#penSnap').onclick=()=>{S.pen.snap=!S.pen.snap;savePrefs();penUi();toast(S.pen.snap?'Shape assist on: rough shapes become clean ones.':'Shape assist off: strokes stay freehand.')};
-$('#penDots').onclick=e=>{const b=e.target.closest('[data-pc]');if(b){S.pen.color=b.dataset.pc;savePrefs();penUi()}};
-$('#penColor').oninput=e=>{S.pen.color=e.target.value;savePrefs();document.querySelectorAll('#penDots .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pc===S.pen.color));updDots()};
-$('#penW').oninput=e=>{S.pen.w=+e.target.value;$('#penWV').textContent=S.pen.w+' pt';savePrefs()};
+/* ---------- groups, order, copies ---------- */
+const gOf=id=>itemById(id)?.g;
+/* picking one member of a group picks all of it */
+function withGroups(ids){const gs=new Set(ids.map(gOf).filter(Boolean));if(!gs.size)return ids;const o=new Set(ids),pg=new Set(ids.map(i=>itemById(i)?.page));for(const p of pg)for(const i of itemsOn(p))if(isInk(i)&&gs.has(i.g))o.add(i.id);return[...o]}
+const mates=id=>withGroups([id]);
+function toggleSel(p,id){const ids=S.selInk.filter(i=>itemById(i)?.page===p.n),m=mates(id);selectInk(ids.includes(id)?ids.filter(i=>!m.includes(i)):[...ids,id])}
+/* 'group' when the selection can become one, 'ungroup' when it already is exactly one */
+function groupState(){const its=selInkItems();if(its.length<2)return null;const g=its[0].g;return g&&its.every(i=>i.g===g)?'ungroup':its.every(i=>i.page===its[0].page)?'group':null}
+function doGroup(off){penFlush();const st=groupState(),its=selInkItems();if(off?!its.some(i=>i.g):st!=='group')return;const g=S.nid++;
+ const add=its.map(i=>{const m={...i};if(off)delete m.g;else m.g=g;return m});commit({add,del:its});selectInk(add.map(i=>i.id));toast(off?'Ungrouped.':'Grouped '+add.length+' drawings. Double-click one to pick it alone.')}
+/* front and back: z overrides the drawing order, which is otherwise the order things were made */
+const ordOf=i=>i.z??i.id;
+function restack(front){penFlush();const its=selInkItems().sort((a,b)=>ordOf(a)-ordOf(b));if(!its.length)return;const pg=itemsOn(its[0].page).filter(i=>markOf(i)&&!S.selInk.includes(i.id));if(!pg.length)return;
+ const lo=Math.min(...pg.map(ordOf)),hi=Math.max(...pg.map(ordOf)),o=its.map(ordOf);if(front?o[0]>hi:o[o.length-1]<lo){toast(front?'Already in front.':'Already at the back.',1200);return}
+ const add=its.map((i,k)=>({...i,z:front?S.nid++:r2(lo-its.length+k)}));commit({add,del:its})}
+/* new ids for copies, and a new group for each copied group */
+function cloneInk(its,dx,dy,page){const gm=new Map(),src=its.slice().sort((a,b)=>ordOf(a)-ordOf(b));return src.map(i=>{const m=moveInk(i,dx,dy);m.id=S.nid++;delete m.z;if(page)m.page=page;if(m.g){if(!gm.has(m.g))gm.set(m.g,S.nid++);m.g=gm.get(m.g)}return m})}
+const INKMIME='application/x-paper-highlighter-ink',inField=e=>e.target.closest?.('.ed')||e.target.matches?.('input,textarea,select');
+let lastPt=null,pasteN=0;
+viewer.addEventListener('pointermove',e=>{const b=e.target.closest?.('.page');lastPt=b?[b.dataset.i,e.clientX,e.clientY]:null},{passive:true});
+function copyInk(e,cut){if(!S.doc||inField(e)||!S.selInk.length)return;penFlush();const its=selInkItems();if(!its.length||!e.clipboardData)return;e.preventDefault();pasteN=0;
+ e.clipboardData.setData(INKMIME,JSON.stringify(its));e.clipboardData.setData('text/plain',its.length===1?'Drawing':its.length+' drawings');if(cut)deleteInk();toast((cut?'Cut ':'Copied ')+(its.length===1?'the drawing':its.length+' drawings')+'. Paste on any page.',1800)}
+document.addEventListener('copy',e=>copyInk(e));document.addEventListener('cut',e=>copyInk(e,true));
+/* true when the clipboard held drawings; they land under the pointer, or beside the last copy */
+function pasteInk(e){let L;try{L=JSON.parse(e.clipboardData?.getData(INKMIME)||'null')}catch{}if(!Array.isArray(L)||!L.length)return false;
+ const its=L.slice(0,2000).map(i=>i&&i.type==='ink'?cleanInk(i):i).filter(i=>validItem(i)&&isInk(i));if(!its.length)return false;let p=currentPage();if(!p)return false;
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const i of its){const b=bbOf(i);x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}
+ let dx,dy;const o=lastPt&&S.pages[+lastPt[0]];if(o){p=o;const q=toPt(p,{clientX:lastPt[1],clientY:lastPt[2]});dx=q[0]-(x0+x1)/2+pasteN*12;dy=q[1]-(y0+y1)/2+pasteN*12}else dx=dy=12*(pasteN+1);pasteN++;
+ dx=Math.max(-x0,Math.min(p.vp1.width-x1,dx));dy=Math.max(-y0,Math.min(p.vp1.height-y1,dy));
+ const add=cloneInk(its,dx,dy,p.n);commit({add,del:[]});if(!selOn())setTool('select');selectInk(add.map(i=>i.id));return true}
+
+/* ---------- box selection: drag from an empty spot with the select tool ---------- */
+function marquee(d,q){const x0=Math.min(d.start[0],q[0]),y0=Math.min(d.start[1],q[1]),x1=Math.max(d.start[0],q[0]),y1=Math.max(d.start[1],q[1]),z=S.zoom;
+ d.el??=d.p.notes.appendChild(Object.assign(document.createElement('div'),{className:'mq'}));Object.assign(d.el.style,{left:x0*z+'px',top:y0*z+'px',width:(x1-x0)*z+'px',height:(y1-y0)*z+'px'});
+ const crosses=(a,b)=>{ // does this piece of the line touch the box
+  let t0=0,t1=1;for(const[p,r]of[[a[0]-b[0],a[0]-x0],[b[0]-a[0],x1-a[0]],[a[1]-b[1],a[1]-y0],[b[1]-a[1],y1-a[1]]]){if(!p){if(r<0)return false}else{const t=r/p;if(p<0)t0=Math.max(t0,t);else t1=Math.min(t1,t);if(t0>t1)return false}}return true};
+ const ids=itemsOn(d.p.n).filter(i=>{if(!isInk(i))return false;const b=bbOf(i);if(b[0]>x1||b[2]<x0||b[1]>y1||b[3]<y0)return false;if(b[0]>=x0&&b[2]<=x1&&b[1]>=y0&&b[3]<=y1)return true;const P=i.pts;return P.length<2||P.some((c,k)=>k&&crosses(P[k-1],c))}).map(i=>i.id);
+ const all=withGroups([...new Set([...d.base,...ids])]),key=all.join();if(key!==d.key){d.key=key;selectInk(all)}}
+
+/* ---------- flexible arrow, placed point by point: each click adds a bend, a double-click or Enter ends it ---------- */
+let mp=null,mpRaf=0,mpEv=null;
+const snapTo=(o,q)=>{const L=Math.hypot(q[0]-o[0],q[1]-o[1]),a=Math.round(Math.atan2(q[1]-o[1],q[0]-o[0])/(Math.PI/12))*(Math.PI/12);return[o[0]+Math.cos(a)*L,o[1]+Math.sin(a)*L]};
+function mpShow(q){if(!mp)return;const N=mp.N.slice(),l=N[N.length-1];if(q&&Math.hypot(q[0]-l[0],q[1]-l[1])*S.zoom>2)N.push(q);S.draft=N.length>1?setNodes(mp.base,N):{...mp.base,k:'line',pts:[l,[l[0]+.01,l[1]]]};drawLive(mp.p,[S.draft])}
+function mpStart(p,q,base){mp={p,N:[q.map(r2)],base};mpShow();$('#hint').innerHTML='Click to add a bend. <kbd>Double-click</kbd> or <kbd>Enter</kbd> finishes the arrow, <kbd>Backspace</kbd> removes the last point, <kbd>Esc</kbd> cancels.';toast('Click to add bends. Double-click to finish the arrow.')}
+function mpEnd(keep=true){const m=mp;if(!m)return;mp=null;S.draft=null;endLive(m.p);restoreHint();
+ if(keep&&m.N.length>1&&S.pages.includes(m.p)){const d=setNodes({...m.base,id:S.nid++},m.N);commit({add:[d],del:[]});selectInk([d.id])}else if(S.pages.includes(m.p))paintHl(m.p)}
+function mpBack(){mp.N.pop();if(mp.N.length)mpShow();else mpEnd(false)}
+viewer.addEventListener('pointermove',e=>{if(!mp||drag)return;mpEv=e;if(!mpRaf)mpRaf=requestAnimationFrame(()=>{mpRaf=0;if(!mp)return;let q=toPt(mp.p,mpEv);if(mpEv.shiftKey)q=snapTo(mp.N[mp.N.length-1],q);mpShow(q)})});
+
+/* double-click: on a bend it straightens it out, on a group it picks the one drawing under the pointer */
+viewer.addEventListener('dblclick',e=>{
+ if(!selOn()||mp||e.target.closest('.nt,.lbl,.mh'))return;const bx=e.target.closest('.page'),p=bx&&S.pages[+bx.dataset.i];if(!p)return;
+ // the frame held the pointer during the click, so it is the event's target: look up the handle itself
+ const h=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tf.ln [data-hd]')?.dataset.hd,sel=curSel(p),lin=sel&&linOf(sel);
+ if(h&&lin){const i=+h.slice(1);if(h[0]==='n'&&lin.n&&i>0&&i<lin.n.length-1){const N=lin.n.slice();N.splice(i,1);commit({add:[setNodes(lin,N)],del:[lin]})}return}
+ const top=topAt(p,toPt(p,e));if(top&&isInk(top)&&top.g)selectInk([top.id],true)});
+
+/* ---------- fill popover ---------- */
+const FILLS=[['','No fill'],['#ffd43b','Yellow'],['#69db7c','Green'],['#4dabf7','Blue'],['#ff8fab','Pink'],['#ffa94d','Orange'],['#b197fc','Purple'],['#adb5bd','Grey'],['#ffffff','White']];
+const canFill=()=>{const its=selInkItems();return its.length?its.some(closable):S.tool==='ink'&&!!shapeOn()&&!/^(line|arrow|darrow|flex)$/.test(shapeOn())};
+function fillUi(n){
+ const on=canFill();$('#fillWrap').hidden=!on;if(!on)closeFill();const b=$('#fillBtn');b.style.setProperty('--c',n.fc||'transparent');b.querySelector('i').className=n.fc?(n.fs==='h'?'ht':''):'none';b.querySelector('i').style.opacity=n.fc?Math.max(.35,n.fo):1;
+ document.querySelectorAll('#fillPop [data-fc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fc===(n.fc||'')));if(n.fc)$('#fillC').value=n.fc;$('#fillO').value=Math.round(n.fo*100);$('#fillOV').textContent=Math.round(n.fo*100)+'%';
+ document.querySelectorAll('#fillPop [data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===(n.fs||'s')));$('#fillMore').classList.toggle('off',!n.fc);fillRng($('#fillO'));
+ const st=groupState();$('#selActs').hidden=!S.selInk.length;$('#grpBtn').hidden=!st;$('#grpBtn').dataset.tip=st==='ungroup'?'Ungroup':'Group, to move and resize as one';$('#grpBtn').dataset.k=st==='ungroup'?'Ctrl ⇧ G':'Ctrl G';$('#grpBtn span').textContent=st==='ungroup'?'Ungroup':'Group'}
+function closeFill(){const p=$('#fillPop');if(p.hidden)return;if(p.contains(document.activeElement))document.activeElement.blur();p.hidden=true;$('#fillBtn').setAttribute('aria-expanded','false')}
+{const pop=$('#fillPop'),bt=$('#fillBtn');
+ $('#fillSw').innerHTML=FILLS.map(([c,n])=>`<button class="sw${c?'':' none'}" data-fc="${c}" style="--c:${c||'transparent'}" data-tip="${n}" aria-label="${n}"></button>`).join('');
+ bt.onclick=()=>{if(!pop.hidden){closeFill();return}pop.hidden=false;bt.setAttribute('aria-expanded','true');const r=bt.getBoundingClientRect();pop.style.top=r.bottom+10+'px';pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.left))+'px'};
+ $('#fillSw').onclick=e=>{const b=e.target.closest('[data-fc]');if(b)penSet({fc:b.dataset.fc})};
+ $('#fillC').oninput=e=>penSet({fc:e.target.value},false);$('#fillC').onchange=()=>{penFlush();penUi()};
+ $('#fillO').oninput=e=>{penSet({fo:e.target.value/100},false);$('#fillOV').textContent=e.target.value+'%'};$('#fillO').onchange=()=>{penFlush();penUi()};
+ pop.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>penSet({fs:b.dataset.fs}));
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!bt.contains(e.target))closeFill()},true);addEventListener('resize',closeFill);
+ pop.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFill();bt.focus()}if(e.key!=='Tab')e.stopPropagation()});
+ $('#grpBtn').onclick=()=>doGroup(groupState()==='ungroup');$('#toFront').onclick=()=>restack(true);$('#toBack').onclick=()=>restack(false)}
+$('#penHand').onclick=()=>penSet({hand:!penNow().hand});
+$('#penDots').onclick=e=>{const b=e.target.closest('[data-pc]');if(b)penSet({color:b.dataset.pc})};
+$('#penDots').addEventListener('mousedown',e=>e.preventDefault());
+$('#penColor').oninput=e=>{penSet({color:e.target.value},false);document.querySelectorAll('#penDots .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pc===e.target.value))};
+$('#penColor').onchange=()=>{penFlush();penUi()};
+$('#penW').oninput=e=>{penSet({w:+e.target.value},false);$('#penWV').textContent=e.target.value+' pt'};
+$('#penW').onchange=()=>penFlush();
 penUi();
 
 /* ---------- save ---------- */
@@ -2038,18 +2310,20 @@ async function buildPdf(raster){
    const xo=pg.node.newXObject('Image',emb.ref);
    pg.pushOperators(O.pushGraphicsState(),O.concatTransformationMatrix(...inv),...(im.rot?[O.concatTransformationMatrix(Math.cos(im.rot),Math.sin(im.rot),-Math.sin(im.rot),Math.cos(im.rot),im.x+im.w/2,im.y+im.h/2),O.concatTransformationMatrix(im.w,0,0,-im.h,-im.w/2,im.h/2)]:[O.concatTransformationMatrix(im.w,0,0,-im.h,im.x,im.y+im.h)]),O.drawObject(xo),O.popGraphicsState());
   }
-  if(marks.some(i=>i.type==='erase')){
-   // partly erased highlights: draw this page's highlight layer as one transparent image, exactly as on screen
-   const img=await pdf.embedPng(await rasterMarks(p,marks)),xo=pg.node.newXObject('Image',img.ref);
-   const gs=pg.node.newExtGState('GS',pdf.context.register(pdf.context.obj({Type:'ExtGState',BM:'Multiply'})));
+  const erased=marks.some(i=>i.type==='erase');
+  if(erased)for(const L of LAYERS){
+   // partly erased marks: draw each of this page's layers as a transparent image, exactly as on screen
+   if(!has(L,marks))continue;const img=await pdf.embedPng(await rasterMarks(p,marks.filter(L[1]))),xo=pg.node.newXObject('Image',img.ref);
+   const gs=pg.node.newExtGState('GS',pdf.context.register(pdf.context.obj({Type:'ExtGState',BM:L[0]==='hl'?'Multiply':'Normal'})));
    pg.pushOperators(O.pushGraphicsState(),O.concatTransformationMatrix(...inv),O.setGraphicsState(gs),O.concatTransformationMatrix(p.vp1.width,0,0,-p.vp1.height,0,p.vp1.height),O.drawObject(xo),O.popGraphicsState());
-  }else for(const it of marks){
+  }
+  // highlights first, then ink on top of them, as on screen
+  else for(const it of[...marks.filter(LAYERS[0][1]),...marks.filter(isInk)]){
    const col=hexRgb(it.color);
-   if(it.type==='ink'){const P=it.pts;let d='M'+cv(P[0][0],P[0][1]);
-    if(it.poly)d+=P.slice(1).map(q=>' L'+cv(q[0],q[1])).join('');
-    else if(P.length<3)d+=' L'+(P.length===1?cv(P[0][0]+.01,P[0][1]):cv(P[1][0],P[1][1]));
-    else{for(let i=1;i<P.length-1;i++)d+=' Q'+cv(P[i][0],P[i][1])+' '+cv((P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);d+=' L'+cv(P[P.length-1][0],P[P.length-1][1])}
-    pg.drawSvgPath(d,{x:0,y:0,borderColor:col,borderWidth:it.w,borderLineCap:LineCapStyle.Round})}
+   if(it.type==='ink'){const D=o=>o.map(c=>{let t=c[0];for(let i=1;i<c.length;i+=2)t+=(i>1?' ':'')+cv(c[i],c[i+1]);return t}).join(' '),g=inkGeom(it),d=D(g.o);
+    if(it.fc){const f=fillGeom(it),a=it.fo??.3,c=hexRgb(it.fc);if(f.o.length)pg.drawSvgPath(D(f.o),f.hatch?{x:0,y:0,borderColor:c,borderWidth:hatchW(it),borderOpacity:a,borderLineCap:LineCapStyle.Round}:{x:0,y:0,color:c,opacity:a})}
+    pg.pushOperators(O.pushGraphicsState(),O.setLineJoin(O.LineJoinStyle.Round));
+    pg.drawSvgPath(d,g.fill?{x:0,y:0,color:col}:{x:0,y:0,borderColor:col,borderWidth:it.w,borderLineCap:LineCapStyle.Round});pg.pushOperators(O.popGraphicsState())}
    else if(it.type==='pen'){const P=it.pts;let d='M'+cv(P[0][0],P[0][1]);
     if(P.length<3)d+=' L'+(P.length===1?cv(P[0][0]+.01,P[0][1]):cv(P[1][0],P[1][1]));
     else{for(let i=1;i<P.length-1;i++)d+=' Q'+cv(P[i][0],P[i][1])+' '+cv((P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);d+=' L'+cv(P[P.length-1][0],P[P.length-1][1])}
@@ -2635,14 +2909,14 @@ async function markdown(){
 $('#mdBtn').onclick=async()=>{const n=mShown.length;if(n)copyText(await markdown(),'Copied '+n+' item'+(n===1?'':'s')+' as Markdown.')};
 
 /* hooks: a new paper, a changed page list, a scroll */
-function resetDocUi(){closeFind(true);hideCard();TI.clear();destCache.clear();crops.clear();backs=[];$('#back').hidden=true;toc=null;tocTok++;mTok++;mFil=null;mRows=new Map();mShown=[];zBefore=null;tio?.disconnect();tio=null;thumbs.forEach(freeThumb);thumbs.clear();$('#sp-toc').innerHTML=$('#mkL').innerHTML=$('#mkF').innerHTML='';$('#sp-pages').replaceChildren();
+function resetDocUi(){mp=null;S.draft=null;inkClick=null;lastPt=null;closeFind(true);hideCard();TI.clear();destCache.clear();crops.clear();backs=[];$('#back').hidden=true;toc=null;tocTok++;mTok++;mFil=null;mRows=new Map();mShown=[];zBefore=null;tio?.disconnect();tio=null;thumbs.forEach(freeThumb);thumbs.clear();$('#sp-toc').innerHTML=$('#mkL').innerHTML=$('#mkF').innerHTML='';$('#sp-pages').replaceChildren();
  if(!S.doc){sideOn=false;side.hidden=true;$('.stage').classList.remove('sopen');$('#sideBtn').setAttribute('aria-pressed',false)}}
 function pagesChanged(){hideCard();showBack();if(F.open)runFind(false);if(!S.doc)return;const on=sideOn||(S.side.open&&!NARROW.matches);if(!on)return;if(!sideOn){setSide(true);return}if(S.side.tab==='toc'){if(toc)drawToc();else showToc()}else if(S.side.tab==='pages')showThumbs();else drawMarks()}
 function scrolled(){if(sideOn){markToc();markThumb()}}
 
 /* ---------- keyboard ---------- */
 function showKeys(){
- const rows=[['A','Select and copy'],['L','Laser pointer'],['V','Smart highlighter'],['T','Text highlighter'],['M','Marker'],['B','Area box'],['P','Pen'],['N','Text note'],['I','Insert image'],['E','Eraser (again: whole or brush)'],['1–9','Highlight colour'],['[ ]','Opacity down / up'],['+ −  or  Ctrl + scroll','Zoom'],['Ctrl 0','Fit to width'],['Ctrl Z / Ctrl ⇧ Z','Undo / redo'],['Ctrl D','Duplicate selection'],['Arrows','Nudge selection (⇧ for 10 pt)'],['Del','Delete selection'],['Ctrl F','Search the paper'],['S','Contents, pages and marks'],['Alt ←','Back after a jump'],['F','Full screen'],['Ctrl S','Export PDF']];
+ const rows=[['A','Select and copy'],['L','Laser pointer'],['V','Smart highlighter'],['T','Text highlighter'],['M','Marker'],['B','Area box'],['P','Pen (again: draw or shape)'],['N','Text note'],['I','Insert image'],['E','Eraser (again: whole or brush)'],['1–9','Colour, for highlights or the pen'],['[ ]','Opacity, or pen thickness'],['+ −  or  Ctrl + scroll','Zoom'],['Ctrl 0','Fit to width'],['Ctrl Z / Ctrl ⇧ Z','Undo / redo'],['Ctrl D','Duplicate selection'],['Ctrl G / Ctrl ⇧ G','Group / ungroup drawings'],['Ctrl ] / Ctrl [','Bring to front / send to back'],['Ctrl C / X / V','Copy, cut, paste drawings'],['Arrows','Nudge selection (⇧ for 10 pt)'],['Del','Delete selection'],['Ctrl F','Search the paper'],['S','Contents, pages and marks'],['Alt ←','Back after a jump'],['F','Full screen'],['Ctrl S','Export PDF']];
  $('#mTitle').textContent='Keyboard shortcuts';$('#mText').innerHTML='<span class="keys">'+rows.map(([k,d])=>`<kbd>${esc(k)}</kbd><span>${esc(d)}</span>`).join('')+'</span>';
  $('#mBtns').innerHTML='<button class="btn primary" data-v="ok">Done</button>';const m=$('#modal');m.hidden=false;m.querySelector('.btn').focus();
  $('#mBtns').onclick=()=>{m.hidden=true};
@@ -2663,18 +2937,25 @@ addEventListener('keydown',e=>{
  if(e.target.matches('select,textarea,input:not([type=range]):not([type=color])'))return;
  // the paper zooms, not the whole interface
  if(mod&&S.doc&&(k==='='||k==='+'||k==='-'||k==='0')){e.preventDefault();if(k==='0')$('#zfit').click();else $(k==='-'?'#zout':'#zin').click();return}
+ if(mp){if(k==='enter'){e.preventDefault();mpEnd();return}if(k==='escape'){e.preventDefault();mpEnd(false);return}if(k==='backspace'||k==='delete'){e.preventDefault();mpBack();return}}
+ if(mod&&k==='g'&&S.selInk.length){e.preventDefault();doGroup(e.shiftKey);return}
+ if(mod&&(k===']'||k==='[')&&S.selInk.length){e.preventDefault();restack(k===']');return}
+ if(mod&&k==='a'&&(S.selInk.length||S.tool==='ink')){e.preventDefault();const f=selInkItems()[0],p=f?pageOf(f.page):currentPage(),ids=p?itemsOn(p.n).filter(isInk).map(i=>i.id):[];if(ids.length){if(!selOn())setTool('select');selectInk(ids)}return}
  if(F.open&&(k==='f3'||(mod&&k==='g'))){e.preventDefault();stepFind(e.shiftKey?-1:1);return}
  if(e.altKey&&k==='arrowleft'&&backs.length){e.preventDefault();goBack();return}
  if(mod&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return}
  if(mod&&k==='y'){e.preventDefault();redo();return}
  if(mod&&k==='s'){e.preventDefault();save();return}
  // Ctrl/Cmd+D duplicates the selected drawings or image, a little below and to the right
- if(mod&&k==='d'&&(S.selInk.length||S.selImg!=null)){e.preventDefault();const src=S.selImg!=null?[itemById(S.selImg)].filter(Boolean):selInkItems(),add=src.map(it=>it.pts?{...it,id:S.nid++,pts:it.pts.map(([x,y])=>[+(x+12).toFixed(2),+(y+12).toFixed(2)])}:{...it,id:S.nid++,x:+(it.x+12).toFixed(2),y:+(it.y+12).toFixed(2)});
+ if(mod&&k==='d'&&(S.selInk.length||S.selImg!=null)){e.preventDefault();const src=S.selImg!=null?[itemById(S.selImg)].filter(Boolean):selInkItems(),add=S.selImg==null?cloneInk(src,12,12):src.map(it=>({...it,id:S.nid++,x:+(it.x+12).toFixed(2),y:+(it.y+12).toFixed(2)}));
   if(add.length){commit({add,del:[]});if(add[0].type==='img')selectImg(add[0].id);else selectInk(add.map(i=>i.id))}return}
  if(mod||e.altKey)return;
  if(e.key==='?'){showKeys();return}
  if(k==='e'&&S.tool==='eraser'){setEmode(S.emode==='whole'?'brush':'whole');return}
- const tk={a:'select',l:'laser',v:'smart',t:'text',m:'marker',b:'box',p:'ink',e:'eraser',n:'note'}[k];if(tk){setTool(tk);return}
+ const tk={a:'select',l:'laser',v:'smart',t:'text',m:'marker',b:'box',p:'ink',e:'eraser',n:'note'}[k];if(tk==='ink'&&S.tool==='ink'){setShape(shapeOn()?null:S.pen.last);return}if(tk){setTool(tk);return}
+ const penny=S.tool==='ink'||(S.tool==='select'&&S.selInk.length>0);
+ if(penny&&/^[1-9]$/.test(k)){if(PEN_COLORS[+k-1])penSet({color:PEN_COLORS[+k-1]});return}
+ if(penny&&(k==='['||k===']')){const w=penNow().w;penSet({w:Math.max(.5,Math.min(16,Math.round((w+(k===']'?1:-1)*(w<4?.5:1))*2)/2))});toast('Thickness '+S.pen.w+' pt',1200);return}
  if(/^[1-9]$/.test(k)){const all=[...COLORS.map(c=>c[1]),...S.customs];if(all[+k-1])setColor(all[+k-1]);return}
  if(k==='s'){if(S.doc)setSide(!sideOn);return}
  if(k==='escape'&&F.open&&S.active==null&&S.selImg==null&&!S.selInk.length){closeFind();return}
@@ -2682,7 +2963,7 @@ addEventListener('keydown',e=>{
  if((k==='delete'||k==='backspace')&&S.selInk.length){e.preventDefault();deleteInk();return}
  if((S.selInk.length||S.selImg!=null)&&/^arrow/.test(k)){e.preventDefault();const st=e.shiftKey?10:1,dx=k==='arrowleft'?-st:k==='arrowright'?st:0,dy=k==='arrowup'?-st:k==='arrowdown'?st:0;
   if(S.selImg!=null){const it=itemById(S.selImg);if(it)commit({add:[{...it,x:+(it.x+dx).toFixed(2),y:+(it.y+dy).toFixed(2)}],del:[it]})}
-  else{const its=selInkItems();commit({add:its.map(it=>({...it,pts:it.pts.map(([x,y])=>[+(x+dx).toFixed(2),+(y+dy).toFixed(2)])})),del:its})}return}
+  else{const its=selInkItems();commit({add:its.map(it=>moveInk(it,dx,dy)),del:its})}return}
  if((k==='delete'||k==='backspace')&&activeItem()){deleteNote(activeItem());return}
  if((k==='delete'||k==='backspace')&&S.selImg!=null){const it=itemById(S.selImg);if(it){e.preventDefault();deleteItem(it)}return}
  if(k==='i'){$('#imgBtn').click();return}

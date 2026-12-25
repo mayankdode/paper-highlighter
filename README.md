@@ -12,7 +12,10 @@ A browser app for reading and marking up research papers, whether their text is 
 - **Links and citations** – hover over a citation, figure or section link to preview its target, click to jump, and go back to where you were.
 - **Sidebar** – the paper's contents (or headings found in its text), page previews, and a list of every highlight and note that can be filtered and copied as Markdown.
 - **Colour names** – give each highlight colour a meaning, such as “key claim”.
-- **Pen** for freehand drawing, with smoothed strokes.
+- **Pen** for freehand drawing, with natural, smoothed strokes, plus lines, arrows and shapes that stay selected after drawing so they can be moved, resized or rotated. A hand-drawn style gives them a sketched look.
+- **Fills** – any closed shape, or a freehand loop whose ends meet, can take a fill colour with its own opacity, solid or hatched.
+- **Flexible arrows** – drag a path or click point to point; drag the handles to bend any line or arrow.
+- **Groups and order** – group drawings to move, resize and rotate them as one, bring them to the front or send them to the back, and copy them between pages.
 - **Text notes** with rich text (bold, italic and underline on any words), 10 fonts, fills, rounded corners, borders and shadows.
 - **Images** – drop, paste or insert images onto any page; move and resize them.
 - **Pages** – insert blank pages anywhere or delete pages.
@@ -32,7 +35,7 @@ A browser app for reading and marking up research papers, whether their text is 
 | `T` | Text highlighter |
 | `M` | Marker |
 | `B` | Area box |
-| `P` | Pen |
+| `P` | Pen (press again to switch freehand / shapes) |
 | `N` | Text note |
 | `I` | Insert image |
 | `E` | Eraser (press again to switch whole / brush) |
@@ -40,6 +43,10 @@ A browser app for reading and marking up research papers, whether their text is 
 | `Ctrl/Cmd+F` | Search the paper |
 | `Alt+←` | Back after a jump |
 | `Ctrl/Cmd+D` | Duplicate the selected drawing or image |
+| `Ctrl/Cmd+A` | Select every drawing on the page (with the pen active or a drawing selected) |
+| `Ctrl/Cmd+C / X / V` | Copy, cut and paste drawings |
+| `Ctrl/Cmd+G`, `Ctrl/Cmd+Shift+G` | Group / ungroup drawings |
+| `Ctrl/Cmd+]`, `Ctrl/Cmd+[` | Bring to front / send to back |
 | `?` | Show all shortcuts |
 | `1`–`9` | Highlight colours |
 | `[` `]` | Opacity down / up |
