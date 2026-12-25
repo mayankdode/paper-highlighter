@@ -8,6 +8,10 @@ A browser app for reading and marking up research papers, whether their text is 
 
 - **Smart highlighter** – drag across words and the highlight snaps to the lines; drag over a scan or figure and it paints like a marker.
 - **Text highlighter, marker and area box** for selectable text, scanned pages and regions.
+- **Search** the whole paper, including words split across lines, and highlight every match in one step.
+- **Links and citations** – hover over a citation, figure or section link to preview its target, click to jump, and go back to where you were.
+- **Sidebar** – the paper's contents (or headings found in its text), page previews, and a list of every highlight and note that can be filtered and copied as Markdown.
+- **Colour names** – give each highlight colour a meaning, such as “key claim”.
 - **Pen** for freehand drawing, with smoothed strokes.
 - **Text notes** with rich text (bold, italic and underline on any words), 10 fonts, fills, rounded corners, borders and shadows.
 - **Images** – drop, paste or insert images onto any page; move and resize them.
@@ -32,6 +36,11 @@ A browser app for reading and marking up research papers, whether their text is 
 | `N` | Text note |
 | `I` | Insert image |
 | `E` | Eraser (press again to switch whole / brush) |
+| `S` | Sidebar: contents, pages and marks |
+| `Ctrl/Cmd+F` | Search the paper |
+| `Alt+←` | Back after a jump |
+| `Ctrl/Cmd+D` | Duplicate the selected drawing or image |
+| `?` | Show all shortcuts |
 | `1`–`9` | Highlight colours |
 | `[` `]` | Opacity down / up |
 | `Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z` | Undo / redo |
@@ -60,8 +69,7 @@ fonts/       note fonts (TTF), used on screen and embedded into exported PDFs
 
 ## Built with
 
-Libraries load from jsDelivr's npm mirror, pinned to exact versions; the script tags carry integrity hashes. pdf-lib and fontkit load only when you first export.
-
+Libraries load from jsDelivr's npm mirror, pinned to exact versions; the script tags carry integrity hashes. pdf-lib and fontkit load after a paper opens or when you export.
 
 - [PDF.js](https://mozilla.github.io/pdf.js/) (Apache-2.0) for rendering pages and the text layer
 - [pdf-lib](https://pdf-lib.js.org/) (MIT) and [@pdf-lib/fontkit](https://github.com/Hopding/fontkit) (MIT) for writing the exported PDF
